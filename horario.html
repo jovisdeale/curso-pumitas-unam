@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armar mi horario — Curso UNAM</title>
+  <style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: rgba(255, 255, 255, 0.82);
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0f3d68;
+    --accent-gold: #c59b27;
+    --border: rgba(0, 0, 0, 0.08);
+    --focus-ring: rgba(15, 61, 104, 0.18);
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3.5rem;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  }
+
+  .top-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    transition: background-color 0.2s var(--ease-apple);
+  }
+
+  .top-nav a:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  header,
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.65rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    animation: fadeUp 0.45s var(--ease-apple) both;
+  }
+
+  h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .days-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .day-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: #fafafa;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-apple), border-color 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+  }
+
+  .day-chip:hover {
+    transform: translateY(-1px);
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #ffffff;
+    transition: border-color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--focus-ring);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  button {
+    background: var(--accent);
+    color: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.72rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+  }
+
+  button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15, 61, 104, 0.18);
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  button.secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text);
+  }
+
+  button.secondary:hover {
+    background: rgba(0, 0, 0, 0.09);
+    box-shadow: none;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .day-col {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0.85rem;
+    min-height: 120px;
+  }
+
+  .day-col h3 {
+    margin: 0 0 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid rgba(197, 155, 39, 0.45);
+  }
+
+  .slot-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 0.6rem 0.7rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    animation: popIn 0.28s var(--ease-apple) both;
+  }
+
+  .slot-card strong {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @media print {
+    .top-nav,
+    section:first-of-type,
+    button {
+      display: none !important;
+    }
+    body {
+      background: #ffffff;
+    }
+    header,
+    section {
+      box-shadow: none;
+      border-color: #dddddd;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a class="back-link" href="curso.html">← Volver al centro del curso</a>
+    </div>
+
+    <header>
+      <h1>Mi horario personalizado</h1>
+      <p>Elige los días que quieres cursar y arma tu bloque de estudio.</p>
+    </header>
+
+    <section aria-label="Configurar horario">
+      <h2>1. Selecciona días y materia</h2>
+
+      <div class="days-grid" id="daysBox">
+        <label class="day-chip"><input type="checkbox" value="Lunes" checked /> Lunes</label>
+        <label class="day-chip"><input type="checkbox" value="Martes" /> Martes</label>
+        <label class="day-chip"><input type="checkbox" value="Miércoles" checked /> Miércoles</label>
+        <label class="day-chip"><input type="checkbox" value="Jueves" /> Jueves</label>
+        <label class="day-chip"><input type="checkbox" value="Viernes" checked /> Viernes</label>
+        <label class="day-chip"><input type="checkbox" value="Sábado" /> Sábado</label>
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="materia">Materia / bloque</label>
+          <select id="materia">
+            <option value="Matematicas">Matematicas</option>
+            <option value="Física">Física </option>
+            <option value="Español">Español</option>
+            <option value="Química">Química</option>
+            <option value="Biología">Biología</option>
+            <option value="Historia Universal">Historia Universal</option>
+            <option value="Historia de México">Historia de México</option>
+            <option value="Geografía">Geografía</option>
+            <option value="literatura">literatura</option>
+            <option value="Simulacro / Repaso CONAMAT">Simulacro / Repaso CONAMAT</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="horaInicio">Hora inicio</label>
+          <input type="time" id="horaInicio" value="16:00" />
+        </div>
+
+        <div>
+          <label for="horaFin">Hora fin</label>
+          <input type="time" id="horaFin" value="18:00" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="addBtn">Agregar a mi horario</button>
+        <button type="button" class="btn-secondary" id="clearBtn">Borrar horario</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </section>
+
+    <section aria-label="Horario armado">
+      <h2>2. Tu horario armado</h2>
+      <div class="table-wrap" id="scheduleContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "pumitas_horario_v1";
+    const ALL_DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function saveEntries() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function getCheckedDays() {
+      return [...document.querySelectorAll('#daysBox input[type="checkbox"]:checked')].map(el => el.value);
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById("scheduleContainer");
+      const activeDays = ALL_DAYS.filter(day => entries.some(item => item.days.includes(day)));
+
+      if (!entries.length || !activeDays.length) {
+        container.innerHTML = '<p class="empty-msg">Aún no has agregado clases. Marca los días, elige una materia y pulsa "Agregar a mi horario".</p>';
+        return;
+      }
+
+      const headerCells = activeDays.map(d => `<th>${d}</th>`).join("");
+      const bodyCells = activeDays.map(day => {
+        const dayItems = entries
+          .filter(item => item.days.includes(day))
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        const htmlItems = dayItems.map(item => `
+          <div class="slot-item">
+            <button type="button" class="slot-del" title="Quitar" onclick="removeEntry('${item.id}')">✕</button>
+            <strong>${item.start} - ${item.end}</strong><br />
+            <span>${item.subject}</span>
+          </div>
+        `).join("");
+
+        return `<td>${htmlItems}</td>`;
+      }).join("");
+
+      container.innerHTML = `
+        <table>
+          <thead><tr>${headerCells}</tr></thead>
+          <tbody><tr>${bodyCells}</tr></tbody>
+        </table>
+      `;
+    }
+
+    function removeEntry(id) {
+      entries = entries.filter(item => item.id !== id);
+      saveEntries();
+      renderSchedule();
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const days = getCheckedDays();
+      const subject = document.getElementById("materia").value;
+      const start = document.getElementById("horaInicio").value;
+      const end = document.getElementById("horaFin").value;
+
+      if (!days.length) {
+        alert("Selecciona al menos un día.");
+        return;
+      }
+      if (!start || !end || start >= end) {
+        alert("Revisa que la hora de fin sea mayor que la hora de inicio.");
+        return;
+      }
+
+      entries.push({
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        days,
+        subject,
+        start,
+        end
+      });
+
+      saveEntries();
+      renderSchedule();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      entries = [];
+      saveEntries();
+      renderSchedule();
+    });
+
+    renderSchedule();
+  </script>
+</body>
+</html>

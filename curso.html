@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso UNAM — Enlaces y Material</title>
+  <style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: rgba(255, 255, 255, 0.82);
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0f3d68;
+    --accent-gold: #c59b27;
+    --border: rgba(0, 0, 0, 0.08);
+    --focus-ring: rgba(15, 61, 104, 0.18);
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3.5rem;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  }
+
+  .top-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
+  }
+
+  .top-nav a:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  header.hero,
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    animation: fadeUp 0.45s var(--ease-apple) both;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: rgba(15, 61, 104, 0.08);
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin: 0 0 0.85rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+  }
+
+  .btn,
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.78rem 1.35rem;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+  }
+
+  .btn:hover,
+  button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15, 61, 104, 0.2);
+  }
+
+  .btn:active,
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.09);
+    box-shadow: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.25rem;
+    transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+  }
+
+  .gold-line {
+    width: 36px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--accent-gold);
+    margin-bottom: 0.75rem;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  .btn-teams {
+  background-color: #7b83eb;
+  color: #ffffff;
+}
+
+.btn-wsp {
+  background-color: #25d366;
+  color: #ffffff;
+}
+
+.btn-ig {
+  background-color: #e1306c;
+  background-image: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  color: #ffffff;
+}
+
+.btn-chess {
+  background-color: #769656;
+  color: #ffffff;
+}
+
+.btn-blanco {
+  background-color: #ffffff;
+  color: #1d1d1f;
+  border: 1px solid #d2d2d7;
+}
+/* ===== MODO OSCURO ===== */
+body.dark-mode {
+  --bg: #0f1115;
+  --soft-bg: #181b22;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: rgba(255, 255, 255, 0.12);
+  background-color: #0f1115;
+  color: #f5f5f7;
+}
+
+body.dark-mode section,
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode details {
+  background-color: #181b22;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .btn-blanco {
+  background-color: #232732;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Mantener los colores propios de redes y Chess.com en modo oscuro */
+body.dark-mode .btn-teams { background-color: #5b5fc7; color: #ffffff; }
+body.dark-mode .btn-wsp   { background-color: #25d366; color: #ffffff; }
+body.dark-mode .btn-ig    { color: #ffffff; }
+body.dark-mode .btn-chess { background-color: #769656; color: #ffffff; }
+
+/* ===== MICRO-ANIMACIONES ===== */
+body,
+section,
+details,
+summary,
+.btn,
+.back-to-top {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+}
+
+summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+summary:hover {
+  transform: translateX(3px);
+}
+
+details[open] > *:not(summary) {
+  animation: popSuave 0.28s ease both;
+}
+
+@keyframes popSuave {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BOTÓN VOLVER ARRIBA ===== */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+}
+
+body.dark-mode .back-to-top {
+  background: #232732;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+/* ===== TARJETA DESTACADA DE CLASE ===== */
+.clase-destacada {
+  margin: 1.25rem 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.clase-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(91, 95, 199, 0.14);
+  color: #5b5fc7;
+  margin-bottom: 0.6rem;
+}
+
+.clase-destacada h2 {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.clase-destacada p {
+  margin: 0 0 0.9rem;
+  color: #515154;
+}
+
+/* ===== CHECKLIST DE AVANCE POR MATERIA ===== */
+.avance-card {
+  margin: 1.25rem 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.avance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+
+.progreso-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progreso-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #25d366;
+  transition: width 0.3s ease;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: #1d1d1f;
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.check-item:hover {
+  transform: translateY(-1px);
+}
+
+.check-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #25d366;
+  cursor: pointer;
+}
+
+.check-item.completado {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+/* Soporte para modo oscuro */
+body.dark-mode .clase-destacada,
+body.dark-mode .avance-card {
+  background: #181b22;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .clase-destacada p {
+  color: #a1a1a6;
+}
+
+body.dark-mode .clase-badge {
+  background: rgba(123, 131, 235, 0.22);
+  color: #a5abf9;
+}
+
+body.dark-mode .progreso-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .check-item {
+  background: #232732;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+/* ===== RACHA DE PROBLEMAS ESTILO CHESS.COM ===== */
+.racha-card,
+.simulacros-card {
+  margin: 1.25rem 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.racha-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.racha-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.racha-stat-box {
+  background: rgba(118, 150, 86, 0.14);
+  border: 1px solid rgba(118, 150, 86, 0.3);
+  border-radius: 14px;
+  padding: 0.65rem 0.95rem;
+  min-width: 120px;
+}
+
+.racha-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #557338;
+  display: block;
+}
+
+.racha-label {
+  font-size: 0.78rem;
+  color: #515154;
+}
+
+.reto-box {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.reto-pregunta {
+  font-weight: 600;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.reto-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.reto-input {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 0.95rem;
+  width: 180px;
+}
+
+.reto-feedback {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 1.2rem;
+}
+
+/* ===== CALENDARIO / APARTADO DE SIMULACROS ===== */
+.simulacro-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.65rem;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.sim-input {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 0.9rem;
+}
+
+.simulacro-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sim-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+.sim-meta {
+  font-size: 0.84rem;
+  color: #515154;
+}
+
+.sim-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(91, 95, 199, 0.14);
+  color: #4c51bf;
+}
+
+.btn-borrar-sim {
+  background: transparent;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #dc2626;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* Modo oscuro */
+body.dark-mode .racha-card,
+body.dark-mode .simulacros-card {
+  background: #181b22;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .racha-stat-box {
+  background: rgba(118, 150, 86, 0.2);
+  border-color: rgba(118, 150, 86, 0.45);
+}
+
+body.dark-mode .racha-num {
+  color: #9ec477;
+}
+
+body.dark-mode .racha-label,
+body.dark-mode .sim-meta {
+  color: #a1a1a6;
+}
+
+body.dark-mode .reto-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .reto-input,
+body.dark-mode .sim-input,
+body.dark-mode .sim-item {
+  background: #232732;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.dark-mode .sim-badge {
+  background: rgba(123, 131, 235, 0.22);
+  color: #a5abf9;
+}
+/* ===== EXAMEN SIMULACRO INTERACTIVO ===== */
+.examen-card {
+  margin: 1.25rem 0;
+  padding: 1.35rem 1.45rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.examen-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.examen-timer {
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.pregunta-box {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.025);
+  margin-bottom: 1rem;
+}
+
+.opciones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.opcion-btn {
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: #1d1d1f;
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.opcion-btn:hover {
+  transform: translateY(-1px);
+  border-color: #5b5fc7;
+}
+
+.opcion-btn.seleccionada {
+  border-color: #5b5fc7;
+  background: rgba(91, 95, 199, 0.14);
+  font-weight: 700;
+}
+
+.opcion-btn.correcta {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.16);
+  color: #14532d;
+  font-weight: 700;
+}
+
+.opcion-btn.incorrecta {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.14);
+  color: #7f1d1d;
+}
+
+.examen-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.examen-resultado {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(37, 168, 86, 0.35);
+  background: rgba(37, 168, 86, 0.1);
+  display: none;
+}
+
+/* Modo oscuro */
+body.dark-mode .examen-card {
+  background: #181b22;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .pregunta-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .opcion-btn {
+  background: #232732;
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.dark-mode .opcion-btn.seleccionada {
+  background: rgba(123, 131, 235, 0.25);
+  border-color: #8b93f7;
+}
+
+body.dark-mode .opcion-btn.correcta {
+  background: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+}
+
+body.dark-mode .opcion-btn.incorrecta {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+/* ===== ACCESO RÁPIDO A SIMULACROS POR CANTIDAD ===== */
+.modo-simulacros-card {
+  margin: 1.25rem 0;
+  padding: 1.3rem 1.45rem;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.paquetes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.95rem;
+}
+
+.paquete-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(91, 95, 199, 0.22);
+  background: rgba(91, 95, 199, 0.07);
+  color: #1d1d1f;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.paquete-btn:hover {
+  transform: translateY(-2px);
+  border-color: #5b5fc7;
+  background: rgba(91, 95, 199, 0.14);
+}
+
+.paquete-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #4c51bf;
+}
+
+.paquete-sub {
+  font-size: 0.8rem;
+  color: #515154;
+}
+
+body.dark-mode .modo-simulacros-card {
+  background: #181b22;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .paquete-btn {
+  background: rgba(123, 131, 235, 0.12);
+  border-color: rgba(123, 131, 235, 0.28);
+  color: #f5f5f7;
+}
+
+body.dark-mode .paquete-btn:hover {
+  background: rgba(123, 131, 235, 0.22);
+  border-color: #9ba2ff;
+}
+
+body.dark-mode .paquete-num {
+  color: #a5abf9;
+}
+
+body.dark-mode .paquete-sub {
+  color: #a1a1a6;
+}
+</style>
+</head>
+<body>
+  <button type="button" id="themeToggle" class="btn btn-blanco" aria-pressed="false">
+  🌙 Modo oscuro
+</button>
+
+  <main class="container">
+    <header>
+          <h1>Pumitas UNAM — Centro del Curso</h1>
+      <p>Acceso directo a clases, avisos y materiales de estudio.</p>
+      </header>
+      <section class="clase-destacada" aria-label="Clase destacada">
+  <span class="clase-badge">📌 Aviso y sesión destacada</span>
+  <h2>Próxima sesión en vivo y repaso de la semana</h2>
+  <p>
+    Revisa los temas clave de la guía CONAMAT, entra a tu canal de Microsoft Teams y ten listo tu horario de estudio.
+  </p>
+  <div class="links">
+    <a class="btn btn-teams" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">
+      Entrar a Microsoft Teams
+    </a>
+    <a class="btn btn-blanco" href="horario.html">
+      📅 Ver mi horario
+    </a>
+  </div>
+</section>
+<section class="examen-card" aria-label="Resolver examen simulacro">
+  <div class="examen-top">
+    <div>
+      <span class="clase-badge">⏱️ Práctica tipo examen</span>
+      <h2 style="margin: 0.2rem 0 0;">Simulacro interactivo UNAM</h2>
+    </div>
+    <div id="examenTimer" class="examen-timer">Tiempo: 15:00</div>
+  </div>
+
+  <div id="examenProgresoTexto" class="sim-meta" style="margin-bottom: 0.65rem;">
+    Pregunta 1 de 5
+  </div>
+
+  <div class="pregunta-box">
+    <small id="examenMateria" style="font-weight: 700; opacity: 0.8;">MATERIA</small>
+    <p id="examenEnunciado" style="font-weight: 600; margin: 0.35rem 0 0;"></p>
+    <div id="examenOpciones" class="opciones-grid"></div>
+  </div>
+
+  <div class="examen-nav">
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <button type="button" id="btnPrevPregunta" class="btn btn-blanco">← Anterior</button>
+      <button type="button" id="btnNextPregunta" class="btn btn-blanco">Siguiente →</button>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <button type="button" id="btnTerminarExamen" class="btn btn-teams">Calificar simulacro</button>
+      <button type="button" id="btnReiniciarExamen" class="btn btn-blanco">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="examenResultado" class="examen-resultado"></div>
+</section>
+<section class="modo-simulacros-card" aria-label="Simulacros por cantidad de preguntas">
+  <span class="clase-badge">🎯 Elige tu extensión</span>
+  <h2 style="margin: 0.2rem 0 0.25rem;">Simulacros por número de preguntas</h2>
+  <p class="sim-meta">
+    Entra directo a la sección de simulacros según el tiempo que tengas hoy: desde un repaso exprés hasta examen completo.
+  </p>
+
+  <div class="paquetes-grid">
+    <a class="paquete-btn" href="simulacros.html?preguntas=120">
+      <span class="paquete-num">120 preguntas</span>
+      <span class="paquete-sub">Simulacro completo · 3h</span>
+    </a>
+    <a class="paquete-btn" href="simulacros.html?preguntas=90">
+      <span class="paquete-num">90 preguntas</span>
+      <span class="paquete-sub">Bloque largo · 2h 15m</span>
+    </a>
+    <a class="paquete-btn" href="simulacros.html?preguntas=60">
+      <span class="paquete-num">60 preguntas</span>
+      <span class="paquete-sub">Bloque medio · 1h 30m</span>
+    </a>
+    <a class="paquete-btn" href="simulacros.html?preguntas=30">
+      <span class="paquete-num">30 preguntas</span>
+      <span class="paquete-sub">Práctica focalizada · 45m</span>
+    </a>
+    <a class="paquete-btn" href="simulacros.html?preguntas=10">
+      <span class="paquete-num">10 preguntas</span>
+      <span class="paquete-sub">Calentamiento rápido · 15m</span>
+    </a>
+  </div>
+</section>
+
+<section class="avance-card" aria-label="Checklist de avance por materia">
+  <div class="avance-header">
+    <span>Tu avance en el curso</span>
+    <span id="avanceTexto">0% completado (0/8)</span>
+  </div>
+  <div class="progreso-track" aria-hidden="true">
+    <div id="progresoFill" class="progreso-fill"></div>
+  </div>
+  <div id="checklistMaterias" class="checklist-grid"></div>
+</section>
+<section class="racha-card" aria-label="Racha de problemas diarios">
+  <div class="racha-top">
+    <div>
+      <span class="clase-badge">🔥 Modo Racha</span>
+      <h2 style="margin: 0.2rem 0 0;">Racha de problemas estilo Chess.com</h2>
+    </div>
+    <div class="racha-stats">
+      <div class="racha-stat-box">
+        <span id="rachaActual" class="racha-num">0</span>
+        <span class="racha-label">Días de racha</span>
+      </div>
+      <div class="racha-stat-box">
+        <span id="rachaMejor" class="racha-num">0</span>
+        <span class="racha-label">Mejor racha</span>
+      </div>
+      <div class="racha-stat-box">
+        <span id="problemasResueltos" class="racha-num">0</span>
+        <span class="racha-label">Aciertos seguidos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reto-box">
+    <small id="retoMateria" style="font-weight: 700; opacity: 0.8;">MATERIA</small>
+    <p id="retoTexto" class="reto-pregunta">Cargando problema...</p>
+    <div class="reto-acciones">
+      <input type="text" id="retoRespuesta" class="reto-input" placeholder="Tu respuesta" autocomplete="off" />
+      <button type="button" id="btnVerificarReto" class="btn btn-chess">Comprobar</button>
+      <button type="button" id="btnNuevoReto" class="btn btn-blanco">Siguiente problema</button>
+    </div>
+    <div id="retoFeedback" class="reto-feedback"></div>
+  </div>
+</section>
+
+<section class="simulacros-card" aria-label="Horario de exámenes simulacro">
+  <span class="clase-badge">📝 Cronograma de evaluación</span>
+  <h2 style="margin: 0.2rem 0 0.25rem;">Agenda de exámenes simulacro</h2>
+  <p class="sim-meta">Organiza las fechas, horas y aciertos/calificación de tus simulacros tipo examen UNAM.</p>
+
+  <form id="simulacroForm" class="simulacro-form">
+    <input type="text" id="simNombre" class="sim-input" placeholder="Ej. Simulacro General #1" required />
+    <input type="date" id="simFecha" class="sim-input" required />
+    <input type="time" id="simHora" class="sim-input" required />
+    <input type="text" id="simResultado" class="sim-input" placeholder="Aciertos / Calificación (opcional)" />
+    <button type="submit" class="btn btn-teams">+ Agregar simulacro</button>
+  </form>
+
+  <div id="simulacroLista" class="simulacro-lista"></div>
+</section>
+
+    <section aria-labelledby="canales">
+      <h2 id="canales">Canales y redes</h2>
+      <div class="links">
+        <a class="btn btn-teams" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">
+          Microsoft Teams — Clases y sesiones en vivo
+        </a>
+        <a class="btn btn-wsp" href="https://wa.me/qr/7USD4DUWRWQQH1?s=p/" target="_blank" rel="noopener noreferrer">
+          WhatsApp — Avisos y dudas del curso
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/jovissmc?lqvp=MTRyd3lueHFhazltZA%3D%3D&utm_source=qr/" target="_blank" rel="noopener noreferrer">
+          Instagram — Del profe
+        </a>
+        <a class="btn btn-chess" href="https://www.chess.com/member/jovanisss/" target="_blank" rel="noopener noreferrer">
+          Chess.com — por si quieres retarme
+        </a>
+        <a class="btn btn-blanco" href="horario.html">📅 Armar mi horario de estudio</a>
+        <a class="btn btn-blanco" href="alumnos.html">👨‍🎓 Portal de alumnos inscritos</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="materiales">
+      <h2 id="materiales">Guía del curso</h2>
+
+      <details>
+        <summary><strong>Guía CONAMAT (PDF)</strong></summary>
+        <div class="pdf-box">
+          <iframe
+            class="pdf-viewer"
+            src="guia-conamat.pdf"
+            title="Guía CONAMAT"
+            loading="lazy">
+          </iframe>
+          <p class="pdf-note">
+            ¿No se ve bien en tu celular?
+            <a class="doc-link" href="guia-conamat.pdf" target="_blank" rel="noopener">Ábrela en una pestaña nueva</a>
+            o
+            <a class="doc-link" href="guia-conamat.pdf" download>descárgala</a>.
+          </p>
+        </div>
+      </details>
+
+      <details open>
+        <summary><strong>1. Español</strong></summary>
+        <p>Aprende las funciones de la lengua y la lectura.</p>
+        <ul>
+          <li>Lengua y comunicación.</li>
+          <li>Formas discursivas del texto.</li>
+          <li>Comprensión de lectura.</li>
+          <li>Gramática.</li>
+          <li>Redacción.</li>
+          <li>Vocabulario.</li>
+          <li>Ortografía.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>2. MatesGod</strong></summary>
+        <p>El dominio de las formas y funciones matemáticas.</p>
+        <ul>
+          <li>Operaciones con números reales, complejos y expresiones algebraicas.</li>
+          <li>Productos notables y factorización.</li>
+          <li>Ecuaciones.</li>
+          <li>Desigualdades.</li>
+          <li>Sistemas de ecuaciones.</li>
+          <li>Funciones algebraicas.</li>
+          <li>Trigonometría.</li>
+          <li>Funciones exponenciales y logarítmicas.</li>
+          <li>Recta.</li>
+          <li>Circunferencia.</li>
+          <li>Parábola.</li>
+          <li>Elipse.</li>
+          <li>Hipérbola.</li>
+          <li>Ecuación general de segundo grado.</li>
+          <li>Límites.</li>
+          <li>La derivada.</li>
+          <li>La integral.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>3. Fisica</strong></summary>
+        <p>Te daré la formula de la bomba atomica.</p>
+        <ul>
+          <li>Cinemática.</li>
+          <li>Fuerzas, leyes de Newton y ley de la gravitación universal.</li>
+          <li>Trabajo y leyes de la conservación.</li>
+          <li>Termodinámica.</li>
+          <li>Ondas.</li>
+          <li>Electromagnetismo.</li>
+          <li>Fluidos.</li>
+          <li>Óptica.</li>
+          <li>Física moderna.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>4. Quimica</strong></summary>
+        <p>Marie Curie me dió clases a mi.</p>
+        <ul>
+          <li>Temas básicos.</li>
+          <li>Agua.</li>
+          <li>Aire.</li>
+          <li>Energía, equilibrio y cinética química.</li>
+          <li>Química del carbono.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>5. Biologia</strong></summary>
+        <p>Charles Darwin o Charles Leclerc.</p>
+        <ul>
+          <li>Célula.</li>
+          <li>Metabolismo celular.</li>
+          <li>Reproducción.</li>
+          <li>Mecanismos de la herencia.</li>
+          <li>Evolución.</li>
+          <li>Los seres vivos y su ambiente.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>6. Historia Universal</strong></summary>
+        <p>Pasco y Rodri.</p>
+        <ul>
+          <li>La historia.</li>
+          <li>Las revoluciones burguesas.</li>
+          <li>Pensamiento y movimientos político-sociales del siglo XIX.</li>
+          <li>El imperialismo.</li>
+          <li>Primera Guerra Mundial (1914-1918).</li>
+          <li>El mundo entre guerras.</li>
+          <li>Segunda Guerra Mundial (1939-1945).</li>
+          <li>El conflicto entre el capitalismo y el socialismo.</li>
+          <li>El mundo actual.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>7. Historia de Mexico</strong></summary>
+        <p>El lore que te hace zurdo.</p>
+        <ul>
+          <li>La Nueva España (siglos XVI a XIX).</li>
+          <li>El movimiento de Independencia de la Nueva España (1810-1821).</li>
+          <li>México independiente (1821-1854).</li>
+          <li>La reforma liberal y la resistencia de la República (1854-1876).</li>
+          <li>El Porfiriato (1876-1911).</li>
+          <li>La Revolución mexicana (1910-1920).</li>
+          <li>La reconstrucción nacional (1917-1940).</li>
+          <li>México contemporáneo (1940-2000).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>8. Literatura</strong></summary>
+        <p>Muy importante que aprendas a recordar nombres.</p>
+        <ul>
+          <li>El texto.</li>
+          <li>Géneros y corrientes literarias.</li>
+          <li>Redacción y técnicas de investigación documental.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>9. Geografía</strong></summary>
+        <p>Con esto ganarás todos tus playquiz.</p>
+        <ul>
+          <li>La Tierra, base del desarrollo del ser humano.</li>
+          <li>Geografía física, el paisaje natural.</li>
+          <li>Geografía humana, paisaje cultural.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><strong>10. Cómo usar esta guía</strong></summary>
+        <p>Lee el resumen del tema, intenta resolver los ejercicios de tu cuaderno y revisa dudas en el grupo.</p>
+      </details>
+    </section>
+  </main>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver arriba">
+    ↑
+  </button>
+
+  <script>
+    if (!localStorage.getItem("pumitas_sesion_activa")) {
+  window.location.href = "login.html";
+}
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("pumitas_theme");
+
+    function aplicarTema(esOscuro) {
+      document.body.classList.toggle("dark-mode", esOscuro);
+      if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", String(esOscuro));
+        themeToggle.textContent = esOscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
+      }
+    }
+
+    aplicarTema(savedTheme === "dark");
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const activarOscuro = !document.body.classList.contains("dark-mode");
+        localStorage.setItem("pumitas_theme", activarOscuro ? "dark" : "light");
+        aplicarTema(activarOscuro);
+      });
+    }
+
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (!backToTop) return;
+      backToTop.classList.toggle("visible", window.scrollY > 300);
+    });
+
+    if (backToTop) {
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }// Checklist de avance por materia guardado en localStorage
+  const materiasCurso = [
+    "Matemáticas",
+    "Física",
+    "Química",
+    "Biología",
+    "Español",
+    "Historia Universal",
+    "Historia de México",
+    "Geografía",
+    "Literatura"
+  ];
+
+  const checklistContenedor = document.getElementById("checklistMaterias");
+  const avanceTexto = document.getElementById("avanceTexto");
+  const progresoFill = document.getElementById("progresoFill");
+  const STORAGE_AVANCE = "pumitas_avance_materias";
+
+  let avanceGuardado = {};
+  try {
+    avanceGuardado = JSON.parse(localStorage.getItem(STORAGE_AVANCE)) || {};
+  } catch (e) {
+    avanceGuardado = {};
+  }
+
+  function actualizarBarraAvance() {
+    const total = materiasCurso.length;
+    const completadas = materiasCurso.filter((m) => Boolean(avanceGuardado[m])).length;
+    const porcentaje = total > 0 ? Math.round((completadas / total) * 100) : 0;
+
+    if (avanceTexto) {
+      avanceTexto.textContent = `${porcentaje}% completado (${completadas}/${total})`;
+    }
+    if (progresoFill) {
+      progresoFill.style.width = `${porcentaje}%`;
+    }
+  }
+
+  if (checklistContenedor) {
+    materiasCurso.forEach((materia, index) => {
+      const idCheck = `materia_check_${index}`;
+      const estaMarcada = Boolean(avanceGuardado[materia]);
+
+      const label = document.createElement("label");
+      label.className = `check-item${estaMarcada ? " completado" : ""}`;
+      label.setAttribute("for", idCheck);
+
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.id = idCheck;
+      input.checked = estaMarcada;
+
+      const span = document.createElement("span");
+      span.textContent = materia;
+
+      input.addEventListener("change", () => {
+        avanceGuardado[materia] = input.checked;
+        label.classList.toggle("completado", input.checked);
+        localStorage.setItem(STORAGE_AVANCE, JSON.stringify(avanceGuardado));
+        actualizarBarraAvance();
+      });
+
+      label.appendChild(input);
+      label.appendChild(span);
+      checklistContenedor.appendChild(label);
+    });
+
+    actualizarBarraAvance();
+  }
+  // ===== RACHA DE PROBLEMAS ESTILO CHESS.COM =====
+  const bancoProblemas = [
+    {
+      materia: "Álgebra",
+      pregunta: "Si 3x + 5 = 20, ¿cuál es el valor de x?",
+      respuestas: ["5"],
+      pista: "Resta 5 en ambos lados y divide entre 3."
+    },
+    {
+      materia: "Aritmética",
+      pregunta: "¿Cuál es el 25% de 240?",
+      respuestas: ["60"],
+      pista: "25% equivale a dividir entre 4."
+    },
+    {
+      materia: "Álgebra",
+      pregunta: "Simplifica: (x^2) * (x^3). Escribe el exponente de x (ej. 5).",
+      respuestas: ["5", "x^5"],
+      pista: "Al multiplicar potencias de la misma base, los exponentes se suman."
+    },
+    {
+      materia: "Geometría",
+      pregunta: "¿Cuánto suman los ángulos interiores de un triángulo en grados?",
+      respuestas: ["180", "180°"],
+      pista: "Es un valor fijo en geometría euclidiana."
+    },
+    {
+      materia: "Física",
+      pregunta: "Un auto recorre 120 km en 2 horas a velocidad constante. ¿Cuál es su rapidez en km/h?",
+      respuestas: ["60", "60 km/h"],
+      pista: "Rapidez = distancia / tiempo."
+    }
+  ];
+
+  const STORAGE_RACHA = "pumitas_racha_v1";
+  let estadoRacha = {
+    rachaActual: 0,
+    mejorRacha: 0,
+    aciertosSeguidos: 0,
+    ultimoDia: null
+  };
+
+  try {
+    estadoRacha = { ...estadoRacha, ...(JSON.parse(localStorage.getItem(STORAGE_RACHA)) || {}) };
+  } catch (e) {}
+
+  function hoyClave() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function ayerClave() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  const rachaActualEl = document.getElementById("rachaActual");
+  const rachaMejorEl = document.getElementById("rachaMejor");
+  const problemasResueltosEl = document.getElementById("problemasResueltos");
+  const retoMateriaEl = document.getElementById("retoMateria");
+  const retoTextoEl = document.getElementById("retoTexto");
+  const retoRespuestaEl = document.getElementById("retoRespuesta");
+  const retoFeedbackEl = document.getElementById("retoFeedback");
+  const btnVerificarReto = document.getElementById("btnVerificarReto");
+  const btnNuevoReto = document.getElementById("btnNuevoReto");
+
+  let indiceRetoActual = 0;
+
+  function renderEstadisticasRacha() {
+    if (rachaActualEl) rachaActualEl.textContent = estadoRacha.rachaActual;
+    if (rachaMejorEl) rachaMejorEl.textContent = estadoRacha.mejorRacha;
+    if (problemasResueltosEl) problemasResueltosEl.textContent = estadoRacha.aciertosSeguidos;
+  }
+
+  function cargarReto(indice) {
+    indiceRetoActual = ((indice % bancoProblemas.length) + bancoProblemas.length) % bancoProblemas.length;
+    const item = bancoProblemas[indiceRetoActual];
+    if (retoMateriaEl) retoMateriaEl.textContent = item.materia.toUpperCase();
+    if (retoTextoEl) retoTextoEl.textContent = item.pregunta;
+    if (retoRespuestaEl) retoRespuestaEl.value = "";
+    if (retoFeedbackEl) {
+      retoFeedbackEl.textContent = "";
+      retoFeedbackEl.style.color = "";
+    }
+  }
+
+  function registrarAciertoDiario() {
+    const hoy = hoyClave();
+    const ayer = ayerClave();
+
+    if (estadoRacha.ultimoDia !== hoy) {
+      if (estadoRacha.ultimoDia === ayer) {
+        estadoRacha.rachaActual += 1;
+      } else {
+        estadoRacha.rachaActual = 1;
+      }
+      estadoRacha.ultimoDia = hoy;
+    }
+
+    estadoRacha.aciertosSeguidos += 1;
+    if (estadoRacha.rachaActual > estadoRacha.mejorRacha) {
+      estadoRacha.mejorRacha = estadoRacha.rachaActual;
+    }
+
+    localStorage.setItem(STORAGE_RACHA, JSON.stringify(estadoRacha));
+    renderEstadisticasRacha();
+  }
+
+  function romperAciertosSeguidos() {
+    estadoRacha.aciertosSeguidos = 0;
+    localStorage.setItem(STORAGE_RACHA, JSON.stringify(estadoRacha));
+    renderEstadisticasRacha();
+  }
+
+  if (btnVerificarReto && retoRespuestaEl) {
+    btnVerificarReto.addEventListener("click", () => {
+      const val = retoRespuestaEl.value.trim().toLowerCase();
+      if (!val) return;
+      const actual = bancoProblemas[indiceRetoActual];
+      const esCorrecto = actual.respuestas.some((r) => r.toLowerCase() === val);
+
+      if (esCorrecto) {
+        registrarAciertoDiario();
+        if (retoFeedbackEl) {
+          retoFeedbackEl.style.color = "#25a856";
+          retoFeedbackEl.textContent = "¡Correcto! Racha diaria actualizada 🔥";
+        }
+      } else {
+        romperAciertosSeguidos();
+        if (retoFeedbackEl) {
+          retoFeedbackEl.style.color = "#dc2626";
+          retoFeedbackEl.textContent = `No era esa. Pista: ${actual.pista}`;
+        }
+      }
+    });
+  }
+
+  if (btnNuevoReto) {
+    btnNuevoReto.addEventListener("click", () => cargarReto(indiceRetoActual + 1));
+  }
+
+  renderEstadisticasRacha();
+  cargarReto(0);
+
+  // ===== AGENDA DE EXÁMENES SIMULACRO =====
+  const STORAGE_SIM = "pumitas_simulacros_v1";
+  const simulacroForm = document.getElementById("simulacroForm");
+  const simulacroLista = document.getElementById("simulacroLista");
+
+  let simulacros = [
+    {
+      id: "base-1",
+      nombre: "Simulacro Diagnóstico UNAM",
+      fecha: "2026-12-20",
+      hora: "09:00",
+      resultado: "Pendiente"
+    }
+  ];
+
+  try {
+    const guardadoSim = JSON.parse(localStorage.getItem(STORAGE_SIM));
+    if (Array.isArray(guardadoSim) && guardadoSim.length > 0) {
+      simulacros = guardadoSim;
+    }
+  } catch (e) {}
+
+  function guardarYRenderSimulacros() {
+    localStorage.setItem(STORAGE_SIM, JSON.stringify(simulacros));
+    if (!simulacroLista) return;
+
+    simulacroLista.innerHTML = "";
+    const ordenados = [...simulacros].sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
+
+    ordenados.forEach((sim) => {
+      const fila = document.createElement("div");
+      fila.className = "sim-item";
+      fila.innerHTML = `
+        <div>
+          <strong>${sim.nombre}</strong>
+          <div class="sim-meta">📅 ${sim.fecha} · ⏰ ${sim.hora}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="sim-badge">${sim.resultado || "Programado"}</span>
+          <button type="button" class="btn-borrar-sim" data-id="${sim.id}">Quitar</button>
+        </div>
+      `;
+      simulacroLista.appendChild(fila);
+    });
+
+    simulacroLista.querySelectorAll(".btn-borrar-sim").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idBorrar = btn.getAttribute("data-id");
+        simulacros = simulacros.filter((s) => s.id !== idBorrar);
+        guardarYRenderSimulacros();
+      });
+    });
+  }
+
+  if (simulacroForm) {
+    simulacroForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("simNombre")?.value.trim();
+      const fecha = document.getElementById("simFecha")?.value;
+      const hora = document.getElementById("simHora")?.value;
+      const resultado = document.getElementById("simResultado")?.value.trim() || "Programado";
+
+      if (!nombre || !fecha || !hora) return;
+
+      simulacros.push({
+        id: String(Date.now()),
+        nombre,
+        fecha,
+        hora,
+        resultado
+      });
+
+      guardarYRenderSimulacros();
+      simulacroForm.reset();
+    });
+  }
+
+  guardarYRenderSimulacros();
+  // ===== MOTOR DE EXAMEN SIMULACRO =====
+  const preguntasSimulacro = [
+    {
+      materia: "Matemáticas",
+      pregunta: "¿Cuál es la factorización correcta de x^2 - 9?",
+      opciones: [
+        "(x - 3)^2",
+        "(x + 3)(x - 3)",
+        "(x + 9)(x - 1)",
+        "(x - 9)(x - 1)"
+      ],
+      correcta: 1,
+      explicacion: "Es una diferencia de cuadrados: a^2 - b^2 = (a + b)(a - b)."
+    },
+    {
+      materia: "Física",
+      pregunta: "Si la fuerza neta sobre un cuerpo es cero, ¿qué ocurre con su aceleración?",
+      opciones: [
+        "Aumenta de forma constante",
+        "Es igual a la gravedad",
+        "Es cero",
+        "Depende de su volumen"
+      ],
+      correcta: 2,
+      explicacion: "Por la segunda ley de Newton (F = m·a), si F = 0 y m ≠ 0, entonces a = 0."
+    },
+    {
+      materia: "Química",
+      pregunta: "¿Cuál es el símbolo químico del sodio?",
+      opciones: [
+        "So",
+        "S",
+        "Na",
+        "K"
+      ],
+      correcta: 2,
+      explicacion: "Sodio proviene del latín natrium, por eso su símbolo es Na."
+    },
+    {
+      materia: "Español",
+      pregunta: "¿Qué función de la lengua predomina en una definición científica?",
+      opciones: [
+        "Poética",
+        "Referencial",
+        "Apelativa",
+        "Fática"
+      ],
+      correcta: 1,
+      explicacion: "La función referencial transmite información objetiva y verificable."
+    },
+    {
+      materia: "Historia de México",
+      pregunta: "¿En qué año se promulgó la Constitución Política de los Estados Unidos Mexicanos vigente?",
+      opciones: [
+        "1810",
+        "1857",
+        "1917",
+        "1929"
+      ],
+      correcta: 2,
+      explicacion: "Fue promulgada el 5 de febrero de 1917 en Querétaro."
+    }
+  ];
+
+  const DURACION_SEGUNDOS = 15 * 60; // 15 minutos (puedes cambiarlo)
+  let indicePregunta = 0;
+  let respuestasUsuario = Array(preguntasSimulacro.length).fill(null);
+  let examenCalificado = false;
+  let segundosRestantes = DURACION_SEGUNDOS;
+  let intervaloTimer = null;
+
+  const examenTimerEl = document.getElementById("examenTimer");
+  const examenProgresoTextoEl = document.getElementById("examenProgresoTexto");
+  const examenMateriaEl = document.getElementById("examenMateria");
+  const examenEnunciadoEl = document.getElementById("examenEnunciado");
+  const examenOpcionesEl = document.getElementById("examenOpciones");
+  const examenResultadoEl = document.getElementById("examenResultado");
+  const btnPrevPregunta = document.getElementById("btnPrevPregunta");
+  const btnNextPregunta = document.getElementById("btnNextPregunta");
+  const btnTerminarExamen = document.getElementById("btnTerminarExamen");
+  const btnReiniciarExamen = document.getElementById("btnReiniciarExamen");
+
+  function formatearTiempo(seg) {
+    const m = Math.floor(seg / 60);
+    const s = seg % 60;
+    return `Tiempo: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function iniciarCronometroExamen() {
+    clearInterval(intervaloTimer);
+    if (examenTimerEl) examenTimerEl.textContent = formatearTiempo(segundosRestantes);
+
+    intervaloTimer = setInterval(() => {
+      if (examenCalificado) {
+        clearInterval(intervaloTimer);
+        return;
+      }
+      segundosRestantes -= 1;
+      if (examenTimerEl) examenTimerEl.textContent = formatearTiempo(Math.max(0, segundosRestantes));
+
+      if (segundosRestantes <= 0) {
+        clearInterval(intervaloTimer);
+        calificarExamen();
+      }
+    }, 1000);
+  }
+
+  function renderPreguntaActual() {
+    const item = preguntasSimulacro[indicePregunta];
+    if (!item || !examenOpcionesEl) return;
+
+    if (examenProgresoTextoEl) {
+      examenProgresoTextoEl.textContent = `Pregunta ${indicePregunta + 1} de ${preguntasSimulacro.length}`;
+    }
+    if (examenMateriaEl) {
+      examenMateriaEl.textContent = item.materia.toUpperCase();
+    }
+    if (examenEnunciadoEl) {
+      examenEnunciadoEl.textContent = item.pregunta;
+    }
+
+    examenOpcionesEl.innerHTML = "";
+    const letras = ["A", "B", "C", "D"];
+
+    item.opciones.forEach((textoOpcion, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opcion-btn";
+      btn.textContent = `${letras[idx] || idx + 1}) ${textoOpcion}`;
+
+      if (!examenCalificado) {
+        if (respuestasUsuario[indicePregunta] === idx) {
+          btn.classList.add("seleccionada");
+        }
+        btn.addEventListener("click", () => {
+          respuestasUsuario[indicePregunta] = idx;
+          renderPreguntaActual();
+        });
+      } else {
+        btn.disabled = true;
+        if (idx === item.correcta) {
+          btn.classList.add("correcta");
+        } else if (respuestasUsuario[indicePregunta] === idx) {
+          btn.classList.add("incorrecta");
+        }
+      }
+
+      examenOpcionesEl.appendChild(btn);
+    });
+
+    if (examenCalificado && examenResultadoEl) {
+      const notaExtra = item.explicacion ? `<p style="margin:0.5rem 0 0; font-size:0.88rem;"><strong>Explicación:</strong> ${item.explicacion}</p>` : "";
+      const bloqueExplicacion = document.getElementById("explicacionPreguntaActual");
+      if (bloqueExplicacion) {
+        bloqueExplicacion.innerHTML = notaExtra;
+      } else {
+        const divExp = document.createElement("div");
+        divExp.id = "explicacionPreguntaActual";
+        divExp.innerHTML = notaExtra;
+        examenOpcionesEl.appendChild(divExp);
+      }
+    }
+  }
+
+  function calificarExamen() {
+    examenCalificado = true;
+    clearInterval(intervaloTimer);
+
+    let aciertos = 0;
+    preguntasSimulacro.forEach((p, i) => {
+      if (respuestasUsuario[i] === p.correcta) aciertos += 1;
+    });
+
+    const total = preguntasSimulacro.length;
+    const porcentaje = Math.round((aciertos / total) * 100);
+
+    if (examenResultadoEl) {
+      examenResultadoEl.style.display = "block";
+      examenResultadoEl.innerHTML = `
+        <strong>Resultado del simulacro: ${aciertos}/${total} aciertos (${porcentaje}%)</strong>
+        <p style="margin: 0.35rem 0 0; font-size: 0.9rem;">
+          Navega con "Anterior" y "Siguiente" para revisar las respuestas correctas y su explicación.
+        </p>
+      `;
+    }
+
+    // Si existe la agenda de simulacros, agrega automáticamente un registro con su puntaje
+    if (typeof simulacros !== "undefined" && typeof guardarYRenderSimulacros === "function") {
+      const hoy = new Date();
+      const fechaHoy = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+      const horaHoy = `${String(hoy.getHours()).padStart(2, "0")}:${String(hoy.getMinutes()).padStart(2, "0")}`;
+      simulacros.push({
+        id: `sim-${Date.now()}`,
+        nombre: `Simulacro resuelto (${total} reactivos)`,
+        fecha: fechaHoy,
+        hora: horaHoy,
+        resultado: `${aciertos}/${total} (${porcentaje}%)`
+      });
+      guardarYRenderSimulacros();
+    }
+
+    renderPreguntaActual();
+  }
+
+  function reiniciarExamen() {
+    indicePregunta = 0;
+    respuestasUsuario = Array(preguntasSimulacro.length).fill(null);
+    examenCalificado = false;
+    segundosRestantes = DURACION_SEGUNDOS;
+    if (examenResultadoEl) {
+      examenResultadoEl.style.display = "none";
+      examenResultadoEl.innerHTML = "";
+    }
+    renderPreguntaActual();
+    iniciarCronometroExamen();
+  }
+
+  if (btnPrevPregunta) {
+    btnPrevPregunta.addEventListener("click", () => {
+      if (indicePregunta > 0) {
+        indicePregunta -= 1;
+        renderPreguntaActual();
+      }
+    });
+  }
+
+  if (btnNextPregunta) {
+    btnNextPregunta.addEventListener("click", () => {
+      if (indicePregunta < preguntasSimulacro.length - 1) {
+        indicePregunta += 1;
+        renderPreguntaActual();
+      }
+    });
+  }
+
+  if (btnTerminarExamen) {
+    btnTerminarExamen.addEventListener("click", calificarExamen);
+  }
+
+  if (btnReiniciarExamen) {
+    btnReiniciarExamen.addEventListener("click", reiniciarExamen);
+  }
+
+  renderPreguntaActual();
+  iniciarCronometroExamen();
+  </script>
+</body>
+</html>
+</body>
+</html>

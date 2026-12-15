@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulacros por Preguntas — Pumitas UNAM</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+
+    body.dark-mode {
+      background: #0d1017;
+      color: #f5f5f7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.2rem;
+    }
+
+    body.dark-mode .card {
+      background: #181b22;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #ffffff;
+      color: #1d1d1f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    body.dark-mode .btn {
+      background: #232732;
+      color: #f5f5f7;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-primary {
+      background: #4c51bf;
+      color: #ffffff;
+      border-color: #4c51bf;
+    }
+
+    .selector-cantidades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.85rem 0 0;
+    }
+
+    .pill-cant {
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 81, 191, 0.35);
+      background: transparent;
+      color: #4c51bf;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    body.dark-mode .pill-cant {
+      color: #a5abf9;
+      border-color: rgba(165, 171, 249, 0.4);
+    }
+
+    .pill-cant.activa {
+      background: #4c51bf;
+      color: #ffffff;
+    }
+
+    .timer-badge {
+      font-weight: 800;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+    }
+
+    .opciones-grid {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .opcion-btn {
+      text-align: left;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: rgba(0, 0, 0, 0.02);
+      color: inherit;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    body.dark-mode .opcion-btn {
+      background: #232732;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .opcion-btn.seleccionada {
+      border-color: #4c51bf;
+      background: rgba(76, 81, 191, 0.16);
+      font-weight: 700;
+    }
+
+    .opcion-btn.correcta {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.18);
+      font-weight: 700;
+    }
+
+    .opcion-btn.incorrecta {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.16);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .resultado-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="curso.html" class="btn">← Volver al curso</a>
+      <button type="button" id="themeToggle" class="btn">🌙 Modo oscuro</button>
+    </div>
+
+    <section class="card">
+      <div class="topbar" style="margin-bottom: 0.35rem;">
+        <h1 id="tituloSimulacro" style="margin: 0; font-size: 1.35rem;">Simulacro de 120 preguntas</h1>
+        <span id="timerSim" class="timer-badge">Tiempo: 180:00</span>
+      </div>
+      <p style="margin: 0; opacity: 0.8; font-size: 0.9rem;">
+        Cambia la cantidad de preguntas cuando quieras:
+      </p>
+      <div id="pillsCantidades" class="selector-cantidades"></div>
+    </section>
+
+    <section class="card">
+      <div id="contadorPreg" style="font-size: 0.85rem; opacity: 0.78; margin-bottom: 0.5rem;"></div>
+      <small id="materiaPreg" style="font-weight: 700; opacity: 0.8;"></small>
+      <p id="enunciadoPreg" style="font-weight: 600; font-size: 1.02rem; margin: 0.35rem 0 0;"></p>
+      <div id="opcionesPreg" class="opciones-grid"></div>
+
+      <div class="nav-bar">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btnAnt" class="btn">← Anterior</button>
+          <button type="button" id="btnSig" class="btn">Siguiente →</button>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btnCalificar" class="btn btn-primary">Calificar simulacro</button>
+          <button type="button" id="btnReiniciar" class="btn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="resultadoSim" class="resultado-box"></div>
+    </section>
+  </div>
+
+  <script>
+    // Sincronizar tema oscuro con curso.html
+    const themeToggle = document.getElementById("themeToggle");
+    function aplicarTema(oscuro) {
+      document.body.classList.toggle("dark-mode", oscuro);
+      if (themeToggle) {
+        themeToggle.textContent = oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
+      }
+    }
+    aplicarTema(localStorage.getItem("pumitas_theme") === "dark");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const next = !document.body.classList.contains("dark-mode");
+        localStorage.setItem("pumitas_theme", next ? "dark" : "light");
+        aplicarTema(next);
+      });
+    }
+
+    // Cantidades permitidas y minutos asignados por cada modo
+    const CONFIG_MODOS = {
+      120: 180,
+      90: 135,
+      60: 90,
+      30: 45,
+      10: 15
+    };
+
+    const bancoBase = [
+      {
+        materia: "Matemáticas",
+        pregunta: "Si 2x + 6 = 14, ¿cuál es el valor de x?",
+        opciones: ["2", "3", "4", "5"],
+        correcta: 2,
+        explicacion: "2x = 8 → x = 4."
+      },
+      {
+        materia: "Física",
+        pregunta: "¿Cuál es la unidad en el Sistema Internacional para la fuerza?",
+        opciones: ["Joule", "Watt", "Newton", "Pascal"],
+        correcta: 2,
+        explicacion: "La fuerza se mide en Newtons (N)."
+      },
+      {
+        materia: "Química",
+        pregunta: "¿Qué partícula subatómica tiene carga eléctrica negativa?",
+        opciones: ["Protón", "Neutrón", "Electrón", "Núcleo"],
+        correcta: 2,
+        explicacion: "El electrón tiene carga negativa."
+      },
+      {
+        materia: "Español",
+        pregunta: "¿Cuál palabra es grave con tilde?",
+        opciones: ["Árbol", "Camión", "Lámpara", "Café"],
+        correcta: 0,
+        explicacion: "Árbol lleva acento en la penúltima sílaba y no termina en n, s o vocal."
+      },
+      {
+        materia: "Historia Universal",
+        pregunta: "¿En qué año comenzó la Segunda Guerra Mundial?",
+        opciones: ["1914", "1918", "1939", "1945"],
+        correcta: 2,
+        explicacion: "Inició en septiembre de 1939 con la invasión a Polonia."
+      }
+    ];
+
+    function construirPreguntas(cantidad) {
+      const lista = [];
+      for (let i = 0; i < cantidad; i++) {
+        const base = bancoBase[i % bancoBase.length];
+        const vuelta = Math.floor(i / bancoBase.length) + 1;
+        lista.push({
+          materia: base.materia,
+          pregunta: vuelta === 1 ? base.pregunta : `[Reactivo ${i + 1}] ${base.pregunta}`,
+          opciones: [...base.opciones],
+          correcta: base.correcta,
+          explicacion: base.explicacion
+        });
+      }
+      return lista;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramNum = Number(params.get("preguntas"));
+    let cantidadActual = CONFIG_MODOS[paramNum] ? paramNum : 120;
+
+    let preguntas = [];
+    let respuestas = [];
+    let idxActual = 0;
+    let calificado = false;
+    let segundos = 0;
+    let timerId = null;
+
+    const tituloSimulacro = document.getElementById("tituloSimulacro");
+    const pillsCantidades = document.getElementById("pillsCantidades");
+    const timerSim = document.getElementById("timerSim");
+    const contadorPreg = document.getElementById("contadorPreg");
+    const materiaPreg = document.getElementById("materiaPreg");
+    const enunciadoPreg = document.getElementById("enunciadoPreg");
+    const opcionesPreg = document.getElementById("opcionesPreg");
+    const resultadoSim = document.getElementById("resultadoSim");
+
+    function renderPills() {
+      if (!pillsCantidades) return;
+      pillsCantidades.innerHTML = "";
+      Object.keys(CONFIG_MODOS).map(Number).forEach((cant) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-cant${cant === cantidadActual ? " activa" : ""}`;
+        btn.textContent = `${cant} preguntas`;
+        btn.addEventListener("click", () => iniciarModo(cant));
+        pillsCantidades.appendChild(btn);
+      });
+    }
+
+    function formatear(seg) {
+      const m = Math.floor(seg / 60);
+      const s = seg % 60;
+      return `Tiempo: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function iniciarModo(cant) {
+      cantidadActual = CONFIG_MODOS[cant] ? cant : 120;
+      preguntas = construirPreguntas(cantidadActual);
+      respuestas = Array(cantidadActual).fill(null);
+      idxActual = 0;
+      calificado = false;
+      segundos = CONFIG_MODOS[cantidadActual] * 60;
+
+      if (tituloSimulacro) {
+        tituloSimulacro.textContent = `Simulacro de ${cantidadActual} preguntas`;
+      }
+      if (resultadoSim) {
+        resultadoSim.style.display = "none";
+        resultadoSim.innerHTML = "";
+      }
+
+      renderPills();
+      renderPregunta();
+      clearInterval(timerId);
+      if (timerSim) timerSim.textContent = formatear(segundos);
+
+      timerId = setInterval(() => {
+        if (calificado) {
+          clearInterval(timerId);
+          return;
+        }
+        segundos -= 1;
+        if (timerSim) timerSim.textContent = formatear(Math.max(0, segundos));
+        if (segundos <= 0) {
+          clearInterval(timerId);
+          calificar();
+        }
+      }, 1000);
+    }
+
+    function renderPregunta() {
+      const p = preguntas[idxActual];
+      if (!p || !opcionesPreg) return;
+
+      if (contadorPreg) contadorPreg.textContent = `Pregunta ${idxActual + 1} de ${preguntas.length}`;
+      if (materiaPreg) materiaPreg.textContent = p.materia.toUpperCase();
+      if (enunciadoPreg) enunciadoPreg.textContent = p.pregunta;
+
+      opcionesPreg.innerHTML = "";
+      const letras = ["A", "B", "C", "D"];
+
+      p.opciones.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opcion-btn";
+        btn.textContent = `${letras[idx]}) ${op}`;
+
+        if (!calificado) {
+          if (respuestas[idxActual] === idx) btn.classList.add("seleccionada");
+          btn.addEventListener("click", () => {
+            respuestas[idxActual] = idx;
+            renderPregunta();
+          });
+        } else {
+          btn.disabled = true;
+          if (idx === p.correcta) btn.classList.add("correcta");
+          else if (respuestas[idxActual] === idx) btn.classList.add("incorrecta");
+        }
+        opcionesPreg.appendChild(btn);
+      });
+
+      if (calificado && p.explicacion) {
+        const exp = document.createElement("p");
+        exp.style.margin = "0.6rem 0 0";
+        exp.style.fontSize = "0.9rem";
+        exp.innerHTML = `<strong>Explicación:</strong> ${p.explicacion}`;
+        opcionesPreg.appendChild(exp);
+      }
+    }
+
+    function calificar() {
+      calificado = true;
+      clearInterval(timerId);
+      let aciertos = 0;
+      preguntas.forEach((p, i) => {
+        if (respuestas[i] === p.correcta) aciertos += 1;
+      });
+      const porc = Math.round((aciertos / preguntas.length) * 100);
+      if (resultadoSim) {
+        resultadoSim.style.display = "block";
+        resultadoSim.innerHTML = `
+          <strong>Resultado (${cantidadActual} preguntas): ${aciertos}/${preguntas.length} aciertos (${porc}%)</strong>
+          <p style="margin: 0.35rem 0 0; font-size: 0.9rem;">
+            Usa Anterior y Siguiente para revisar cada reactivo.
+          </p>
+        `;
+      }
+      renderPregunta();
+    }
+
+    document.getElementById("btnAnt")?.addEventListener("click", () => {
+      if (idxActual > 0) {
+        idxActual -= 1;
+        renderPregunta();
+      }
+    });
+
+    document.getElementById("btnSig")?.addEventListener("click", () => {
+      if (idxActual < preguntas.length - 1) {
+        idxActual += 1;
+        renderPregunta();
+      }
+    });
+
+    document.getElementById("btnCalificar")?.addEventListener("click", calificar);
+    document.getElementById("btnReiniciar")?.addEventListener("click", () => iniciarModo(cantidadActual));
+
+    iniciarModo(cantidadActual);
+  </script>
+</body>
+</html>

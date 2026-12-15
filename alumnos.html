@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Alumnos — Horario y Asistencia</title>
+  <style>
+    :root {
+  --bg: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.82);
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0f3d68;        /* Tu azul del curso como acento principal */
+  --accent-gold: #c59b27;   /* Detalle dorado sutil */
+  --border: rgba(0, 0, 0, 0.08);
+  --focus-ring: rgba(15, 61, 104, 0.18);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.top-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
+}
+
+.top-nav a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  animation: fadeUp 0.45s var(--ease-apple) both;
+}
+
+header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  animation: fadeUp 0.55s var(--ease-apple) both;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #ffffff;
+  transition: border-color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+textarea[readonly] {
+  background: #f5f5f7;
+  color: var(--text);
+  resize: vertical;
+}
+
+button {
+  background: var(--accent);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-apple), opacity 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 61, 104, 0.2);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.status-msg {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  min-height: 1.2em;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="Navegación">
+      <a class="btn btn-blanco" href="index.html">← Inicio del curso</a>
+      <a class="btn btn-blanco" href="horario.html">Editar mi horario</a>
+    </nav>
+
+    <header>
+      <h1>Portal de Alumnos Inscritos</h1>
+      <p>Revisa el horario que armaste y envía tu registro junto con tu asistencia.</p>
+    </header>
+
+    <section>
+      <div id="avisoSinHorario" class="notice-empty" hidden>
+        No detectamos un horario guardado en este navegador todavía. Ármalo primero para que aparezca aquí automáticamente.
+        <br />
+        <a href="horario.html">Ir a armar mi horario →</a>
+      </div>
+
+      <form id="portalForm">
+        <div class="field">
+          <label for="alumnoNombre">Nombre completo</label>
+          <input type="text" id="alumnoNombre" required placeholder="Ej. Ana López Pérez" />
+        </div>
+
+        <div class="field">
+          <label for="alumnoCorreo">Correo registrado en el curso</label>
+          <input type="email" id="alumnoCorreo" required placeholder="alumno@correo.com" />
+        </div>
+
+        <div class="field">
+          <label for="horarioResumen">Horario armado automáticamente</label>
+          <textarea
+            id="horarioResumen"
+            rows="4"
+            readonly
+            placeholder="Aquí aparecerá tu horario de horario.html..."
+          ></textarea>
+          <div class="inline-help">
+            <span>Tomado de tu horario guardado en este navegador.</span>
+            <a href="horario.html">Modificar horario</a>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="asistenciaEstado">Pase de lista / asistencia</label>
+          <select id="asistenciaEstado" required>
+            <option value="Presente en sesión">Presente en sesión</option>
+            <option value="Justificante / aviso previo">Justificante / aviso previo</option>
+          </select>
+        </div>
+
+        <button type="submit">Enviar horario y asistencia</button>
+        <p class="status-msg" id="estadoEnvio" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const HORARIO_KEY = "pumitas_horario_v1";
+    const DIAS_ORDEN = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzzoSMi1cAVqlnFGPO7n5oT1DR-WJ4r4Y_8fZ7I26ShRUVXsNrDfREnMSAsOMAYQTVD-A/exec";
+
+    function obtenerHorarioFormateado() {
+      const raw = localStorage.getItem(HORARIO_KEY);
+      if (!raw) return { texto: "", dias: [] };
+
+      let entries = [];
+      try {
+        entries = JSON.parse(raw);
+      } catch {
+        return { texto: "", dias: [] };
+      }
+
+      if (!Array.isArray(entries) || !entries.length) {
+        return { texto: "", dias: [] };
+      }
+
+      const lineas = [];
+      const diasActivos = [];
+
+      DIAS_ORDEN.forEach((dia) => {
+        const clasesDia = entries
+          .filter((item) => Array.isArray(item.days) && item.days.includes(dia))
+          .sort((a, b) => String(a.start || "").localeCompare(String(b.start || "")));
+
+        if (clasesDia.length) {
+          diasActivos.push(dia);
+          const detalle = clasesDia
+            .map((c) => `${c.start}-${c.end} ${c.subject}`)
+            .join(" | ");
+          lineas.push(`${dia}: ${detalle}`);
+        }
+      });
+
+      return { texto: lineas.join("\n"), dias: diasActivos };
+    }
+
+    function cargarHorarioEnFormulario() {
+      const campoHorario = document.getElementById("horarioResumen");
+      const aviso = document.getElementById("avisoSinHorario");
+      const { texto } = obtenerHorarioFormateado();
+
+      if (texto) {
+        campoHorario.value = texto;
+        aviso.hidden = true;
+      } else {
+        campoHorario.value = "";
+        aviso.hidden = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarHorarioEnFormulario);
+    window.addEventListener("focus", cargarHorarioEnFormulario);
+
+    document.getElementById("portalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("estadoEnvio");
+      const { texto, dias } = obtenerHorarioFormateado();
+
+      if (!texto) {
+        statusEl.textContent = "Primero arma tu horario en la sección de horario para poder enviarlo.";
+        return;
+      }
+
+      const payload = {
+        fechaRegistro: new Date().toISOString(),
+        nombre: document.getElementById("alumnoNombre").value.trim(),
+        correo: document.getElementById("alumnoCorreo").value.trim(),
+        dias: dias.join(", "),
+        horario: texto,
+        asistencia: document.getElementById("asistenciaEstado").value
+      };
+
+      if (!ENDPOINT_URL) {
+        statusEl.textContent = "Falta configurar ENDPOINT_URL.";
+        return;
+      }
+
+      try {
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "Listo: tu horario y asistencia se enviaron al registro.";
+        e.target.reset();
+        cargarHorarioEnFormulario();
+      } catch {
+        statusEl.textContent = "No se pudo enviar en este momento. Intenta de nuevo.";
+      }
+    });
+  </script>
+</body>
+</html>
