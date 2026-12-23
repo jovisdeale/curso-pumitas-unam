@@ -843,8 +843,8 @@
       document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
-        ? "Sincronización en vivo (respaldo local de preguntas)"
-        : `Sincronización en vivo · Banco: ${fuenteBanco}`;
+        ? "Sincronización en vivo (respaldo local de preguntas) · v3"
+        : `Sincronización en vivo · Banco: ${fuenteBanco} · v3`;
 
       // Si recargaste la página, recupera tu avance en lugar de reiniciarlo
       const previo = reto.progreso?.[uid];
