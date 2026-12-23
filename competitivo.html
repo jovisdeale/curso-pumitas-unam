@@ -901,6 +901,9 @@
         return;
       }
       currentUser = user;
+      await import("./liquidar.js")
+        .then(m => m.liquidarPendientes(db, user.uid))
+        .catch(err => console.warn("No se pudieron guardar duelos pendientes:", err));
       const snap = await getDoc(doc(db, "usuarios", user.uid));
       if (snap.exists()) miPerfil = { ...miPerfil, ...snap.data() };
 

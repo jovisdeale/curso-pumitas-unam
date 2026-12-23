@@ -1242,6 +1242,9 @@
       currentUser = user;
       escucharSolicitudesRecibidas();
       escucharRetosRecibidos();
+      await import("./liquidar.js")
+        .then(m => m.liquidarPendientes(db, user.uid))
+        .catch(err => console.warn("No se pudieron guardar duelos pendientes:", err));
       await cargarPerfil();
     });
 
@@ -1278,6 +1281,22 @@
         currentData = inicial;
       } else {
         currentData = miSnap.data();
+      }
+
+      // Amigos por solicitudes aceptadas (aunque no se guardaran en tu lista)
+      try {
+        const sols = collection(db, "solicitudesAmistad");
+        const [de, para] = await Promise.all([
+          getDocs(query(sols, where("deUid", "==", currentUser.uid), where("estado", "==", "aceptada"))),
+          getDocs(query(sols, where("paraUid", "==", currentUser.uid), where("estado", "==", "aceptada")))
+        ]);
+        currentData.amigos = [...new Set([
+          ...(currentData.amigos || []),
+          ...de.docs.map(d => d.data().paraUid),
+          ...para.docs.map(d => d.data().deUid)
+        ])];
+      } catch (err) {
+        console.warn("No se pudieron leer las solicitudes aceptadas:", err);
       }
 
       const objetivoUid = perfilUidParam || currentUser.uid;
@@ -1436,6 +1455,14 @@
         const misAmigos = currentData?.amigos || [];
         const encontrados = [];
 
+        const enviadas = new Set();
+        try {
+          const sols = await getDocs(query(collection(db, "solicitudesAmistad"), where("deUid", "==", currentUser.uid)));
+          sols.forEach(s => { if (s.data().estado === "pendiente") enviadas.add(s.data().paraUid); });
+        } catch (err) {
+          console.warn("No se pudieron leer tus solicitudes:", err);
+        }
+
         querySnap.forEach((docSnap) => {
           if (docSnap.id === currentUser.uid) return;
           const d = docSnap.data();
@@ -1455,8 +1482,7 @@
         for (const u of encontrados) {
           const yaEsAmigo = misAmigos.includes(u.id);
           const solId = `${currentUser.uid}_${u.id}`;
-          const solSnap = await getDoc(doc(db, "solicitudesAmistad", solId));
-          const yaEnviada = solSnap.exists() && solSnap.data()?.estado === "pendiente";
+          const yaEnviada = enviadas.has(u.id);
 
           const div = document.createElement("div");
           div.className = "search-result";
@@ -1475,17 +1501,23 @@
           const btn = div.querySelector("button");
           if (!yaEsAmigo && !yaEnviada) {
             btn.addEventListener("click", async () => {
-              await setDoc(doc(db, "solicitudesAmistad", solId), {
-                deUid: currentUser.uid,
-                paraUid: u.id,
-                deNombre: currentData?.nombre || currentUser.email?.split("@")[0] || "Alumno",
-                paraNombre: u.nombre || "Alumno",
-                estado: "pendiente",
-                creadoEn: serverTimestamp()
-              }, { merge: true });
-              btn.textContent = "Solicitud enviada";
               btn.disabled = true;
-              btn.classList.remove("btn-green");
+              try {
+                await setDoc(doc(db, "solicitudesAmistad", solId), {
+                  deUid: currentUser.uid,
+                  paraUid: u.id,
+                  deNombre: currentData?.nombre || currentUser.email?.split("@")[0] || "Alumno",
+                  paraNombre: u.nombre || "Alumno",
+                  estado: "pendiente",
+                  creadoEn: serverTimestamp()
+                }, { merge: true });
+                btn.textContent = "Solicitud enviada";
+                btn.disabled = true;
+                btn.classList.remove("btn-green");
+              } catch (err) {
+                btn.disabled = false;
+                alert("No se pudo enviar la solicitud: " + err.message);
+              }
             });
           }
           cont.appendChild(div);

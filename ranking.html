@@ -98,6 +98,9 @@
     onAuthStateChanged(auth, (user) => {
       if (!user) { window.location.href = "login.html"; return; }
       if (parar) parar();
+      import("./liquidar.js")
+        .then(m => m.liquidarPendientes(db, user.uid))
+        .catch(err => console.warn("No se pudieron guardar duelos pendientes:", err));
 
       const q = query(collection(db, "usuarios"), orderBy("eloGlobal", "desc"), limit(500));
       parar = onSnapshot(q, (snap) => {
