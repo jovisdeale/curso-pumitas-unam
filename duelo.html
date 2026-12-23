@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duelo en Vivo · Arena Pumitas</title>
+  <style>
+    :root {
+      --bg-canvas: #070c18;
+      --bg-card: #111c33;
+      --bg-input: #16223b;
+      --bg-hover: #1e2d4d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #122142 0%, var(--bg-canvas) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .arena {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .player-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-name { font-weight: 800; font-size: 15px; }
+    .player-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .score-box { text-align: right; }
+
+    .score-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: #93c5fd;
+    }
+
+    .clock {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pregunta {
+      font-size: 20px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .opt-btn.ok {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--accent-green);
+    }
+
+    .opt-btn.bad {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--accent-red);
+    }
+
+    .opt-btn:disabled { cursor: default; opacity: 0.9; }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .scoreboard { grid-template-columns: 1fr; }
+      .opciones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="arena">
+    <section class="scoreboard">
+      <div class="player-card">
+        <div>
+          <div id="yoNombre" class="player-name">Tú</div>
+          <div id="yoMeta" class="player-sub">Elo --</div>
+        </div>
+        <div class="score-box">
+          <div id="yoPuntos" class="score-num">0</div>
+          <div id="yoProg" class="player-sub">0/?</div>
+        </div>
+      </div>
+
+      <div id="reloj" class="clock">02:00</div>
+
+      <div class="player-card">
+        <div>
+          <div id="rivalNombre" class="player-name">Oponente</div>
+          <div id="rivalMeta" class="player-sub">Esperando...</div>
+        </div>
+        <div class="score-box">
+          <div id="rivalPuntos" class="score-num">0</div>
+          <div id="rivalProg" class="player-sub">0/?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="meta-row">
+        <span id="lblMateria">Materia</span>
+        <span id="lblEstado">Sincronizando...</span>
+      </div>
+
+      <div id="vistaJuego">
+        <p id="txtPregunta" class="pregunta">Cargando reactivos...</p>
+        <div id="boxOpciones" class="opciones" style="margin-top:16px;"></div>
+      </div>
+
+      <div id="vistaResultado" class="hidden" style="text-align:center; display:flex; flex-direction:column; gap:12px;">
+        <h2 id="resTitulo" style="font-size:26px;">Duelo terminado</h2>
+        <p id="resDetalle" style="color:var(--text-muted);"></p>
+        <p id="resElo" style="font-weight:800; color:#93c5fd;"></p>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-secondary" href="competitivo.html">← Volver al lobby</a>
+        <span id="hintSync" style="font-size:12px; color:var(--text-muted);"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      doc,
+      getDoc,
+      updateDoc,
+      onSnapshot,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const BANCO_RESPALDO = {
+      matematicas: [
+        { id: "m_1000_1", elo: 1000, q: "¿Cuál es la derivada de x²?", opts: ["2x", "x", "x²", "2"], ans: 0 },
+        { id: "m_1000_2", elo: 1050, q: "Resuelve: 3x + 6 = 21", opts: ["3", "5", "7", "9"], ans: 2 },
+        { id: "m_1250_1", elo: 1250, q: "Factoriza: x² - 9", opts: ["(x-9)²", "(x-3)(x+3)", "(x-3)²", "x(x-9)"], ans: 1 },
+        { id: "m_1250_2", elo: 1300, q: "Log₁₀(1000) es igual a:", opts: ["2", "3", "4", "10"], ans: 1 },
+        { id: "m_1500_1", elo: 1500, q: "¿Cuánto vale sen(90°)?", opts: ["0", "1", "-1", "√2/2"], ans: 1 }
+      ],
+      espanol: [
+        { id: "e_1000_1", elo: 1000, q: "¿Qué función predomina en un poema lírico?", opts: ["Referencial", "Emotiva", "Apelativa", "Fática"], ans: 1 },
+        { id: "e_1250_1", elo: 1250, q: "Núcleo del sintagma nominal:", opts: ["Adverbio", "Sustantivo", "Preposición", "Conjunción"], ans: 1 },
+        { id: "e_1500_1", elo: 1500, q: "Tiempo verbal de 'hubiera estudiado':", opts: ["Pretérito perfecto", "Pluscuamperfecto subjuntivo", "Futuro simple", "Condicional"], ans: 1 }
+      ],
+      fisica: [
+        { id: "f_1000_1", elo: 1000, q: "Unidad SI de fuerza:", opts: ["Joule", "Watt", "Newton", "Pascal"], ans: 2 },
+        { id: "f_1250_1", elo: 1250, q: "Ley de Ohm:", opts: ["V = I/R", "V = I·R", "P = V·R", "R = I·V"], ans: 1 },
+        { id: "f_1500_1", elo: 1500, q: "Si la velocidad se duplica, la energía cinética:", opts: ["Se duplica", "Se cuadruplica", "Se reduce a la mitad", "No cambia"], ans: 1 }
+      ],
+      quimica: [
+        { id: "q_1000_1", elo: 1000, q: "Símbolo químico del potasio:", opts: ["P", "Po", "K", "Pt"], ans: 2 },
+        { id: "q_1250_1", elo: 1250, q: "pH de una disolución neutra a 25 °C:", opts: ["0", "5", "7", "14"], ans: 2 },
+        { id: "q_1500_1", elo: 1500, q: "Número de Avogadro aproximado:", opts: ["6.02×10²³", "3.0×10⁸", "9.81×10²", "1.6×10⁻¹⁹"], ans: 0 }
+      ],
+      historia: [
+        { id: "h_1000_1", elo: 1000, q: "Año de inicio de la Independencia de México:", opts: ["1808", "1810", "1821", "1910"], ans: 1 },
+        { id: "h_1250_1", elo: 1250, q: "Constitución mexicana vigente:", opts: ["1824", "1857", "1917", "1929"], ans: 2 },
+        { id: "h_1500_1", elo: 1500, q: "Tratado que puso fin a la Primera Guerra Mundial:", opts: ["Yalta", "Versalles", "Utrecht", "París"], ans: 1 }
+      ]
+    };
+
+  const RUTAS_MATERIA_150 = {
+  biologia: "./biologia_150.json",
+  espanol: "./espanol_150.json",
+  filosofia: "./filosofia_150.json",
+  fisica: "./fisica_150.json",
+  geografia: "./geografia_150.json",
+  historia_mexico: "./historia_mexico_150.json",
+  historia_universal: "./historia_universal_150.json",
+  literatura: "./literatura_150.json",
+  matematicas: "./matematicas_150.json",
+  quimica: "./quimica_150.json"
+};
+    let BANCO_UNAM_CACHE = null;
+    let usoRespaldo = false;
+    let fuenteBanco = "respaldo local";
+
+    function normalizarClave(str = "") {
+      return String(str)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function rngFromSeed(seedStr) {
+      let s = hashSeed(seedStr) || 1;
+      return () => {
+        s = (s + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function resolverIndiceRespuesta(candidato, opts) {
+      if (!Array.isArray(opts) || !opts.length) return -1;
+
+      if (typeof candidato === "number" && Number.isInteger(candidato)) {
+        if (candidato >= 0 && candidato < opts.length) return candidato;
+        return -1;
+      }
+
+      if (typeof candidato === "string") {
+        const limpio = candidato.trim();
+        const letras = { a: 0, b: 1, c: 2, d: 3, e: 4 };
+        const lower = limpio.toLowerCase();
+        if (lower in letras && letras[lower] < opts.length) {
+          return letras[lower];
+        }
+        if (/^\d+$/.test(limpio)) {
+          const num = Number(limpio);
+          if (num >= 0 && num < opts.length) return num;
+        }
+        const idxExacto = opts.findIndex(o => String(o).trim() === limpio);
+        if (idxExacto >= 0) return idxExacto;
+        const idxCase = opts.findIndex(o => String(o).trim().toLowerCase() === lower);
+        if (idxCase >= 0) return idxCase;
+      }
+
+      return -1;
+    }
+
+    function normalizarPregunta(raw, fallbackId, fallbackElo) {
+      if (!raw || typeof raw !== "object") return null;
+      if (raw.activa === false) return null;
+
+      const q = String(raw.pregunta ?? raw.q ?? raw.enunciado ?? "").trim();
+      const optsRaw = Array.isArray(raw.opciones)
+        ? raw.opciones
+        : Array.isArray(raw.opts)
+          ? raw.opts
+          : [];
+      const opts = optsRaw.map(o => String(o ?? "").trim()).filter(Boolean);
+
+      if (!q || opts.length < 2) return null;
+
+      const candidato =
+        raw.respuestaCorrecta ??
+        raw.ans ??
+        raw.respuesta ??
+        raw.correcta ??
+        raw.correct ??
+        raw.answer;
+
+      let ans = resolverIndiceRespuesta(candidato, opts);
+      if (ans < 0) return null;
+
+      const eloBase =
+        raw.elo ??
+        raw.nivel ??
+        (typeof raw.eloMin === "number" && typeof raw.eloMax === "number"
+          ? Math.round((raw.eloMin + raw.eloMax) / 2)
+          : raw.eloMin ?? fallbackElo ?? 1000);
+
+      return {
+        id: raw.id ?? fallbackId,
+        elo: Number(eloBase) || 1000,
+        q,
+        opts,
+        ans,
+        explicacion: raw.explicacion ?? ""
+      };
+    }
+
+    async function cargarBancoUnam() {
+      if (BANCO_UNAM_CACHE) return BANCO_UNAM_CACHE;
+      if (window.location.protocol === "file:") return null;
+      try {
+        const res = await fetch("./data/banco-unam.json", { cache: "no-store" });
+        if (!res.ok) return null;
+        BANCO_UNAM_CACHE = await res.json();
+        return BANCO_UNAM_CACHE;
+      } catch {
+        return null;
+      }
+    }
+
+    function extraerListaDesdeObjeto(data, materiaKey) {
+      if (!data) return [];
+      if (Array.isArray(data)) {
+        return data.filter(p => !p?.materia || normalizarClave(p.materia) === materiaKey);
+      }
+
+      const entries = Object.entries(data);
+      const match = entries.find(([k]) => normalizarClave(k) === materiaKey);
+      if (match) {
+        const val = match[1];
+        if (Array.isArray(val)) return val;
+        if (val && typeof val === "object") {
+          if (Array.isArray(val.preguntas)) return val.preguntas;
+          return Object.entries(val).flatMap(([tierKey, arr]) => {
+            if (!Array.isArray(arr)) return [];
+            const eloTier = Number(String(tierKey).replace(/\D+/g, "")) || 1000;
+            return arr.map(item => ({ ...item, elo: item?.elo ?? item?.nivel ?? eloTier }));
+          });
+        }
+      }
+
+      if (data.materias && typeof data.materias === "object") {
+        return extraerListaDesdeObjeto(data.materias, materiaKey);
+      }
+      if (Array.isArray(data.preguntas)) {
+        return data.preguntas.filter(p => normalizarClave(p?.materia || "") === materiaKey);
+      }
+      return [];
+    }
+
+    function obtenerTierElo(elo) {
+      if (elo >= 1450) return 1500;
+      if (elo >= 1150) return 1250;
+      return 1000;
+    }
+
+    function leerHistorialVistas(materia) {
+      try {
+        return JSON.parse(localStorage.getItem(`pumitas_vistas_${materia}`) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarHistorialVistas(materia, idsNuevos) {
+      try {
+        const prev = leerHistorialVistas(materia);
+        const merged = [...new Set([...prev, ...idsNuevos])].slice(-40);
+        localStorage.setItem(`pumitas_vistas_${materia}`, JSON.stringify(merged));
+      } catch {
+        // Ignorar errores de almacenamiento
+      }
+    }
+
+    async function obtenerPoolMateria(materia, eloObjetivo) {
+      const materiaKey = normalizarClave(materia);
+      const tier = obtenerTierElo(eloObjetivo);
+      const rawItems = [];
+      const fuentes = [];
+
+      const bancoUnam = await cargarBancoUnam();
+      if (bancoUnam) {
+        const desdeUnam = extraerListaDesdeObjeto(bancoUnam, materiaKey);
+        if (desdeUnam.length) {
+          rawItems.push(...desdeUnam);
+          fuentes.push("banco-unam.json");
+        }
+      }
+
+      const rutaArchivo = RUTAS_MATERIA_150[materiaKey] || `./${materiaKey}_150.json`;
+      if (rawItems.length < 10 && window.location.protocol !== "file:") {
+        try {
+          const res = await fetch(rutaArchivo, { cache: "no-store" });
+          if (res.ok) {
+            const jsonMat = await res.json();
+            const desdeMat = extraerListaDesdeObjeto(jsonMat, materiaKey);
+            if (desdeMat.length) {
+              rawItems.push(...desdeMat);
+              fuentes.push(rutaArchivo.replace("./", ""));
+            }
+          }
+        } catch {
+          // Ignorar si no existe ese archivo suelto
+        }
+      }
+
+      const normalizadas = rawItems
+        .map((p, i) => normalizarPregunta(p, `${materiaKey}_${p?.elo ?? tier}_${i}`, p?.elo ?? tier))
+        .filter(Boolean);
+
+      if (!normalizadas.length) {
+        usoRespaldo = true;
+        fuenteBanco = "respaldo local";
+        const fallback = BANCO_RESPALDO[materiaKey] || BANCO_RESPALDO.matematicas;
+        return fallback
+          .map((p, i) => normalizarPregunta(p, `${materiaKey}_fb_${i}`, p.elo ?? 1000))
+          .filter(Boolean);
+      }
+
+      usoRespaldo = false;
+      fuenteBanco = fuentes.join(" + ");
+      return normalizadas;
+    }
+
+    async function seleccionarPreguntas(materia, total, seedStr, eloObjetivo = 1000) {
+      const pool = await obtenerPoolMateria(materia, eloObjetivo);
+      if (!pool.length) return [];
+
+      const materiaKey = normalizarClave(materia);
+      const tier = obtenerTierElo(eloObjetivo);
+      const vistas = new Set(leerHistorialVistas(materiaKey));
+      const rand = rngFromSeed(`${seedStr}_${tier}`);
+
+      const shuffleConSeed = (arr) => {
+        const copia = [...arr];
+        for (let i = copia.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+      };
+
+      const delTier = pool.filter(p => obtenerTierElo(p.elo) === tier);
+      const tierNoVistas = shuffleConSeed(delTier.filter(p => !vistas.has(p.id)));
+      const tierVistas = shuffleConSeed(delTier.filter(p => vistas.has(p.id)));
+
+      const resto = shuffleConSeed(pool.filter(p => obtenerTierElo(p.elo) !== tier))
+        .sort((a, b) => Math.abs(a.elo - eloObjetivo) - Math.abs(b.elo - eloObjetivo));
+
+      const elegidas = [...tierNoVistas, ...tierVistas, ...resto].slice(0, Math.min(total, pool.length));
+      guardarHistorialVistas(materiaKey, elegidas.map(p => p.id));
+      return elegidas;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const retoId = params.get("id");
+    const botParam = params.get("bot");
+
+    let currentUser = null;
+    let miPerfil = { nombre: "Aspirante", eloGlobal: 1000 };
+    let preguntas = [];
+    let indice = 0;
+    let misPuntos = 0;
+    let terminado = false;
+    let segundosRestantes = 120;
+    let timerId = null;
+    let esRetador = true;
+    let unsubReto = null;
+    let botTimerId = null;
+    let botPuntos = 0;
+    let botIndice = 0;
+
+    function calcularTitulo(elo) {
+      if (elo >= 2000) return "GP";
+      if (elo >= 1700) return "MP";
+      if (elo >= 1400) return "ES";
+      if (elo >= 1100) return "PM";
+      return "ASP";
+    }
+
+    function calcularDeltaElo(miElo, rivalElo, resultado) {
+      const esperado = 1 / (1 + Math.pow(10, (rivalElo - miElo) / 400));
+      return Math.round(24 * (resultado - esperado));
+    }
+
+    function formatClock(seg) {
+      const s = Math.max(0, seg);
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function renderPregunta() {
+      if (terminado || indice >= preguntas.length) return;
+      const item = preguntas[indice];
+      document.getElementById("txtPregunta").textContent = item.q;
+      document.getElementById("lblEstado").textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
+      document.getElementById("yoProg").textContent = `${indice}/${preguntas.length}`;
+
+      const box = document.getElementById("boxOpciones");
+      box.innerHTML = "";
+      item.opts.forEach((texto, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = texto;
+        btn.onclick = () => responder(idx, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    async function responder(idx, btnClicked) {
+      if (terminado) return;
+      const item = preguntas[indice];
+      const botones = [...document.querySelectorAll(".opt-btn")];
+      botones.forEach(b => (b.disabled = true));
+
+      const correcta = idx === item.ans;
+      btnClicked.classList.add(correcta ? "ok" : "bad");
+      if (!correcta) botones[item.ans]?.classList.add("ok");
+
+      if (correcta) {
+        misPuntos += 1;
+        document.getElementById("yoPuntos").textContent = String(misPuntos);
+      }
+
+      indice += 1;
+      document.getElementById("yoProg").textContent = `${indice}/${preguntas.length}`;
+
+      if (retoId) {
+        const campo = esRetador ? "progreso.retador" : "progreso.retado";
+        await updateDoc(doc(db, "retos", retoId), {
+          [`${campo}.indice`]: indice,
+          [`${campo}.puntos`]: misPuntos,
+          [`${campo}.terminado`]: indice >= preguntas.length,
+          [`${campo}.actualizadoEn`]: serverTimestamp()
+        });
+      }
+
+      setTimeout(() => {
+        if (indice >= preguntas.length) {
+          finalizarDuelo("Completaste todas las preguntas");
+        } else {
+          renderPregunta();
+        }
+      }, 650);
+    }
+
+    function iniciarReloj() {
+      clearInterval(timerId);
+      document.getElementById("reloj").textContent = formatClock(segundosRestantes);
+      timerId = setInterval(() => {
+        segundosRestantes -= 1;
+        document.getElementById("reloj").textContent = formatClock(segundosRestantes);
+        if (segundosRestantes <= 0) {
+          clearInterval(timerId);
+          finalizarDuelo("Se agotó el tiempo");
+        }
+      }, 1000);
+    }
+
+    async function finalizarDuelo(motivo, rivalPuntosFinal = null, rivalEloFinal = 1000) {
+      if (terminado) return;
+      terminado = true;
+      clearInterval(timerId);
+      clearInterval(botTimerId);
+      if (unsubReto) unsubReto();
+
+      const rivalPts = rivalPuntosFinal ?? botPuntos;
+      let resultado = 0.5;
+      let titulo = "Empate";
+      if (misPuntos > rivalPts) { resultado = 1; titulo = "¡Victoria!"; }
+      else if (misPuntos < rivalPts) { resultado = 0; titulo = "Derrota"; }
+
+      const miElo = miPerfil.eloGlobal ?? 1000;
+      const delta = calcularDeltaElo(miElo, rivalEloFinal, resultado);
+      const nuevoElo = Math.max(100, miElo + delta);
+
+      document.getElementById("vistaJuego").classList.add("hidden");
+      const vistaRes = document.getElementById("vistaResultado");
+      vistaRes.classList.remove("hidden");
+      document.getElementById("resTitulo").textContent = titulo;
+      document.getElementById("resDetalle").textContent = `${motivo} · Marcador: ${misPuntos} - ${rivalPts}`;
+      document.getElementById("resElo").textContent = `Elo: ${miElo} → ${nuevoElo} (${delta >= 0 ? "+" : ""}${delta} · ${calcularTitulo(nuevoElo)})`;
+
+      if (retoId) {
+        const campo = esRetador ? "progreso.retador" : "progreso.retado";
+        try {
+          await runTransaction(db, async (tx) => {
+            const retoRef = doc(db, "retos", retoId);
+            const retoSnap = await tx.get(retoRef);
+            if (!retoSnap.exists()) return;
+            const data = retoSnap.data();
+            const yaAplicoElo = Boolean(data.eloAplicado?.[currentUser.uid]);
+
+            tx.update(retoRef, {
+              [`${campo}.terminado`]: true,
+              [`${campo}.puntos`]: misPuntos,
+              estado: "finalizado"
+            });
+
+            if (!yaAplicoElo) {
+              const userRef = doc(db, "usuarios", currentUser.uid);
+              tx.update(userRef, { eloGlobal: nuevoElo });
+              tx.update(retoRef, { [`eloAplicado.${currentUser.uid}`]: true });
+            }
+          });
+        } catch (err) {
+          console.warn("No se pudo aplicar transacción de Elo:", err);
+        }
+      }
+    }
+
+    async function iniciarModoBot() {
+      const materia = params.get("materia") || "matematicas";
+      const total = Number(params.get("n") || 5);
+      const eloBot = Number((botParam || "bot_1000").split("_")[1]) || 1000;
+      const probAcierto = eloBot >= 1500 ? 0.85 : eloBot >= 1250 ? 0.68 : 0.5;
+
+      segundosRestantes = total * 24;
+      document.getElementById("lblMateria").textContent = `Materia: ${materia}`;
+      document.getElementById("rivalNombre").textContent = `Bot (${eloBot} Elo)`;
+      document.getElementById("rivalMeta").textContent = `${calcularTitulo(eloBot)} · Entrenamiento`;
+      document.getElementById("rivalProg").textContent = `0/${total}`;
+
+      try {
+        preguntas = await seleccionarPreguntas(materia, total, `bot_${Date.now()}`, eloBot);
+      } catch (err) {
+        console.error("Error al iniciar modo bot:", err);
+        document.getElementById("lblEstado").textContent = "Error";
+        document.getElementById("txtPregunta").textContent = "No se pudieron cargar las preguntas del duelo.";
+        document.getElementById("hintSync").textContent = String(err.message || err);
+        return;
+      }
+
+      if (!preguntas.length) {
+        document.getElementById("lblEstado").textContent = "Sin preguntas";
+        document.getElementById("txtPregunta").textContent = `No hay preguntas disponibles para ${materia}.`;
+        return;
+      }
+
+      document.getElementById("hintSync").textContent = usoRespaldo
+        ? "Modo práctica vs. Bot (respaldo local; abre con Go Live para leer banco-unam.json)"
+        : `Modo práctica vs. Bot · Banco: ${fuenteBanco}`;
+
+      iniciarReloj();
+      renderPregunta();
+
+      botTimerId = setInterval(() => {
+        if (terminado || botIndice >= total) {
+          clearInterval(botTimerId);
+          return;
+        }
+        if (Math.random() < probAcierto) botPuntos += 1;
+        botIndice += 1;
+        document.getElementById("rivalPuntos").textContent = String(botPuntos);
+        document.getElementById("rivalProg").textContent = `${botIndice}/${total}`;
+      }, 4200);
+    }
+
+    async function iniciarModo1v1() {
+      const retoRef = doc(db, "retos", retoId);
+      const snap = await getDoc(retoRef);
+      if (!snap.exists()) {
+        document.getElementById("txtPregunta").textContent = "El duelo no existe o fue cancelado.";
+        return;
+      }
+
+      const reto = snap.data();
+      esRetador = reto.retadorUid === currentUser.uid;
+      const total = Number(reto.preguntas || 5);
+      segundosRestantes = total * 24;
+
+      const miElo = miPerfil.eloGlobal ?? 1000;
+      const rivalElo = esRetador ? (reto.retadoElo ?? miElo) : (reto.retadorElo ?? miElo);
+      const eloObjetivo = Math.round((miElo + rivalElo) / 2);
+
+      try {
+        preguntas = await seleccionarPreguntas(reto.materia || "matematicas", total, retoId, eloObjetivo);
+      } catch (err) {
+        console.error("Error al iniciar modo 1v1:", err);
+        document.getElementById("lblEstado").textContent = "Error";
+        document.getElementById("txtPregunta").textContent = "No se pudieron cargar las preguntas del duelo.";
+        document.getElementById("hintSync").textContent = String(err.message || err);
+        return;
+      }
+
+      document.getElementById("lblMateria").textContent = `Materia: ${reto.materia || "general"}`;
+      const rivalNombre = esRetador ? (reto.retadoNombre || "Oponente") : (reto.retadorNombre || "Retador");
+      document.getElementById("rivalNombre").textContent = rivalNombre;
+      document.getElementById("rivalProg").textContent = `0/${total}`;
+      document.getElementById("hintSync").textContent = usoRespaldo
+        ? "Sincronización en vivo (respaldo local de preguntas)"
+        : `Sincronización en vivo · Banco: ${fuenteBanco}`;
+
+      iniciarReloj();
+      renderPregunta();
+
+      unsubReto = onSnapshot(retoRef, async (docSnap) => {
+        if (!docSnap.exists()) return;
+        const d = docSnap.data();
+        const progRival = esRetador ? d.progreso?.retado : d.progreso?.retador;
+        if (progRival) {
+          const pts = progRival.puntos || 0;
+          const idxR = progRival.indice || 0;
+          document.getElementById("rivalPuntos").textContent = String(pts);
+          document.getElementById("rivalProg").textContent = `${idxR}/${total}`;
+          document.getElementById("rivalMeta").textContent = progRival.terminado ? "Terminó" : "Jugando";
+
+          if (terminado && progRival.terminado) {
+            document.getElementById("resDetalle").textContent = `Marcador final: Tú ${misPuntos} - ${pts} ${rivalNombre}`;
+          }
+        }
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      try {
+        const snap = await getDoc(doc(db, "usuarios", user.uid));
+        if (snap.exists()) miPerfil = { ...miPerfil, ...snap.data() };
+      } catch (err) {
+        console.warn("No se pudo cargar perfil:", err);
+      }
+
+      const elo = miPerfil.eloGlobal ?? 1000;
+      document.getElementById("yoNombre").textContent = miPerfil.nombre || user.email;
+      document.getElementById("yoMeta").textContent = `${calcularTitulo(elo)} · ${elo} Elo`;
+
+      if (retoId) await iniciarModo1v1();
+      else await iniciarModoBot();
+    });
+  </script>
+</body>
+</html>
