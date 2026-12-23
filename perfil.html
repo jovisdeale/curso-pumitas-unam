@@ -133,39 +133,45 @@
     /* LAYOUT PRINCIPAL */
     .grid-main {
       display: grid;
-      grid-template-columns: 1fr 310px;
+      grid-template-columns: minmax(0, 1fr) 310px;
       gap: 18px;
     }
+    .grid-main > * { min-width: 0; }
     @media (max-width: 860px) {
-      .grid-main { grid-template-columns: 1fr; }
+      .grid-main { grid-template-columns: minmax(0, 1fr); }
     }
 
-    /* TARJETAS DE RATING */
+    /* CLASIFICACIONES */
+    .rating-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .rating-head h3 { font-size: 18px; }
+    .link-btn { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; padding: 6px; }
+    .link-btn:hover { color: var(--text-main); }
+
     .stats-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148,163,184,0.3) transparent;
+    }
+    .stats-row.expandido {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      overflow: visible;
     }
-
     .stat-card {
+      flex: 0 0 140px;
       background: var(--bg-card);
-      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 18px 10px;
+      text-align: center;
     }
-    .stat-title { font-size: 13px; color: var(--text-muted); font-weight: 600; }
-    .stat-value { font-size: 28px; font-weight: 800; margin-top: 6px; }
-    .stat-icon { font-size: 22px; margin-right: 6px; }
-    .stat-delta { font-size: 12px; color: var(--accent-gold); font-weight: 700; float: right; margin-top: 16px; }
-    .mini-graph {
-      height: 28px;
-      margin-top: 14px;
-      border-bottom: 2px solid #4f86f7;
-      background: linear-gradient(to top, rgba(79, 134, 247, 0.22), transparent);
-    }
+    .stat-icon { font-size: 32px; line-height: 1.2; }
+    .stat-value { font-size: 26px; font-weight: 800; margin-top: 10px; }
+    .stat-title { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; line-height: 1.3; }
 
     /* BLOQUES GENÉRICOS */
     .panel {
@@ -269,7 +275,7 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .status-msg { font-size: 13px; color: var(--text-muted); margin-top: 8px; min-height: 18px; }
     .friend-card {
       display: flex;
@@ -401,6 +407,7 @@
 <body>
   <div class="container">
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:12px;">
+      <a class="btn" href="ranking.html" style="text-decoration:none;">🏆 Ranking</a>
       <a class="btn" href="curso.html" style="text-decoration:none;">Volver al curso</a>
       <button class="btn" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
     </div>
@@ -450,6 +457,10 @@
       <div>
         <!-- PESTAÑA: VISIÓN GENERAL -->
         <section id="tab-general">
+          <div class="rating-head">
+            <h3>Clasificaciones</h3>
+            <button class="link-btn" id="btnVerTodo" type="button">Ver todo</button>
+          </div>
           <div id="statsRecientes" class="stats-row"></div>
 
           <div class="panel">
@@ -533,11 +544,11 @@
               <div class="side-sub">Sigue practicando diario</div>
             </div>
           </div>
-          <div class="side-item">
+          <div class="side-item hidden" id="itemPremium">
             <div class="side-icon">⭐</div>
             <div>
-              <div class="side-title">Miembro Pumitas</div>
-              <div class="side-sub">Curso UNAM 2026</div>
+              <div class="side-title">Miembro Premium</div>
+              <div class="side-sub" id="premiumVence"></div>
             </div>
           </div>
           <div class="side-item">
@@ -638,7 +649,7 @@
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       doc, getDoc, setDoc, updateDoc, collection, query, where,
-      orderBy, onSnapshot, getDocs, addDoc, arrayUnion, serverTimestamp
+      orderBy, onSnapshot, getDocs, addDoc, arrayUnion, serverTimestamp, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     let currentUser = null;
@@ -697,11 +708,8 @@
     }
 
     function escapeHtml(texto) {
-      return String(texto || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-.replace(/"/g, '&quot;');
+      const mapa = { "&": "&" + "amp;", "<": "&" + "lt;", ">": "&" + "gt;", '"': "&" + "quot;", "'": "&" + "#39;" };
+      return String(texto || "").replace(/[&<>"']/g, (c) => mapa[c]);
     }
 
     function limpiarSuscripciones() {
@@ -744,10 +752,7 @@
           document.getElementById("matchEstadoTexto").textContent = "¡Emparejamiento listo! Entrando a la arena...";
           setTimeout(() => {
             if (unsubRetoMatch) unsubRetoMatch();
-            const qs = new URLSearchParams({ retoId });
-            if (materia) qs.set("materia", materia);
-            if (rivalUid) qs.set("rivalUid", rivalUid);
-            window.location.href = `competitivo.html?${qs.toString()}`;
+            window.location.href = `duelo.html?id=${encodeURIComponent(retoId)}`;
           }, 950);
         } else if (r.estado === "rechazado" || r.estado === "cancelado") {
           document.getElementById("matchEstadoTexto").textContent =
@@ -820,34 +825,37 @@
         }
       }
 
-      const tarjetas = [
-        `
-          <div class="stat-card">
-            <div class="stat-title"><span class="stat-icon">⚡</span> Global</div>
-            <span class="stat-delta">UNAM</span>
-            <div id="eloGlobal" class="stat-value">${data.eloGlobal ?? 1000}</div>
-            <div class="mini-graph"></div>
-          </div>
-        `
-      ];
+      const tarjeta = (icono, valor, nombre) => `
+        <div class="stat-card">
+          <div class="stat-icon">${icono}</div>
+          <div class="stat-value">${Number(valor) || 1000}</div>
+          <div class="stat-title">${nombre}</div>
+        </div>`;
 
-      for (const key of ordenReciente.slice(0, 10)) {
-        const esReciente = hist.some((p) => p.materia === key);
-        tarjetas.push(`
-          <div class="stat-card">
-            <div class="stat-title">
-              <span class="stat-icon">${ICONOS_MATERIA[key] || "📘"}</span>
-              ${CATALOGO_MATERIAS[key]}
-            </div>
-            ${esReciente ? `<span class="stat-delta" style="color:#4ade80;">Reciente</span>` : ""}
-            <div class="stat-value">${mats[key] ?? 1000}</div>
-            <div class="mini-graph"></div>
-          </div>
-        `);
-      }
-
-      cont.innerHTML = tarjetas.join("");
+      cont.innerHTML = tarjeta("⚡", data.eloGlobal, "Global") + ordenReciente
+        .filter((key) => key !== "historia")
+        .map((key) => tarjeta(
+          ICONOS_MATERIA[key] || "📘",
+          mats[key] ?? (key === "historia_universal" ? mats.historia : 1000),
+          CATALOGO_MATERIAS[key]
+        ))
+        .join("");
     }
+
+    function renderPremium(data) {
+      const hasta = data.premiumHasta?.toDate?.();
+      const activo = Boolean(hasta && hasta > new Date());
+      document.getElementById("itemPremium").classList.toggle("hidden", !activo);
+      if (activo) {
+        document.getElementById("premiumVence").textContent =
+          `Vigente hasta el ${hasta.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" })}`;
+      }
+    }
+
+    document.getElementById("btnVerTodo").addEventListener("click", (e) => {
+      const abierto = document.getElementById("statsRecientes").classList.toggle("expandido");
+      e.target.textContent = abierto ? "Ver menos" : "Ver todo";
+    });
 
     function renderHistorialBatallas(data) {
       const cont = document.getElementById("historialBatallas");
@@ -903,6 +911,28 @@
       }).join("");
     }
 
+    // Acepta el reto (si sigue pendiente) y abre el duelo
+    async function aceptarReto(retoId) {
+      const entra = await runTransaction(db, async (tx) => {
+        const ref = doc(db, "retos", retoId);
+        const snap = await tx.get(ref);
+        const r = snap.data();
+        if (!r) return false;
+        if (r.estado === "pendiente" && r.retadoUid === currentUser.uid) {
+          tx.update(ref, {
+            estado: "jugando",
+            retadoNombre: currentData?.nombre || "Alumno",
+            retadoElo: currentData?.eloGlobal ?? 1000,
+            iniciadoEn: serverTimestamp()
+          });
+          return true;
+        }
+        return r.estado === "jugando" || r.estado === "aceptado";
+      });
+      if (entra) window.location.href = `duelo.html?id=${encodeURIComponent(retoId)}`;
+      else alert("Este reto ya no está disponible.");
+    }
+
     function escucharRetosRecibidos() {
       if (!currentUser) return;
       if (unsubRetosRecibidos) unsubRetosRecibidos();
@@ -935,12 +965,8 @@
               <button class="btn btn-sm btn-rechazar-reto" type="button">Rechazar</button>
             </div>
           `;
-          row.querySelector(".btn-aceptar-reto").addEventListener("click", async () => {
-            await updateDoc(doc(db, "retos", docSnap.id), { estado: "aceptado", retadoActivo: true });
-            const qs = new URLSearchParams({ retoId: docSnap.id });
-            if (r.materia) qs.set("materia", r.materia);
-            if (r.retadorUid) qs.set("rivalUid", r.retadorUid);
-            window.location.href = `competitivo.html?${qs.toString()}`;
+          row.querySelector(".btn-aceptar-reto").addEventListener("click", () => {
+            aceptarReto(docSnap.id).catch((err) => alert("No se pudo aceptar el reto: " + err.message));
           });
           row.querySelector(".btn-rechazar-reto").addEventListener("click", async () => {
             await updateDoc(doc(db, "retos", docSnap.id), { estado: "rechazado" });
@@ -1041,6 +1067,8 @@
         retadoUid: amigoRetoActual.uid,
         retadoNombre: amigoRetoActual.nombre,
         materia,
+        preguntas: 5,
+        retadorElo: currentData?.eloGlobal ?? 1000,
         estado: "pendiente",
         retadorActivo: true,
         creadoEn: serverTimestamp()
@@ -1069,10 +1097,7 @@
     function renderAccionReto(m) {
       if (m.tipo !== "reto" || !m.retoId) return "";
 
-      const qs = new URLSearchParams({ retoId: m.retoId });
-      if (m.materia) qs.set("materia", m.materia);
-      if (m.autorUid) qs.set("rivalUid", m.autorUid);
-      const urlArena = `competitivo.html?${qs.toString()}`;
+      const urlArena = `duelo.html?id=${encodeURIComponent(m.retoId)}`;
       const esParaMi = m.paraUid ? m.paraUid === currentUser?.uid : m.autorUid !== currentUser?.uid;
 
       const botones = [];
@@ -1119,21 +1144,11 @@
       if (!btn || !currentUser) return;
 
       const retoId = btn.dataset.retoId;
-      const materia = btn.dataset.materia || "";
-      const rivalUid = btn.dataset.rivalUid || "";
       if (!retoId) return;
 
       btn.disabled = true;
       try {
-        await updateDoc(doc(db, "retos", retoId), {
-          estado: "aceptado",
-          retadoActivo: true,
-          actualizadoEn: Date.now()
-        });
-        const qs = new URLSearchParams({ retoId });
-        if (materia) qs.set("materia", materia);
-        if (rivalUid) qs.set("rivalUid", rivalUid);
-        window.location.href = `competitivo.html?${qs.toString()}`;
+        await aceptarReto(retoId);
       } catch (err) {
         console.error("No se pudo aceptar el reto desde el chat:", err);
         btn.disabled = false;
@@ -1295,6 +1310,7 @@
 
       const mats = perfilData.eloPorMateria || {};
       renderStatsRecientes(perfilData);
+      renderPremium(perfilData);
       renderHistorialBatallas(perfilData);
       renderEstadisticasMaterias(mats);
 

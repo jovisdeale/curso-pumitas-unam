@@ -61,6 +61,8 @@
     .player-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .score-box { text-align: right; }
+    .player-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .foto { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--bg-input); border: 2px solid rgba(147, 197, 253, 0.45); }
 
     .score-num {
       font-size: 22px;
@@ -179,9 +181,12 @@
   <main class="arena">
     <section class="scoreboard">
       <div class="player-card">
-        <div>
+        <div class="player-id">
+          <img id="yoFoto" class="foto" alt="" />
+          <div>
           <div id="yoNombre" class="player-name">Tú</div>
           <div id="yoMeta" class="player-sub">Elo --</div>
+        </div>
         </div>
         <div class="score-box">
           <div id="yoPuntos" class="score-num">0</div>
@@ -192,9 +197,12 @@
       <div id="reloj" class="clock">02:00</div>
 
       <div class="player-card">
-        <div>
+        <div class="player-id">
+          <img id="rivalFoto" class="foto" alt="" />
+          <div>
           <div id="rivalNombre" class="player-name">Oponente</div>
           <div id="rivalMeta" class="player-sub">Esperando...</div>
+        </div>
         </div>
         <div class="score-box">
           <div id="rivalPuntos" class="score-num">0</div>
@@ -557,6 +565,33 @@
     let eloAplicadoInfo = null;
     let liquidando = false;
     let dueloIniciado = false;
+    let materiaDuelo = "matematicas";
+    let rivalAusente = false;
+    let esperaRivalId = null;
+
+    function avatarFallback(nombre) {
+      return `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(nombre || "P")}`;
+    }
+
+    function ponerFoto(id, url, nombre) {
+      const img = document.getElementById(id);
+      img.onerror = () => { img.onerror = null; img.src = avatarFallback(nombre); };
+      img.src = url || avatarFallback(nombre);
+      img.alt = `Foto de ${nombre}`;
+    }
+
+    let fotoRivalCargada = false;
+    async function cargarFotoRival() {
+      if (fotoRivalCargada || !rivalUid) return;
+      fotoRivalCargada = true;
+      ponerFoto("rivalFoto", null, rivalNombreEnVivo);
+      try {
+        const snap = await getDoc(doc(db, "usuarios", rivalUid));
+        ponerFoto("rivalFoto", snap.data()?.fotoURL, rivalNombreEnVivo);
+      } catch (err) {
+        console.warn("No se pudo cargar la foto del rival:", err);
+      }
+    }
 
     function calcularTitulo(elo) {
       if (elo >= 2000) return "GP";
@@ -676,10 +711,16 @@
       document.getElementById("vistaResultado").classList.remove("hidden");
 
       if (!rival.terminado) {
-        document.getElementById("resTitulo").textContent = "Esperando al rival...";
+        document.getElementById("resTitulo").textContent = rivalAusente ? "Tu rival no terminó" : "Esperando al rival...";
         document.getElementById("resDetalle").textContent =
           `${motivoCierre} · Tu marcador: ${misPuntos} · ${rivalNombreEnVivo}: ${rival.puntos} (en juego)`;
-        document.getElementById("resElo").textContent = "El resultado se define cuando ambos terminen.";
+        document.getElementById("resElo").textContent = rivalAusente
+          ? "Tu Elo no cambió. Puedes volver al lobby."
+          : "El resultado se define cuando ambos terminen.";
+        if (!esperaRivalId) {
+          const limite = (preguntas.length * 24 + 15) * 1000;
+          esperaRivalId = setTimeout(() => { rivalAusente = true; pintarResultado1v1(); }, limite);
+        }
         return;
       }
 
@@ -721,7 +762,23 @@
           const v = construirVeredicto(Number(mio.puntos || 0), Number(otro.puntos || 0), antes, rivalElo1v1);
           const info = { antes, despues: v.nuevoElo, delta: v.delta };
 
-          tx.update(userRef, { eloGlobal: v.nuevoElo });
+          const u = userSnap.data() || {};
+          const eloMateria = Number(u.eloPorMateria?.[materiaDuelo] ?? 1000);
+          const vm = construirVeredicto(Number(mio.puntos || 0), Number(otro.puntos || 0), eloMateria, rivalElo1v1);
+          const partida = {
+            materia: materiaDuelo,
+            rival: rivalNombreEnVivo,
+            resultado: v.resultado === 1 ? "Victoria" : v.resultado === 0 ? "Derrota" : "Empate",
+            deltaElo: v.delta,
+            fecha: new Date()
+          };
+
+          tx.update(userRef, {
+            eloGlobal: v.nuevoElo,
+            [`eloPorMateria.${materiaDuelo}`]: vm.nuevoElo,
+            historialPartidas: [partida, ...(u.historialPartidas || [])].slice(0, 30),
+            partidasJugadas: Number(u.partidasJugadas || 0) + 1
+          });
           tx.update(retoRef, { estado: "finalizado", [`eloAplicado.${uid}`]: info });
           return info;
         });
@@ -817,6 +874,18 @@
       }
 
       const reto = snap.data();
+      if (["pendiente", "buscando", "rechazado", "cancelado"].includes(reto.estado)) {
+        const enEspera = reto.estado === "pendiente" || reto.estado === "buscando";
+        document.getElementById("txtPregunta").textContent =
+          enEspera ? "Esperando a que acepten el reto..." : "Este reto fue rechazado o cancelado.";
+        if (enEspera) {
+          const parar = onSnapshot(retoRef, (s) => {
+            if (s.data()?.estado !== reto.estado) { parar(); window.location.reload(); }
+          });
+        }
+        return;
+      }
+      materiaDuelo = normalizarClave(reto.materia || "matematicas");
       esRetador = reto.retadorUid === uid;
       const total = Number(reto.preguntas || 5);
       segundosRestantes = total * 24;
@@ -840,11 +909,12 @@
 
       document.getElementById("lblMateria").textContent = `Materia: ${reto.materia || "general"}`;
       document.getElementById("rivalNombre").textContent = rivalNombreEnVivo;
+      cargarFotoRival();
       document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
-        ? "Sincronización en vivo (respaldo local de preguntas) · v3"
-        : `Sincronización en vivo · Banco: ${fuenteBanco} · v3`;
+        ? "Sincronización en vivo (respaldo local de preguntas) · v5"
+        : `Sincronización en vivo · Banco: ${fuenteBanco} · v5`;
 
       // Si recargaste la página, recupera tu avance en lugar de reiniciarlo
       const previo = reto.progreso?.[uid];
@@ -877,6 +947,7 @@
             .find(k => k !== uid && k !== "retador" && k !== "retado") || null;
         }
 
+        cargarFotoRival();
         const p = d.progreso?.[rivalUid];
         if (p) {
           rival = { puntos: Number(p.puntos || 0), indice: Number(p.indice || 0), terminado: Boolean(p.terminado) };
@@ -922,6 +993,9 @@
       eloInicialDuelo = elo;
       document.getElementById("yoNombre").textContent = miPerfil.nombre || user.email;
       document.getElementById("yoMeta").textContent = `${calcularTitulo(elo)} · ${elo} Elo`;
+
+      ponerFoto("yoFoto", miPerfil.fotoURL, miPerfil.nombre || user.email);
+      if (!retoId) ponerFoto("rivalFoto", "https://api.dicebear.com/9.x/bottts/svg?seed=Pumita", "Bot");
 
       if (retoId) await iniciarModo1v1();
       else await iniciarModoBot();

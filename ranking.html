@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking · Arena Pumitas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #122142 0%, #070c18 62%);
+      color: #f8fafc; min-height: 100vh; padding: 20px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 18px; flex-wrap: wrap; }
+    nav a { color: #f8fafc; text-decoration: none; font-weight: 700; font-size: 14px; background: #16223b; border: 1px solid rgba(148,163,184,.2); border-radius: 10px; padding: 10px 14px; }
+    h1 { font-size: 26px; }
+    .sub { color: #94a3b8; font-size: 14px; margin: 6px 0 18px; }
+    ol { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .fila {
+      display: grid; grid-template-columns: 40px 46px minmax(0,1fr) auto; align-items: center; gap: 12px;
+      background: #111c33; border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 10px 14px;
+      color: inherit; text-decoration: none;
+    }
+    .fila:hover { background: #1e2d4d; }
+    .fila.yo { border-color: #3b82f6; background: rgba(59,130,246,.18); }
+    .puesto { font-weight: 900; font-size: 17px; text-align: center; color: #94a3b8; }
+    .fila img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #16223b; }
+    .nombre { font-weight: 800; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .detalle { color: #94a3b8; font-size: 12px; margin-top: 2px; }
+    .elo { font-weight: 900; font-size: 20px; color: #93c5fd; }
+    #estado { color: #94a3b8; font-size: 14px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="competitivo.html">🎮 Lobby</a>
+      <a href="perfil.html">👤 Mi perfil</a>
+    </nav>
+    <h1>🏆 Ranking general</h1>
+    <p class="sub">Los 50 jugadores con más Elo</p>
+    <ol id="lista"></ol>
+    <p id="estado">Cargando ranking...</p>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const avatarFallback = (n) => `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(n || "P")}`;
+
+    function calcularTitulo(elo) {
+      if (elo >= 2000) return "GP";
+      if (elo >= 1700) return "MP";
+      if (elo >= 1400) return "ES";
+      if (elo >= 1100) return "PM";
+      return "ASP";
+    }
+
+    function crear(etiqueta, clase, texto) {
+      const el = document.createElement(etiqueta);
+      if (clase) el.className = clase;
+      if (texto !== undefined) el.textContent = texto;
+      return el;
+    }
+
+    function crearFila(j, puesto, miUid) {
+      const nombre = j.nombre || "Alumno";
+      const elo = Number(j.eloGlobal ?? 1000);
+      const fila = crear("a", j.uid === miUid ? "fila yo" : "fila");
+      fila.href = `perfil.html?uid=${encodeURIComponent(j.uid)}`;
+
+      const foto = crear("img");
+      foto.alt = "";
+      foto.onerror = () => { foto.onerror = null; foto.src = avatarFallback(nombre); };
+      foto.src = j.fotoURL || avatarFallback(nombre);
+
+      const info = crear("div");
+      const partidas = Number(j.partidasJugadas || 0);
+      info.append(
+        crear("div", "nombre", j.uid === miUid ? `${nombre} (tú)` : nombre),
+        crear("div", "detalle", `${calcularTitulo(elo)}${partidas ? ` · ${partidas} ${partidas === 1 ? "partida" : "partidas"}` : ""}`)
+      );
+
+      fila.append(
+        crear("span", "puesto", ["🥇", "🥈", "🥉"][puesto - 1] || puesto),
+        foto, info,
+        crear("span", "elo", elo)
+      );
+      const li = crear("li");
+      li.append(fila);
+      return li;
+    }
+
+    let parar = null;
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      if (parar) parar();
+
+      const q = query(collection(db, "usuarios"), orderBy("eloGlobal", "desc"), limit(500));
+      parar = onSnapshot(q, (snap) => {
+        // Solo quienes ya jugaron (o cuyo Elo ya cambió)
+        const jugadores = snap.docs
+          .map(d => ({ uid: d.id, ...d.data() }))
+          .filter(j => Number(j.partidasJugadas || 0) > 0 || Number(j.eloGlobal) !== 1000);
+
+        const lista = document.getElementById("lista");
+        lista.replaceChildren(...jugadores.slice(0, 50).map((j, i) => crearFila(j, i + 1, user.uid)));
+
+        const mio = jugadores.findIndex(j => j.uid === user.uid);
+        document.getElementById("estado").textContent =
+          !jugadores.length ? "Todavía nadie ha jugado. ¡Sé el primero!"
+          : mio >= 50 ? `Tu puesto: ${mio + 1} de ${jugadores.length}`
+          : mio < 0 ? "Juega un duelo contra otra persona para aparecer aquí."
+          : "";
+      }, (err) => {
+        console.warn(err);
+        document.getElementById("estado").textContent = `No se pudo cargar el ranking: ${err.message}`;
+      });
+    });
+  </script>
+</body>
+</html>

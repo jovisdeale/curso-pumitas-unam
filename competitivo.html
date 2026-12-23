@@ -243,6 +243,10 @@
       border-radius: 999px;
     }
 
+    .avatar { overflow: hidden; flex-shrink: 0; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .fighter-foto { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; margin: 0 auto 10px; display: block; background: var(--bg-input); border: 2px solid rgba(147, 197, 253, 0.45); }
+
     /* ===== PANEL DERECHO ===== */
     .right-panel {
       background: rgba(15, 23, 42, 0.94);
@@ -417,6 +421,7 @@
       <div class="brand">⚔️ Arena Pumitas</div>
       <nav class="nav-list">
         <a class="nav-item active" href="competitivo.html">🎮 Lobby</a>
+        <a class="nav-item" href="ranking.html">🏆 Ranking</a>
         <a class="nav-item" href="curso.html">📚 Volver al curso</a>
         <a class="nav-item" href="perfil.html">👤 Mi perfil</a>
       </nav>
@@ -435,7 +440,7 @@
   <main class="center-stage">
     <div class="player-bar">
       <div class="player-info">
-        <div class="avatar">?</div>
+        <div id="rivalAvatar" class="avatar">?</div>
         <span id="rivalHeader">Oponente por asignar</span>
       </div>
       <div id="rivalClock" class="clock">05:00</div>
@@ -446,11 +451,13 @@
 
       <div class="matchup-row">
         <div class="fighter-card">
+          <img id="stageMiFoto" class="fighter-foto hidden" alt="Tu foto" />
           <div id="stageMiNombre" class="fighter-name">Tú</div>
           <div id="stageMiMeta" class="fighter-meta">ASP · 1000 Elo</div>
         </div>
         <div class="vs-badge">VS</div>
         <div class="fighter-card">
+          <img id="stageRivalFoto" class="fighter-foto hidden" alt="Foto del rival" />
           <div id="stageRivalNombre" class="fighter-name">Por confirmar</div>
           <div id="stageRivalMeta" class="fighter-meta">1v1 o Bot</div>
         </div>
@@ -515,6 +522,7 @@
       <button id="btnCancelarBusqueda" class="btn-cancel hidden">Cancelar búsqueda</button>
       <button id="btnIrAmigos" class="btn-secondary">🤝 Retar amigo</button>
       <button id="btnIrBots" class="btn-secondary">🤖 Jugar vs. Bot</button>
+      <a class="btn-secondary" href="ranking.html" style="display:block;text-align:center;text-decoration:none;">🏆 Ver ranking</a>
     </div>
 
     <!-- TAB: AMIGOS -->
@@ -581,6 +589,59 @@
       if (elo >= 1400) return "ES";
       if (elo >= 1100) return "PM";
       return "ASP";
+    }
+
+    function escapeHtml(texto) {
+      const el = document.createElement("div");
+      el.textContent = String(texto ?? "");
+      return el.innerHTML;
+    }
+
+    function avatarFallback(nombre) {
+      return `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(nombre || "P")}`;
+    }
+
+    function ponerFoto(img, url, nombre) {
+      img.onerror = () => { img.onerror = null; img.src = avatarFallback(nombre); };
+      img.src = url || avatarFallback(nombre);
+      img.classList.remove("hidden");
+    }
+
+    function ponerAvatar(id, url, nombre) {
+      const img = document.createElement("img");
+      img.alt = "";
+      ponerFoto(img, url, nombre);
+      document.getElementById(id).replaceChildren(img);
+    }
+
+    async function mostrarRival(uid) {
+      try {
+        const snap = await getDoc(doc(db, "usuarios", uid));
+        const r = snap.data() || {};
+        const nombre = r.nombre || "Rival";
+        const elo = r.eloGlobal ?? 1000;
+        ponerFoto(document.getElementById("stageRivalFoto"), r.fotoURL, nombre);
+        ponerAvatar("rivalAvatar", r.fotoURL, nombre);
+        document.getElementById("stageRivalNombre").textContent = nombre;
+        document.getElementById("stageRivalMeta").textContent = `${calcularTitulo(elo)} · ${elo} Elo`;
+        document.getElementById("rivalHeader").textContent = `${nombre} (${elo})`;
+      } catch (err) {
+        console.warn("No se pudo cargar al rival:", err);
+      }
+    }
+
+    // Muestra al rival un momento y luego abre el duelo
+    let entrando = false;
+    async function entrarAlDuelo(retoId, rivalUid) {
+      if (entrando) return;
+      entrando = true;
+      clearInterval(latidoId);
+      document.getElementById("btnCancelarBusqueda").classList.add("hidden");
+      document.getElementById("stagePill").textContent = "¡Rival encontrado!";
+      document.getElementById("estadoTitulo").textContent = "Entrando a la arena...";
+      document.getElementById("estadoSubtitulo").textContent = "";
+      if (rivalUid) await mostrarRival(rivalUid);
+      setTimeout(() => { window.location.href = `duelo.html?id=${retoId}`; }, 1500);
     }
 
     function actualizarChips() {
@@ -679,8 +740,8 @@
           toast.className = "toast";
           toast.innerHTML = `
             <div>
-              <strong>${reto.retadorNombre || "Un amigo"}</strong> te envió un reto<br/>
-              <span style="color:#94a3b8;">${reto.materia} · ${reto.preguntas} preguntas</span>
+              <strong>${escapeHtml(reto.retadorNombre || "Un amigo")}</strong> te envió un reto<br/>
+              <span style="color:#94a3b8;">${escapeHtml(reto.materia)} · ${Number(reto.preguntas) || 5} preguntas</span>
             </div>
             <div class="toast-actions">
               <button class="btn-accept">Aceptar</button>
@@ -694,7 +755,7 @@
               retadoElo: miPerfil.eloGlobal ?? 1000,
               iniciadoEn: serverTimestamp()
             });
-            window.location.href = `duelo.html?id=${docSnap.id}`;
+            await entrarAlDuelo(docSnap.id, reto.retadorUid);
           };
           toast.querySelector(".btn-reject").onclick = async () => {
             await updateDoc(doc(db, "retos", docSnap.id), { estado: "rechazado" });
@@ -710,7 +771,7 @@
         if (!snap.exists()) return;
         const data = snap.data();
         if (data.estado === "jugando" || data.estado === "aceptado") {
-          window.location.href = `duelo.html?id=${retoId}`;
+          entrarAlDuelo(retoId, data.retadoUid);
         }
       });
     }
@@ -757,7 +818,7 @@
           return true;
         });
         if (entre) {
-          window.location.href = `duelo.html?id=${sala.id}`;
+          await entrarAlDuelo(sala.id, sala.data().retadorUid);
           return;
         }
       }
@@ -819,7 +880,7 @@
       });
 
       document.getElementById("stagePill").textContent = "Reto enviado";
-      document.getElementById("stageRivalNombre").textContent = document.getElementById("selAmigo").selectedOptions[0].text;
+      await mostrarRival(retadoUid);
       document.getElementById("estadoTitulo").textContent = "Esperando respuesta";
       document.getElementById("estadoSubtitulo").textContent = "Tu amigo verá la notificación en tiempo real.";
       vigilarSala(nuevoReto.id);
@@ -851,7 +912,8 @@
       document.getElementById("sidebarNombre").textContent = nombre;
       document.getElementById("sidebarElo").textContent = `Elo Global: ${elo}`;
       document.getElementById("miHeader").textContent = `${nombre} (${elo})`;
-      document.getElementById("miAvatar").textContent = nombre[0].toUpperCase();
+      ponerAvatar("miAvatar", miPerfil.fotoURL, nombre);
+      ponerFoto(document.getElementById("stageMiFoto"), miPerfil.fotoURL, nombre);
       document.getElementById("stageMiNombre").textContent = nombre;
       document.getElementById("stageMiMeta").textContent = `${titulo} · ${elo} Elo`;
 
