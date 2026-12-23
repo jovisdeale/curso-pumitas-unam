@@ -498,13 +498,13 @@
       return normalizadas;
     }
 
-    async function seleccionarPreguntas(materia, total, seedStr, eloObjetivo = 1000) {
+    async function seleccionarPreguntas(materia, total, seedStr, eloObjetivo = 1000, usarHistorial = true) {
       const pool = await obtenerPoolMateria(materia, eloObjetivo);
       if (!pool.length) return [];
 
       const materiaKey = normalizarClave(materia);
       const tier = obtenerTierElo(eloObjetivo);
-      const vistas = new Set(leerHistorialVistas(materiaKey));
+      const vistas = new Set(usarHistorial ? leerHistorialVistas(materiaKey) : []);
       const rand = rngFromSeed(`${seedStr}_${tier}`);
 
       const shuffleConSeed = (arr) => {
@@ -549,11 +549,14 @@
     let botIndice = 0;
     let botEloActual = 1000;
 
-    let ultimoRetoData = null;
-    let rivalEloEnVivo = 1000;
+    let rivalUid = null;
+    let rival = { puntos: 0, indice: 0, terminado: false };
     let rivalNombreEnVivo = "Oponente";
+    let rivalElo1v1 = 1000;
     let motivoCierre = "Duelo terminado";
-    let eloYaLiquidado1v1 = false;
+    let eloAplicadoInfo = null;
+    let liquidando = false;
+    let dueloIniciado = false;
 
     function calcularTitulo(elo) {
       if (elo >= 2000) return "GP";
@@ -625,19 +628,8 @@
       indice += 1;
       document.getElementById("yoProg").textContent = `${indice}/${preguntas.length}`;
 
-      if (retoId) {
-        const campo = esRetador ? "progreso.retador" : "progreso.retado";
-        try {
-          await updateDoc(doc(db, "retos", retoId), {
-            [`${campo}.indice`]: indice,
-            [`${campo}.puntos`]: misPuntos,
-            [`${campo}.terminado`]: indice >= preguntas.length,
-            [`${campo}.actualizadoEn`]: serverTimestamp()
-          });
-        } catch (err) {
-          console.warn("Error sincronizando progreso:", err);
-        }
-      }
+      // Sin "await": el juego no se frena si la red va lenta
+      if (retoId) guardarProgreso(indice >= preguntas.length);
 
       setTimeout(() => {
         if (indice >= preguntas.length) {
@@ -661,77 +653,86 @@
       }, 1000);
     }
 
-    function pintarResultado1v1(data, esperarRival = false) {
-      const progYo = esRetador ? data?.progreso?.retador : data?.progreso?.retado;
-      const progRival = esRetador ? data?.progreso?.retado : data?.progreso?.retador;
+    async function guardarProgreso(finalizado) {
+      const campo = `progreso.${currentUser.uid}`;
+      try {
+        await updateDoc(doc(db, "retos", retoId), {
+          [`${campo}.indice`]: indice,
+          [`${campo}.puntos`]: misPuntos,
+          [`${campo}.terminado`]: finalizado,
+          [`${campo}.actualizadoEn`]: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn("Error sincronizando progreso:", err);
+        document.getElementById("hintSync").textContent = `No se pudo guardar tu marcador: ${err.message || err}`;
+      }
+    }
 
-      const miPts = Number(progYo?.puntos ?? misPuntos ?? 0);
-      const rivalPts = Number(progRival?.puntos ?? 0);
-      const rivalElo = esRetador
-        ? Number(data?.retadoElo ?? rivalEloEnVivo ?? 1000)
-        : Number(data?.retadorElo ?? rivalEloEnVivo ?? 1000);
+    // La tarjeta de resultado usa las MISMAS variables que el marcador de arriba
+    function pintarResultado1v1() {
+      if (!terminado) return;
 
       document.getElementById("vistaJuego").classList.add("hidden");
-      const vistaRes = document.getElementById("vistaResultado");
-      vistaRes.classList.remove("hidden");
+      document.getElementById("vistaResultado").classList.remove("hidden");
 
-      if (esperarRival) {
+      if (!rival.terminado) {
         document.getElementById("resTitulo").textContent = "Esperando al rival...";
         document.getElementById("resDetalle").textContent =
-          `${motivoCierre} · Tu marcador: ${miPts} · ${rivalNombreEnVivo}: ${rivalPts} (en juego)`;
-        document.getElementById("resElo").textContent = "El Elo se calculará cuando ambos terminen.";
+          `${motivoCierre} · Tu marcador: ${misPuntos} · ${rivalNombreEnVivo}: ${rival.puntos} (en juego)`;
+        document.getElementById("resElo").textContent = "El resultado se define cuando ambos terminen.";
         return;
       }
 
-      const veredicto = construirVeredicto(miPts, rivalPts, eloInicialDuelo, rivalElo);
+      const veredicto = construirVeredicto(misPuntos, rival.puntos, eloInicialDuelo, rivalElo1v1);
       document.getElementById("resTitulo").textContent = veredicto.titulo;
       document.getElementById("resDetalle").textContent =
-        `${motivoCierre} · Marcador: Tú ${miPts} - ${rivalPts} ${rivalNombreEnVivo}`;
-      document.getElementById("resElo").textContent =
-        `Elo: ${eloInicialDuelo} → ${veredicto.nuevoElo} (${veredicto.delta >= 0 ? "+" : ""}${veredicto.delta} · ${calcularTitulo(veredicto.nuevoElo)})`;
+        `${motivoCierre} · Marcador: Tú ${misPuntos} - ${rival.puntos} ${rivalNombreEnVivo}`;
+
+      const e = eloAplicadoInfo;
+      document.getElementById("resElo").textContent = e
+        ? `Elo: ${e.antes} → ${e.despues} (${e.delta >= 0 ? "+" : ""}${e.delta} · ${calcularTitulo(e.despues)})`
+        : "Calculando Elo...";
     }
 
-    async function liquidarEloSiAmbosTerminaron(retoIdActual) {
-      if (eloYaLiquidado1v1) return;
+    async function liquidarElo() {
+      if (liquidando || eloAplicadoInfo) return;
+      liquidando = true;
+      const uid = currentUser.uid;
 
-      await runTransaction(db, async (tx) => {
-        const retoRef = doc(db, "retos", retoIdActual);
-        const retoSnap = await tx.get(retoRef);
-        if (!retoSnap.exists()) return;
+      try {
+        eloAplicadoInfo = await runTransaction(db, async (tx) => {
+          const retoRef = doc(db, "retos", retoId);
+          const userRef = doc(db, "usuarios", uid);
 
-        const data = retoSnap.data();
-        const progRetador = data.progreso?.retador || {};
-        const progRetado = data.progreso?.retado || {};
-        const ambosListos = Boolean(progRetador.terminado && progRetado.terminado);
+          // Firestore exige TODAS las lecturas antes de cualquier escritura
+          const retoSnap = await tx.get(retoRef);
+          const userSnap = await tx.get(userRef);
+          if (!retoSnap.exists()) return null;
 
-        if (!ambosListos) return;
+          const data = retoSnap.data();
+          const mio = data.progreso?.[uid];
+          const otro = data.progreso?.[rivalUid];
+          if (!mio?.terminado || !otro?.terminado) return null;
 
-        if (data.estado !== "finalizado") {
-          tx.update(retoRef, { estado: "finalizado" });
-        }
+          const previo = data.eloAplicado?.[uid];
+          if (previo) return typeof previo === "object" ? previo : null;
 
-        const yaAplico = Boolean(data.eloAplicado?.[currentUser.uid]);
-        if (yaAplico) {
-          eloYaLiquidado1v1 = true;
-          return;
-        }
+          const antes = Number(userSnap.data()?.eloGlobal ?? eloInicialDuelo);
+          const v = construirVeredicto(Number(mio.puntos || 0), Number(otro.puntos || 0), antes, rivalElo1v1);
+          const info = { antes, despues: v.nuevoElo, delta: v.delta };
 
-        const soyRetadorTx = data.retadorUid === currentUser.uid;
-        const miPtsTx = Number((soyRetadorTx ? progRetador.puntos : progRetado.puntos) ?? 0);
-        const rivalPtsTx = Number((soyRetadorTx ? progRetado.puntos : progRetador.puntos) ?? 0);
-        const rivalEloTx = Number((soyRetadorTx ? data.retadoElo : data.retadorElo) ?? rivalEloEnVivo ?? 1000);
-
-        const userRef = doc(db, "usuarios", currentUser.uid);
-        const userSnap = await tx.get(userRef);
-        const baseElo = Number(userSnap.data()?.eloGlobal ?? eloInicialDuelo ?? 1000);
-
-        const veredicto = construirVeredicto(miPtsTx, rivalPtsTx, baseElo, rivalEloTx);
-        tx.update(userRef, { eloGlobal: veredicto.nuevoElo });
-        tx.update(retoRef, { [`eloAplicado.${currentUser.uid}`]: true });
-
-        miPerfil.eloGlobal = veredicto.nuevoElo;
-        eloYaLiquidado1v1 = true;
-      });
+          tx.update(userRef, { eloGlobal: v.nuevoElo });
+          tx.update(retoRef, { estado: "finalizado", [`eloAplicado.${uid}`]: info });
+          return info;
+        });
+        if (eloAplicadoInfo) miPerfil.eloGlobal = eloAplicadoInfo.despues;
+        pintarResultado1v1();
+      } catch (err) {
+        console.warn("Error liquidando Elo:", err);
+        document.getElementById("resElo").textContent = "No se pudo actualizar tu Elo. Recarga la página.";
+      } finally {
+        liquidando = false;
+      }
     }
 
     async function finalizarDuelo(motivo) {
@@ -753,32 +754,8 @@
         return;
       }
 
-      const campo = esRetador ? "progreso.retador" : "progreso.retado";
-      try {
-        await updateDoc(doc(db, "retos", retoId), {
-          [`${campo}.terminado`]: true,
-          [`${campo}.puntos`]: misPuntos,
-          [`${campo}.indice`]: indice,
-          [`${campo}.actualizadoEn`]: serverTimestamp()
-        });
-      } catch (err) {
-        console.warn("Error marcando fin del duelo:", err);
-      }
-
-      try {
-        const snapFresh = await getDoc(doc(db, "retos", retoId));
-        if (snapFresh.exists()) {
-          ultimoRetoData = snapFresh.data();
-          const progRival = esRetador ? ultimoRetoData.progreso?.retado : ultimoRetoData.progreso?.retador;
-          const ambosListos = Boolean(progRival?.terminado);
-          pintarResultado1v1(ultimoRetoData, !ambosListos);
-          if (ambosListos) {
-            await liquidarEloSiAmbosTerminaron(retoId);
-          }
-        }
-      } catch (err) {
-        console.warn("Error al leer cierre 1v1:", err);
-      }
+      pintarResultado1v1();
+      await guardarProgreso(true);
     }
 
     async function iniciarModoBot() {
@@ -831,6 +808,7 @@
     }
 
     async function iniciarModo1v1() {
+      const uid = currentUser.uid;
       const retoRef = doc(db, "retos", retoId);
       const snap = await getDoc(retoRef);
       if (!snap.exists()) {
@@ -839,17 +817,19 @@
       }
 
       const reto = snap.data();
-      ultimoRetoData = reto;
-      esRetador = reto.retadorUid === currentUser.uid;
+      esRetador = reto.retadorUid === uid;
       const total = Number(reto.preguntas || 5);
       segundosRestantes = total * 24;
 
-      const rivalElo = esRetador ? (reto.retadoElo ?? eloInicialDuelo) : (reto.retadorElo ?? eloInicialDuelo);
-      rivalEloEnVivo = rivalElo;
-      const eloObjetivo = Math.round((eloInicialDuelo + rivalElo) / 2);
+      rivalUid = (esRetador ? reto.retadoUid : reto.retadorUid) || null;
+      rivalElo1v1 = Number((esRetador ? reto.retadoElo : reto.retadorElo) ?? eloInicialDuelo);
+      rivalNombreEnVivo = esRetador ? (reto.retadoNombre || "Oponente") : (reto.retadorNombre || "Retador");
+
+      // Sale solo de datos del reto, así ambos calculan el mismo nivel
+      const eloObjetivo = Math.round((Number(reto.retadorElo ?? 1000) + Number(reto.retadoElo ?? 1000)) / 2);
 
       try {
-        preguntas = await seleccionarPreguntas(reto.materia || "matematicas", total, retoId, eloObjetivo);
+        preguntas = await seleccionarPreguntas(reto.materia || "matematicas", total, retoId, eloObjetivo, false);
       } catch (err) {
         console.error("Error al iniciar modo 1v1:", err);
         document.getElementById("lblEstado").textContent = "Error";
@@ -859,51 +839,57 @@
       }
 
       document.getElementById("lblMateria").textContent = `Materia: ${reto.materia || "general"}`;
-      rivalNombreEnVivo = esRetador ? (reto.retadoNombre || "Oponente") : (reto.retadorNombre || "Retador");
       document.getElementById("rivalNombre").textContent = rivalNombreEnVivo;
-      document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo)} · ${rivalElo} Elo`;
+      document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
         ? "Sincronización en vivo (respaldo local de preguntas)"
         : `Sincronización en vivo · Banco: ${fuenteBanco}`;
 
-      iniciarReloj();
-      renderPregunta();
+      // Si recargaste la página, recupera tu avance en lugar de reiniciarlo
+      const previo = reto.progreso?.[uid];
+      if (previo) {
+        indice = Number(previo.indice || 0);
+        misPuntos = Number(previo.puntos || 0);
+        document.getElementById("yoPuntos").textContent = String(misPuntos);
+        document.getElementById("yoProg").textContent = `${indice}/${preguntas.length}`;
+        const previoElo = reto.eloAplicado?.[uid];
+        if (typeof previoElo === "object") eloAplicadoInfo = previoElo;
+      }
 
-      unsubReto = onSnapshot(retoRef, async (docSnap) => {
+      if (previo?.terminado || indice >= preguntas.length) {
+        terminado = true;
+        motivoCierre = "Duelo terminado";
+        pintarResultado1v1();
+        if (!previo?.terminado) guardarProgreso(true);
+      } else {
+        if (!previo) guardarProgreso(false); // avisa al rival quién eres
+        iniciarReloj();
+        renderPregunta();
+      }
+
+      unsubReto = onSnapshot(retoRef, { includeMetadataChanges: true }, (docSnap) => {
         if (!docSnap.exists()) return;
         const d = docSnap.data();
-        ultimoRetoData = d;
 
-        const rivalEloActual = esRetador
-          ? (d.retadoElo ?? rivalEloEnVivo)
-          : (d.retadorElo ?? rivalEloEnVivo);
-        rivalEloEnVivo = rivalEloActual;
+        if (!rivalUid) {
+          rivalUid = Object.keys(d.progreso || {})
+            .find(k => k !== uid && k !== "retador" && k !== "retado") || null;
+        }
 
-        const progRival = esRetador ? d.progreso?.retado : d.progreso?.retador;
-        const progYo = esRetador ? d.progreso?.retador : d.progreso?.retado;
-
-        if (progRival) {
-          const pts = progRival.puntos || 0;
-          const idxR = progRival.indice || 0;
-          document.getElementById("rivalPuntos").textContent = String(pts);
-          document.getElementById("rivalProg").textContent = `${idxR}/${total}`;
+        const p = d.progreso?.[rivalUid];
+        if (p) {
+          rival = { puntos: Number(p.puntos || 0), indice: Number(p.indice || 0), terminado: Boolean(p.terminado) };
+          document.getElementById("rivalPuntos").textContent = String(rival.puntos);
+          document.getElementById("rivalProg").textContent = `${rival.indice}/${total}`;
           document.getElementById("rivalMeta").textContent =
-            `${calcularTitulo(rivalEloActual)} · ${rivalEloActual} Elo · ${progRival.terminado ? "Terminó" : "Jugando"}`;
+            `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo · ${rival.terminado ? "Terminó" : "Jugando"}`;
         }
 
-        const ambosListos = Boolean(progYo?.terminado && progRival?.terminado);
-        if (terminado) {
-          pintarResultado1v1(d, !ambosListos);
-          if (ambosListos && !eloYaLiquidado1v1) {
-            try {
-              await liquidarEloSiAmbosTerminaron(retoId);
-              pintarResultado1v1(d, false);
-            } catch (err) {
-              console.warn("Error liquidando Elo tras cierre del rival:", err);
-            }
-          }
-        }
+        pintarResultado1v1();
+
+        // Espera a que el servidor confirme tu último punto antes de calcular el Elo
+        if (terminado && rival.terminado && !docSnap.metadata.hasPendingWrites) liquidarElo();
       });
     }
 
@@ -912,6 +898,12 @@
         window.location.href = "login.html";
         return;
       }
+      // Si cambia la sesión en esta pestaña, recargar en vez de mezclar jugadores
+      if (dueloIniciado) {
+        if (user.uid !== currentUser.uid) window.location.reload();
+        return;
+      }
+      dueloIniciado = true;
       currentUser = user;
       try {
         const snap = await getDoc(doc(db, "usuarios", user.uid));
