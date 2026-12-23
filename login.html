@@ -258,42 +258,28 @@
   <p class="coord-text">Acceso exclusivo para alumnos inscritos y con pago confirmado</p>
 
   <main class="login-card">
-    <div class="section-kicker">Acceso a la plataforma</div>
+    <h2>Acceso Pumitas UNAM</h2>
 
-    <form id="loginForm">
-      <label class="field-label" for="numeroCuenta">Número de cuenta o folio</label>
-      <input
-        type="text"
-        id="numeroCuenta"
-        class="account-input"
-        inputmode="numeric"
-        maxlength="9"
-        placeholder="000000000"
-        required
-      />
-      <p class="helper-text">Ingresa tus 9 dígitos asignados. Puede empezar en 0.</p>
+  <!-- Formulario de Inicio de Sesión -->
+  <form id="formLogin">
+    <h3>Iniciar sesión</h3>
+    <input type="email" id="loginEmail" placeholder="Correo electrónico" required />
+    <input type="password" id="loginPassword" placeholder="Contraseña" required />
+    <button type="submit">Entrar</button>
+  </form>
 
-      <label class="privacy-box" for="aceptoAviso">
-        <input type="checkbox" id="aceptoAviso" required />
-        <span>
-          Confirmo que mi inscripción está activa y acepto el uso de mis datos para acceder al material de <strong>Curso Pumitas UNAM</strong>.
-        </span>
-      </label>
+  <hr />
 
-      <button type="submit" class="btn-primary">Continuar →</button>
-      <a href="https://wa.me/qr/7USD4DUWRWQQH1?s=p/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-        💬 Aún no tengo folio / Enviar comprobante de pago
-      </a>
+  <!-- Formulario de Registro -->
+  <form id="formRegistro">
+    <h3>Crear cuenta nueva</h3>
+    <input type="text" id="regNombre" placeholder="Nombre o apodo" required />
+    <input type="email" id="regEmail" placeholder="Correo electrónico" required />
+    <input type="password" id="regPassword" placeholder="Contraseña (mín. 6 caracteres)" required />
+    <button type="submit">Registrarme</button>
+  </form>
 
-      <div id="statusMsg" class="status-msg" role="alert"></div>
-    </form>
-
-    <div class="footer-links">
-      <a href="index.html">← Volver al inicio</a>
-      <a href="https://wa.me/qr/7USD4DUWRWQQH1?s=p/" target="_blank" rel="noopener noreferrer">
-        ¿No puedes entrar o no tienes tus 9 dígitos? Pide ayuda por WhatsApp
-      </a>
-    </div>
+  <p id="msgEstado"></p>
   </main>
 
   <script>
@@ -349,5 +335,6 @@
       }
     });
   </script>
+  <script type="module" src="./auth.js"></script>
 </body>
 </html>

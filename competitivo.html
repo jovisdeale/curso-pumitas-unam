@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modo Competitivo - Pumitas UNAM</title>
+  <style>
+    :root {
+      --bg-card: rgba(16, 23, 42, 0.9);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #4f86f7;
+      --accent-blue-hover: #6b9cff;
+      --accent-gold: #f7c631;
+      --accent-green: #4ade80;
+      --accent-red: #f87171;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.2), transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(247, 198, 49, 0.06), transparent 40%),
+        linear-gradient(180deg, #0c1222 0%, #080c16 55%, #050811 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .brand p { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: rgba(147, 197, 253, 0.35);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-blue-hover); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .setup-grid { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+    select {
+      width: 100%;
+      background: #090e1c;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 14px;
+    }
+
+    .arena-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: rgba(79, 134, 247, 0.16);
+      border: 1px solid rgba(79, 134, 247, 0.35);
+      color: #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timer { font-size: 20px; font-weight: 800; color: var(--accent-gold); }
+
+    .question-text { font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 18px; }
+
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      text-align: left;
+      background: #0b1122;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent-blue); background: rgba(79, 134, 247, 0.12); }
+    .opt-btn.correct { border-color: var(--accent-green); background: rgba(74, 222, 128, 0.16); }
+    .opt-btn.wrong { border-color: var(--accent-red); background: rgba(248, 113, 113, 0.16); }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 9px;
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .delta-pos { color: var(--accent-green); font-weight: 800; }
+    .delta-neg { color: var(--accent-red); font-weight: 800; }
+
+    .hidden { display: none; }
+    .muted { color: var(--text-muted); font-size: 14px; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .match-card {
+      max-width: 520px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(79, 134, 247, 0.22), transparent 60%),
+        #0f172a;
+    }
+    .match-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .match-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 14px;
+    }
+    .match-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(10, 15, 29, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .match-player img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(147, 197, 253, 0.45);
+    }
+    .match-player span { font-size: 12px; color: var(--text-muted); }
+    .match-vs-wrap { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+    .match-radar {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid rgba(247, 198, 49, 0.65);
+      animation: radarPulse 1.4s ease-out infinite;
+    }
+    .match-vs { position: relative; font-weight: 900; font-size: 18px; color: var(--accent-gold); }
+    .match-status { font-size: 14px; color: #cbd5e1; min-height: 20px; }
+    .match-card.matched .match-radar {
+      border-color: #4ade80;
+      animation: none;
+      transform: scale(1.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .match-card.matched .match-player:last-child {
+      border-color: rgba(74, 222, 128, 0.65);
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.2);
+    }
+    @keyframes radarPulse {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1><span style="color:var(--accent-gold)">⚔️</span> Arena Competitiva Pumitas</h1>
+        <p id="jugadorInfo">Cargando rating...</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="perfil.html">Mi perfil</a>
+        <a class="btn" href="curso.html">Volver al curso</a>
+      </div>
+    </div>
+
+    <section class="card" id="panelConfig">
+      <h2 style="font-size:18px; margin-bottom:14px;">Configurar partida</h2>
+      <div class="setup-grid">
+        <div>
+          <label for="selMateria">Materia</label>
+          <select id="selMateria">
+            <option value="espanol">Español</option>
+            <option value="matematicas">Matemáticas</option>
+            <option value="fisica">Física</option>
+            <option value="quimica">Química</option>
+            <option value="biologia">Biología</option>
+            <option value="historia_universal">Historia Universal</option>
+            <option value="historia_mexico">Historia de México</option>
+            <option value="literatura">Literatura</option>
+            <option value="geografia">Geografía</option>
+            <option value="filosofia">Filosofía</option>
+          </select>
+        </div>
+        <div>
+          <label for="selRival">Rival (Amigo o Bot)</label>
+          <select id="selRival">
+            <option value="bot:1000">Bot Cadete (1000 Elo)</option>
+            <option value="bot:1250">Bot Facultad (1250 Elo)</option>
+            <option value="bot:1500">Bot Olímpico (1500 Elo)</option>
+          </select>
+        </div>
+        <div>
+          <label for="selPreguntas">Duración</label>
+          <select id="selPreguntas">
+            <option value="3">Rápida (3 preguntas)</option>
+            <option value="5" selected>Estándar (5 preguntas)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnIniciar" type="button">Iniciar batalla</button>
+    </section>
+
+    <section class="card hidden" id="panelArena">
+      <div class="arena-top">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="pill" id="badgeMateria">Matemáticas</span>
+          <span class="muted" id="progresoTxt">Pregunta 1 de 5</span>
+          <span class="muted" id="marcadorTxt">Tú 0 - 0 Rival</span>
+        </div>
+        <div class="timer" id="reloj">01:30</div>
+      </div>
+
+      <div class="question-text" id="textoPregunta">...</div>
+      <div class="options" id="contenedorOpciones"></div>
+
+      <div class="result-box" id="cajaResultado">
+        <h3 id="tituloResultado" style="margin-bottom:6px;">Resultado</h3>
+        <p id="detalleResultado" class="muted"></p>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnRevancha" type="button">Jugar otra partida</button>
+          <a class="btn" href="perfil.html">Ver en mi perfil</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalMatchmaking" class="modal-backdrop" aria-live="polite">
+    <div class="modal match-card">
+      <div class="match-tag">EMPAREJAMIENTO EN VIVO · PUMITAS UNAM</div>
+      <h3 id="matchMateriaLabel">Matemáticas</h3>
+      <div class="match-arena">
+        <div class="match-player">
+          <img id="matchYoFoto" src="" alt="Tu avatar" />
+          <strong id="matchYoNombre">Tú</strong>
+          <span id="matchYoElo">1000 Elo</span>
+        </div>
+        <div class="match-vs-wrap">
+          <div class="match-radar"></div>
+          <div class="match-vs">VS</div>
+        </div>
+        <div class="match-player">
+          <img id="matchRivalFoto" src="" alt="Rival" />
+          <strong id="matchRivalNombre">Buscando...</strong>
+          <span id="matchRivalElo">1000 Elo</span>
+        </div>
+      </div>
+      <p id="matchEstadoTexto" class="match-status">Esperando confirmación del rival...</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn" id="btnCancelarMatch" type="button">Volver al perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      doc, getDoc, updateDoc, onSnapshot, runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const BANCO = {
+      matematicas: [
+        { q: "¿Cuál es la derivada de f(x) = 3x² + 5x?", opts: ["6x + 5", "3x + 5", "6x²", "9x + 5"], ans: 0 },
+        { q: "Si log₁₀(x) = 3, ¿cuánto vale x?", opts: ["30", "100", "1000", "3000"], ans: 2 },
+        { q: "Resuelve: 2x - 7 = 11", opts: ["x = 2", "x = 9", "x = 18", "x = -2"], ans: 1 },
+        { q: "¿Cuál es la pendiente de y = -4x + 2?", opts: ["2", "4", "-4", "-1/4"], ans: 2 },
+        { q: "Factoriza x² - 9", opts: ["(x-9)(x+1)", "(x-3)²", "(x-3)(x+3)", "(x-9)²"], ans: 2 }
+      ],
+      fisica: [
+        { q: "Unidad del SI para la fuerza:", opts: ["Joule", "Watt", "Newton", "Pascal"], ans: 2 },
+        { q: "Si un móvil parte del reposo con a = 4 m/s², ¿qué velocidad lleva a los 3 s?", opts: ["7 m/s", "12 m/s", "1.33 m/s", "24 m/s"], ans: 1 },
+        { q: "¿Qué magnitud es vectorial?", opts: ["Masa", "Rapidez", "Desplazamiento", "Temperatura"], ans: 2 },
+        { q: "En MRU, la aceleración es:", opts: ["Constante distinta de cero", "Cero", "Variable", "Igual a g"], ans: 1 },
+        { q: "Trabajo mecánico es igual a:", opts: ["F / d", "F · d · cos(θ)", "m · g", "v / t"], ans: 1 }
+      ],
+      quimica: [
+        { q: "Símbolo químico del potasio:", opts: ["P", "Po", "K", "Pt"], ans: 2 },
+        { q: "¿Qué enlace implica compartición de electrones?", opts: ["Iónico", "Covalente", "Metálico", "Puente de hidrógeno"], ans: 1 },
+        { q: "El pH de una disolución neutra a 25 °C es:", opts: ["0", "7", "14", "1"], ans: 1 },
+        { q: "Número de Avogadro aproximado:", opts: ["6.02 × 10²³", "3.0 × 10⁸", "9.81", "1.6 × 10⁻¹⁹"], ans: 0 },
+        { q: "Estado de agregación con forma y volumen definidos:", opts: ["Gas", "Plasma", "Líquido", "Sólido"], ans: 3 }
+      ],
+      espanol: [
+        { q: "¿Qué función del lenguaje predomina en un poema?", opts: ["Referencial", "Poética", "Apelativa", "Fática"], ans: 1 },
+        { q: "Palabra esdrújula:", opts: ["Camión", "Árbol", "Esdrújula", "Café"], ans: 2 },
+        { q: "El núcleo del predicado suele ser:", opts: ["Sustantivo", "Adjetivo", "Verbo", "Adverbio"], ans: 2 },
+        { q: "Recurso que atribuye rasgos humanos a objetos:", opts: ["Hipérbole", "Prosopopeya", "Antítesis", "Elipsis"], ans: 1 },
+        { q: "Oración coordinada:", opts: ["Estudio porque quiero", "Leer y escribir ayudan", "Cuando llegue, avisamos", "El libro que compré"], ans: 1 }
+      ],
+      biologia: [
+        { q: "¿Qué organelo celular produce la mayor parte del ATP?", opts: ["Lisosoma", "Mitocondria", "Aparato de Golgi", "Ribosoma"], ans: 1 },
+        { q: "¿En qué fase de la mitosis se alinean los cromosomas en el ecuador?", opts: ["Profase", "Anafase", "Metafase", "Telofase"], ans: 2 },
+        { q: "Proceso donde se sintetiza ARN mensajero a partir de ADN:", opts: ["Traducción", "Replicación", "Transcripción", "Mutación"], ans: 2 },
+        { q: "¿Quién propuso la selección natural como motor de evolución?", opts: ["Gregor Mendel", "Charles Darwin", "Louis Pasteur", "Carl Linneo"], ans: 1 },
+        { q: "Nivel ecológico formado por comunidades bióticas y factores abióticos:", opts: ["Población", "Ecosistema", "Biosfera", "Órgano"], ans: 1 }
+      ],
+      historia_universal: [
+        { q: "¿En qué año estalló la Revolución Francesa?", opts: ["1776", "1789", "1815", "1848"], ans: 1 },
+        { q: "Tratado que puso fin formal a la Primera Guerra Mundial:", opts: ["Westfalia", "Versalles", "Yalta", "Utrecht"], ans: 1 },
+        { q: "Movimiento ideológico del siglo XVIII que impulsó la razón y la ciencia:", opts: ["Escolasticismo", "Ilustración", "Mercantilismo", "Feudalismo"], ans: 1 },
+        { q: "Muro que dividió Berlín entre 1961 y 1989:", opts: ["Atlántico", "De Berlín", "Adriano", "Oriental"], ans: 1 },
+        { q: "Sistema económico basado en propiedad privada y libre mercado:", opts: ["Feudalismo", "Capitalismo", "Autarquía", "Esclavismo"], ans: 1 }
+      ],
+      historia_mexico: [
+        { q: "¿Quién dio el Grito de Dolores en 1810?", opts: ["José María Morelos", "Miguel Hidalgo", "Vicente Guerrero", "Agustín de Iturbide"], ans: 1 },
+        { q: "Leyes que separaron a la Iglesia del Estado en México:", opts: ["Leyes de Indias", "Leyes de Reforma", "Plan de Ayutla", "Tratados de Córdoba"], ans: 1 },
+        { q: "Presidente que gobernó México durante el Porfiriato:", opts: ["Benito Juárez", "Porfirio Díaz", "Lázaro Cárdenas", "Plutarco Elías Calles"], ans: 1 },
+        { q: "Plan promulgado por Emiliano Zapata en 1911:", opts: ["Plan de San Luis", "Plan de Ayala", "Plan de Guadalupe", "Plan de Agua Prieta"], ans: 1 },
+        { q: "Evento de 1938 encabezado por Lázaro Cárdenas:", opts: ["Reforma agraria", "Expropiación petrolera", "Creación del IMSS", "Guerra Cristera"], ans: 1 }
+      ],
+      literatura: [
+        { q: "¿Cuál de estos es un género literario principal?", opts: ["Ensayo científico", "Dramático", "Crónica periodística", "Monografía"], ans: 1 },
+        { q: "Movimiento literario hispanoamericano de finales del s. XIX y principios del XX:", opts: ["Barroco", "Modernismo", "Costumbrismo", "Neoclasicismo"], ans: 1 },
+        { q: "Figura retórica que compara usando 'como' o 'cual':", opts: ["Metáfora", "Símil", "Hipérbaton", "Elipsis"], ans: 1 },
+        { q: "Texto en prosa breve que narra una historia ficticia con pocos personajes:", opts: ["Epopeya", "Cuento", "Oda", "Tragedia"], ans: 1 },
+        { q: "Elemento de investigación documental que resume fuentes consultadas:", opts: ["Epígrafe", "Bibliografía", "Acotación", "Estrofa"], ans: 1 }
+      ],
+      geografia: [
+        { q: "Coordenada que mide la distancia angular respecto al Ecuador:", opts: ["Longitud", "Latitud", "Altitud", "Azimut"], ans: 1 },
+        { q: "Capa de la atmósfera donde ocurren la mayoría de los fenómenos meteorológicos:", opts: ["Estratosfera", "Mesosfera", "Troposfera", "Termosfera"], ans: 2 },
+        { q: "Ciencia o técnica para elaborar mapas:", opts: ["Edafología", "Cartografía", "Hidrología", "Demografía"], ans: 1 },
+        { q: "Movimiento de la Tierra que origina las estaciones del año:", opts: ["Rotación", "Traslación", "Precesión", "Nutación"], ans: 1 },
+        { q: "Indicador que mide el número de habitantes por unidad de superficie:", opts: ["Natalidad", "Densidad de población", "Esperanza de vida", "Migración neta"], ans: 1 }
+      ],
+      filosofia: [
+        { q: "Rama de la filosofía que estudia la validez del razonamiento:", opts: ["Estética", "Lógica", "Axiología", "Política"], ans: 1 },
+        { q: "Disciplina filosófica centrada en el bien, el deber y la conducta:", opts: ["Ética", "Ontología", "Epistemología", "Metafísica"], ans: 0 },
+        { q: "¿Qué estudia principalmente la gnoseología o teoría del conocimiento?", opts: ["El origen de los astros", "Cómo conocemos y qué es verdad", "Las leyes fiscales", "La anatomía"], ans: 1 },
+        { q: "Filósofo griego autor de la alegoría de la caverna:", opts: ["Aristóteles", "Platón", "Sócrates", "Epicuro"], ans: 1 },
+        { q: "Silogismo: Si A→B y A es verdadero, entonces:", opts: ["No se concluye nada", "B es verdadero", "B es falso", "A es falso"], ans: 1 }
+      ]
+    };
+
+    const NOMBRES_MATERIA = {
+      espanol: "Español",
+      matematicas: "Matemáticas",
+      fisica: "Física",
+      quimica: "Química",
+      biologia: "Biología",
+      historia_universal: "Historia Universal",
+      historia_mexico: "Historia de México",
+      literatura: "Literatura",
+      geografia: "Geografía",
+      filosofia: "Filosofía"
+    };
+
+    // --- Fase 2: Carga dinámica del banco UNAM por materia y Elo ---
+    let cacheBancoUnam = null;
+
+    async function cargarBancoUnam() {
+      if (cacheBancoUnam) return cacheBancoUnam;
+      try {
+        const res = await fetch("./data/banco-unam.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data?.preguntas)) throw new Error("JSON sin arreglo preguntas");
+        cacheBancoUnam = data;
+        return data;
+      } catch (err) {
+        console.warn("No se pudo cargar banco-unam.json, usando respaldo local:", err);
+        return { preguntas: [] };
+      }
+    }
+
+    function mezclarSemilla(items, seed = "") {
+      const arr = [...items];
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      for (let i = arr.length - 1; i > 0; i--) {
+        h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+        const j = Math.abs(h) % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function normalizarPreguntaBanco(p) {
+      return {
+        id: p.id,
+        materia: p.materia,
+        tema: p.tema || "",
+        dificultad: p.dificultad || "basico",
+        tiempoSegundos: Number(p.tiempoSegundos || 45),
+        q: p.pregunta || p.q,
+        opts: p.opciones || p.opts || [],
+        ans: Number(p.respuestaCorrecta ?? p.correcta ?? p.ans ?? 0),
+        explicacion: p.explicacion || ""
+      };
+    }
+    async function obtenerMazoCompetitivo({ materia, eloPromedio = 1000, total = 5, seed = "" }) {
+      let bancoJson = { preguntas: [] };
+      try {
+        bancoJson = await cargarBancoUnam();
+      } catch (err) {
+        console.warn("Fallo cargando banco JSON, usando respaldo local:", err);
+      }
+
+      const activasMateria = Array.isArray(bancoJson?.preguntas)
+        ? bancoJson.preguntas.filter((p) => p && p.activa !== false && p.materia === materia)
+        : [];
+
+      const enRango = activasMateria.filter(
+        (p) => eloPromedio >= Number(p.eloMin ?? 0) && eloPromedio <= Number(p.eloMax ?? 9999)
+      );
+      const fueraRango = activasMateria.filter((p) => !enRango.includes(p));
+
+      const candidatosJson = [
+        ...mezclarSemilla(enRango, seed),
+        ...mezclarSemilla(fueraRango, seed + "_fb")
+      ].map(normalizarPreguntaBanco);
+
+      const mazo = [];
+      const vistos = new Set();
+
+      const agregarSinDuplicar = (item) => {
+        if (!item || mazo.length >= total) return;
+        const clave = item.id ? `id:${item.id}` : `q:${String(item.q || "").trim().toLowerCase()}`;
+        if (!clave || vistos.has(clave)) return;
+        vistos.add(clave);
+        mazo.push(item);
+      };
+
+      candidatosJson.forEach(agregarSinDuplicar);
+
+      if (mazo.length < total) {
+        const bancoSeguro = typeof BANCO === "object" && BANCO ? BANCO : {};
+        const local = Array.isArray(bancoSeguro[materia])
+          ? bancoSeguro[materia]
+          : (Array.isArray(bancoSeguro.matematicas) ? bancoSeguro.matematicas : []);
+
+        mezclarSemilla(local.map(normalizarPreguntaBanco), seed + "_local").forEach(agregarSinDuplicar);
+      }
+
+      return mazo.slice(0, total);
+    }
+
+   
+
+    async function resolverMazoDesdeIds(materia, ids = [], eloPromedio = 1000, total = 5, seed = "") {
+      const bancoJson = await cargarBancoUnam();
+      const mapa = new Map((bancoJson.preguntas || []).map((p) => [p.id, p]));
+      const resueltas = (ids || [])
+        .map((id) => mapa.get(id))
+        .filter(Boolean)
+        .map(normalizarPreguntaBanco);
+
+      if (resueltas.length > 0) return resueltas;
+      return await obtenerMazoCompetitivo({ materia, eloPromedio, total, seed });
+    }
+
+    // --- Estabilidad de partida: timers, listener y desconexión ---
+    let unsubReto = null;
+    let timerPregunta = null;
+    let timerMatch = null;
+    let partidaCerrada = false;
+
+    function limpiarTimers() {
+      if (timerPregunta) { clearInterval(timerPregunta); timerPregunta = null; }
+      if (timerMatch) { clearTimeout(timerMatch); timerMatch = null; }
+    }
+
+    function limpiarTodo() {
+      limpiarTimers();
+      if (typeof unsubReto === "function") { unsubReto(); unsubReto = null; }
+    }
+
+    function arrancarTimeoutMatchmaking(retoRef, segundos = 60, onTimeout) {
+      if (timerMatch) clearTimeout(timerMatch);
+      const actorUid = currentUser?.uid || null;
+      timerMatch = setTimeout(async () => {
+        try {
+          await updateDoc(retoRef, {
+            estado: "cancelado",
+            motivoCierre: "timeout_matchmaking",
+            cerradoPor: actorUid,
+            actualizadoEn: Date.now()
+          });
+        } catch (e) {
+          console.warn("No se pudo marcar timeout:", e);
+        }
+        onTimeout?.();
+      }, segundos * 1000);
+    }
+
+    async function manejarSalida(retoRef, estadoActual) {
+      if (partidaCerrada || !currentUser) return;
+      partidaCerrada = true;
+
+      const actorUid = currentUser.uid;
+      const esRetador = estadoActual?.retadorUid === actorUid;
+      const campoActivo = esRetador ? "retadorActivo" : "retadoActivo";
+
+      limpiarTodo();
+
+      if (!retoRef || !estadoActual) return;
+      if (["finalizado", "cancelado", "rechazado", "abandonado"].includes(estadoActual.estado)) return;
+
+      try {
+        await updateDoc(retoRef, {
+          [campoActivo]: false,
+          estado: estadoActual.estado === "pendiente" ? "cancelado" : "abandonado",
+          abandonoPor: actorUid,
+          actualizadoEn: Date.now()
+        });
+      } catch (e) {
+        console.warn("Error al registrar salida:", e);
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      if (window.__retoCtx) {
+        manejarSalida(window.__retoCtx.ref, window.__retoCtx.data);
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const retoIdParam = params.get("retoId");
+    const materiaParam = params.get("materia");
+    const rivalUidParam = params.get("rivalUid");
+
+    let currentUser = null;
+    let userData = null;
+    let partida = null;
+    let timerId = null;
+    let unsubRetoSala = null;
+    let salaIniciada = false;
+    let eloGuardado = false;
+
+    function avatarFallback(nombre) {
+      return `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(nombre || "P")}`;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      await cargarDatosJugador();
+
+      if (retoIdParam) {
+        await iniciarSalaReto(retoIdParam);
+      }
+    });
+
+    async function cargarDatosJugador() {
+      const snap = await getDoc(doc(db, "usuarios", currentUser.uid));
+      userData = snap.exists() ? snap.data() : { nombre: "Alumno", eloGlobal: 1000, amigos: [] };
+      document.getElementById("jugadorInfo").textContent =
+        `${userData.nombre || "Alumno"} · Elo Global: ${userData.eloGlobal ?? 1000}`;
+
+      const selRival = document.getElementById("selRival");
+      [...selRival.options].forEach((o) => { if (o.value.startsWith("amigo:")) o.remove(); });
+
+      for (const uid of (userData.amigos || [])) {
+        const aSnap = await getDoc(doc(db, "usuarios", uid));
+        if (!aSnap.exists()) continue;
+        const a = aSnap.data();
+        const opt = document.createElement("option");
+        opt.value = `amigo:${uid}:${a.eloGlobal ?? 1000}`;
+        opt.textContent = `Amigo: ${a.nombre || "Alumno"} (${a.eloGlobal ?? 1000} Elo)`;
+        selRival.appendChild(opt);
+      }
+    }
+
+    async function iniciarSalaReto(retoId) {
+      const retoRef = doc(db, "retos", retoId);
+      const retoSnap = await getDoc(retoRef);
+      if (!retoSnap.exists()) return;
+
+      const r0 = retoSnap.data();
+      const materia = r0.materia || materiaParam || "matematicas";
+      const esRetador = r0.retadorUid === currentUser.uid;
+      const rivalUid = esRetador ? r0.retadoUid : (rivalUidParam || r0.retadorUid);
+      const rivalNombre = esRetador ? (r0.retadoNombre || "Rival") : (r0.retadorNombre || "Rival");
+
+      const rivalSnap = rivalUid ? await getDoc(doc(db, "usuarios", rivalUid)) : null;
+      const rivalData = rivalSnap?.exists() ? rivalSnap.data() : {};
+
+      const eloYo = Number(userData?.eloPorMateria?.[materia] ?? userData?.eloGlobal ?? 1000);
+      const eloRival = Number(rivalData?.eloPorMateria?.[materia] ?? rivalData?.eloGlobal ?? 1000);
+      const eloPromedio = Math.round((eloYo + eloRival) / 2);
+
+      const modalMatch = document.getElementById("modalMatchmaking");
+      const card = modalMatch.querySelector(".match-card");
+      card.classList.remove("matched");
+
+      document.getElementById("matchMateriaLabel").textContent = NOMBRES_MATERIA[materia] || materia;
+      document.getElementById("matchYoFoto").src = userData?.fotoURL || avatarFallback(userData?.nombre);
+      document.getElementById("matchYoNombre").textContent = userData?.nombre || "Tú";
+      document.getElementById("matchYoElo").textContent = `${userData?.eloGlobal ?? 1000} Elo`;
+      document.getElementById("matchRivalFoto").src = rivalData.fotoURL || avatarFallback(rivalNombre);
+      document.getElementById("matchRivalNombre").textContent = rivalData.nombre || rivalNombre;
+      document.getElementById("matchRivalElo").textContent = `${rivalData.eloGlobal ?? 1000} Elo`;
+
+      document.getElementById("panelConfig").classList.add("hidden");
+      modalMatch.classList.add("open");
+
+      window.__retoCtx = { ref: retoRef, data: r0 };
+
+      if (esRetador && !Array.isArray(r0.mazoIds)) {
+        const mazo = await obtenerMazoCompetitivo({
+          materia,
+          eloPromedio,
+          total: 5,
+          seed: retoId
+        });
+        await updateDoc(retoRef, {
+          mazoIds: mazo.map((p) => p.id).filter(Boolean),
+          eloPromedioMazo: eloPromedio,
+          puntajeRetador: r0.puntajeRetador ?? 0,
+          puntajeRetado: r0.puntajeRetado ?? 0,
+          progresoRetador: r0.progresoRetador ?? 0,
+          progresoRetado: r0.progresoRetado ?? 0
+        });
+      }
+
+      if (r0.estado === "pendiente") {
+        arrancarTimeoutMatchmaking(retoRef, 60, () => {
+          document.getElementById("matchEstadoTexto").textContent = "Tiempo de espera agotado.";
+        });
+      }
+
+      if (unsubRetoSala) unsubRetoSala();
+      unsubRetoSala = onSnapshot(retoRef, async (snap) => {
+        if (!snap.exists()) return;
+        const r = snap.data();
+        window.__retoCtx = { ref: retoRef, data: r };
+
+        if (r.estado !== "pendiente") {
+          clearTimeout(timerMatch);
+          timerMatch = null;
+        }
+
+        if (["cancelado", "rechazado", "abandonado"].includes(r.estado)) {
+          document.getElementById("matchEstadoTexto").textContent = "El reto fue cancelado o rechazado.";
+          return;
+        }
+
+        if (r.estado === "pendiente") {
+          document.getElementById("matchEstadoTexto").textContent = "Esperando a que el rival acepte...";
+          return;
+        }
+
+        card.classList.add("matched");
+        document.getElementById("matchEstadoTexto").textContent = "¡Emparejamiento confirmado! Entrando...";
+
+        if (!salaIniciada && Array.isArray(r.mazoIds) && r.mazoIds.length) {
+          salaIniciada = true;
+          const preguntas = await resolverMazoDesdeIds(
+            materia,
+            r.mazoIds,
+            r.eloPromedioMazo ?? eloPromedio,
+            5,
+            retoId
+          );
+
+          partida = {
+            modo: "reto",
+            retoId,
+            esRetador,
+            materia,
+            rivalUid,
+            rivalNombre: rivalData.nombre || rivalNombre,
+            eloRival: rivalData.eloGlobal ?? 1000,
+            preguntas,
+            idx: 0,
+            puntosJugador: esRetador ? (r.puntajeRetador ?? 0) : (r.puntajeRetado ?? 0),
+            puntosRival: esRetador ? (r.puntajeRetado ?? 0) : (r.puntajeRetador ?? 0),
+            progresoRival: esRetador ? (r.progresoRetado ?? 0) : (r.progresoRetador ?? 0),
+            segundos: 90,
+            bloqueado: false
+          };
+
+          setTimeout(() => {
+            modalMatch.classList.remove("open");
+            document.getElementById("panelArena").classList.remove("hidden");
+            document.getElementById("badgeMateria").textContent = (NOMBRES_MATERIA[materia] || materia).toUpperCase();
+            iniciarReloj();
+            renderPregunta();
+          }, 700);
+          return;
+        }
+
+        if (partida && partida.modo === "reto") {
+          partida.puntosRival = esRetador ? (r.puntajeRetado ?? 0) : (r.puntajeRetador ?? 0);
+          partida.progresoRival = esRetador ? (r.progresoRetado ?? 0) : (r.progresoRetador ?? 0);
+          actualizarMarcador();
+        }
+      });
+    }
+
+    document.getElementById("btnCancelarMatch").addEventListener("click", async () => {
+      if (unsubRetoSala) unsubRetoSala();
+      if (retoIdParam && currentUser) {
+        await manejarSalida(doc(db, "retos", retoIdParam), window.__retoCtx?.data || { estado: "pendiente" });
+      }
+      window.location.href = "perfil.html";
+    });
+
+    function calcularDeltaElo(eloJugador, eloRival, scoreReal, k = 32) {
+      const esperado = 1 / (1 + Math.pow(10, (eloRival - eloJugador) / 400));
+      return Math.round(k * (scoreReal - esperado));
+    }
+
+    function actualizarMarcador() {
+      if (!partida) return;
+      const extra = partida.modo === "reto"
+        ? ` · Rival preg. ${Math.min(partida.progresoRival, partida.preguntas.length)}/${partida.preguntas.length}`
+        : "";
+      document.getElementById("marcadorTxt").textContent =
+        `Tú ${partida.puntosJugador} - ${partida.puntosRival} ${partida.rivalNombre}${extra}`;
+    }
+
+    document.getElementById("btnIniciar").addEventListener("click", async () => {
+      const btn = document.getElementById("btnIniciar");
+      btn.disabled = true;
+
+      try {
+        const materia = document.getElementById("selMateria").value;
+        const rivalVal = document.getElementById("selRival").value;
+        const total = Number(document.getElementById("selPreguntas").value);
+
+        const parts = rivalVal.split(":");
+        const eloRival = Number(parts[parts.length - 1]) || 1000;
+        const rivalNombre = rivalVal.startsWith("amigo:")
+          ? document.getElementById("selRival").selectedOptions[0].textContent.replace(/^Amigo:\s*/, "").replace(/\s*\(.*\)$/, "")
+          : `Bot (${eloRival})`;
+
+        const eloYo = Number(userData?.eloPorMateria?.[materia] ?? userData?.eloGlobal ?? 1000);
+        const seedLocal = `${currentUser?.uid || "anon"}_${Date.now()}`;
+        const preguntas = await obtenerMazoCompetitivo({
+          materia,
+          eloPromedio: Math.round((eloYo + eloRival) / 2),
+          total,
+          seed: seedLocal
+        });
+
+        eloGuardado = false;
+        partida = {
+          modo: "local",
+          materia,
+          rivalNombre,
+          eloRival,
+          preguntas,
+          idx: 0,
+          puntosJugador: 0,
+          puntosRival: 0,
+          progresoRival: 0,
+          segundos: 90,
+          bloqueado: false
+        };
+
+        document.getElementById("panelConfig").classList.add("hidden");
+        document.getElementById("panelArena").classList.remove("hidden");
+        document.getElementById("cajaResultado").classList.remove("show");
+        document.getElementById("badgeMateria").textContent = (NOMBRES_MATERIA[materia] || materia).toUpperCase();
+
+        iniciarReloj();
+        renderPregunta();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function iniciarReloj() {
+      clearInterval(timerId);
+      const actualizar = () => {
+        const m = String(Math.floor(partida.segundos / 60)).padStart(2, "0");
+        const s = String(partida.segundos % 60).padStart(2, "0");
+        document.getElementById("reloj").textContent = `${m}:${s}`;
+        if (partida.segundos <= 0) {
+          clearInterval(timerId);
+          finalizarPartida();
+        }
+        partida.segundos -= 1;
+      };
+      actualizar();
+      timerId = setInterval(actualizar, 1000);
+    }
+
+    function renderPregunta() {
+      const item = partida.preguntas[partida.idx];
+      partida.bloqueado = false;
+      document.getElementById("progresoTxt").textContent = `Pregunta ${partida.idx + 1} de ${partida.preguntas.length}`;
+      actualizarMarcador();
+      document.getElementById("textoPregunta").textContent = item.q;
+
+      const cont = document.getElementById("contenedorOpciones");
+      cont.innerHTML = "";
+      item.opts.forEach((txt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.type = "button";
+        btn.textContent = txt;
+        btn.addEventListener("click", () => responder(i, btn));
+        cont.appendChild(btn);
+      });
+    }
+
+    async function responder(elegida, btnElegido) {
+      if (partida.bloqueado) return;
+      partida.bloqueado = true;
+
+      const item = partida.preguntas[partida.idx];
+      const btns = [...document.querySelectorAll(".opt-btn")];
+      btns.forEach((b) => (b.disabled = true));
+
+      if (elegida === item.ans) {
+        partida.puntosJugador += 1;
+        btnElegido.classList.add("correct");
+      } else {
+        btnElegido.classList.add("wrong");
+        btns[item.ans]?.classList.add("correct");
+      }
+
+      if (partida.modo === "reto") {
+        const campoPuntaje = partida.esRetador ? "puntajeRetador" : "puntajeRetado";
+        const campoProgreso = partida.esRetador ? "progresoRetador" : "progresoRetado";
+        await updateDoc(doc(db, "retos", partida.retoId), {
+          estado: "jugando",
+          [campoPuntaje]: partida.puntosJugador,
+          [campoProgreso]: partida.idx + 1
+        }).catch(() => {});
+      } else {
+        const probRival = Math.min(0.85, Math.max(0.35, 0.55 + (partida.eloRival - 1000) / 1500));
+        if (Math.random() < probRival) partida.puntosRival += 1;
+      }
+
+      actualizarMarcador();
+
+      setTimeout(() => {
+        partida.idx += 1;
+        if (partida.idx < partida.preguntas.length) {
+          renderPregunta();
+        } else {
+          clearInterval(timerId);
+          finalizarPartida();
+        }
+      }, 750);
+    }
+
+    async function finalizarPartida() {
+      if (eloGuardado) return;
+      eloGuardado = true;
+
+      if (partida.modo === "reto") {
+        const retoSnap = await getDoc(doc(db, "retos", partida.retoId));
+        if (retoSnap.exists()) {
+          const r = retoSnap.data();
+          const progRival = partida.esRetador ? (r.progresoRetado ?? 0) : (r.progresoRetador ?? 0);
+          partida.puntosRival = partida.esRetador ? (r.puntajeRetado ?? 0) : (r.puntajeRetador ?? 0);
+          actualizarMarcador();
+
+          if (progRival < partida.preguntas.length) {
+            document.getElementById("tituloResultado").textContent = "Esperando al rival...";
+            document.getElementById("detalleResultado").textContent =
+              `Ya terminaste tus ${partida.preguntas.length} preguntas (${partida.puntosJugador} pts). El Elo se calculará cuando termine tu amigo.`;
+            document.getElementById("cajaResultado").classList.add("show");
+            eloGuardado = false;
+            return;
+          }
+        }
+      }
+
+      const scoreReal =
+        partida.puntosJugador > partida.puntosRival ? 1 :
+        partida.puntosJugador < partida.puntosRival ? 0 : 0.5;
+
+      const ref = doc(db, "usuarios", currentUser.uid);
+      let deltaGlobal = 0;
+      let nuevoGlobal = 1000;
+      let nuevoMateria = 1000;
+
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(ref);
+          const data = snap.exists() ? snap.data() : {};
+          const eloActual = data.eloGlobal ?? 1000;
+          const mats = { ...(data.eloPorMateria || {}) };
+          const matActual = mats[partida.materia] ?? 1000;
+
+          deltaGlobal = calcularDeltaElo(eloActual, partida.eloRival, scoreReal, 32);
+          const deltaMat = calcularDeltaElo(matActual, partida.eloRival, scoreReal, 28);
+
+          nuevoGlobal = Math.max(100, eloActual + deltaGlobal);
+          nuevoMateria = Math.max(100, matActual + deltaMat);
+          mats[partida.materia] = nuevoMateria;
+
+          const historial = Array.isArray(data.historialPartidas) ? data.historialPartidas : [];
+          const registro = {
+            materia: partida.materia,
+            rival: partida.rivalNombre,
+            resultado: `${partida.puntosJugador}-${partida.puntosRival}`,
+            deltaElo: deltaGlobal,
+            fecha: new Date().toISOString()
+          };
+
+          tx.set(ref, {
+            eloGlobal: nuevoGlobal,
+            eloPorMateria: mats,
+            partidasJugadas: (data.partidasJugadas || 0) + 1,
+            rachaActual: scoreReal >= 0.5 ? (data.rachaActual || 0) + 1 : (data.rachaActual || 0),
+            historialPartidas: [registro, ...historial].slice(0, 15)
+          }, { merge: true });
+        });
+
+        if (partida.modo === "reto") {
+          await updateDoc(doc(db, "retos", partida.retoId), { estado: "finalizado" }).catch(() => {});
+        }
+
+        await cargarDatosJugador();
+
+        const titulo = scoreReal === 1 ? "¡Victoria!" : scoreReal === 0.5 ? "Empate" : "Derrota";
+        const deltaClase = deltaGlobal >= 0 ? "delta-pos" : "delta-neg";
+        const signo = deltaGlobal >= 0 ? "+" : "";
+
+        document.getElementById("tituloResultado").textContent = `${titulo} (${partida.puntosJugador} - ${partida.puntosRival})`;
+        document.getElementById("detalleResultado").innerHTML =
+          `Cambio de Elo Global: <span class="${deltaClase}">${signo}${deltaGlobal}</span> (nuevo: <strong>${nuevoGlobal}</strong>) · ` +
+          `${NOMBRES_MATERIA[partida.materia] || partida.materia}: <strong>${nuevoMateria}</strong>`;
+        document.getElementById("cajaResultado").classList.add("show");
+      } catch (err) {
+        console.error(err);
+        document.getElementById("tituloResultado").textContent = "Partida terminada (error al guardar)";
+        document.getElementById("detalleResultado").textContent = err.message;
+        document.getElementById("cajaResultado").classList.add("show");
+      }
+    }
+
+    document.getElementById("btnRevancha").addEventListener("click", () => {
+      limpiarTodo();
+      if (unsubRetoSala) unsubRetoSala();
+      salaIniciada = false;
+      window.history.replaceState({}, "", "competitivo.html");
+      document.getElementById("panelArena").classList.add("hidden");
+      document.getElementById("panelConfig").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

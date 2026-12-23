@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil - Pumitas UNAM</title>
+  <style>
+    :root {
+      --bg-main: #090d18;
+      --bg-card: rgba(16, 23, 42, 0.88);
+      --bg-card-hover: rgba(25, 36, 65, 0.94);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-green: #4f86f7;
+      --accent-green-hover: #6b9cff;
+      --accent-gold: #f7c631;
+      --accent-orange: #e67e22;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18), transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(247, 198, 49, 0.06), transparent 40%),
+        linear-gradient(180deg, #0c1222 0%, #080c16 55%, #050811 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* HEADER DEL PERFIL */
+    .profile-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .avatar-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b1020;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-info { flex: 1; min-width: 240px; }
+    .user-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .user-name { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .badge-star { color: var(--accent-gold); font-size: 22px; }
+    .location { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+    .bio { color: #cbd5e1; font-size: 14px; margin-top: 10px; font-style: italic; }
+
+    .meta-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .meta-row strong { color: var(--text-main); }
+    .online-dot { color: #4ade80; font-weight: 600; }
+
+    .btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: rgba(51, 65, 85, 0.95); border-color: rgba(148, 163, 184, 0.4); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-green {
+      background: var(--accent-green);
+      border-color: rgba(147, 197, 253, 0.35);
+      color: #ffffff;
+    }
+    .btn-green:hover { background: var(--accent-green-hover); }
+
+    /* TABS */
+    .tabs {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 0 0 10px 10px;
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 14px 14px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    .tab.active { color: var(--text-main); border-bottom-color: var(--accent-gold); }
+
+    /* LAYOUT PRINCIPAL */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    /* TARJETAS DE RATING */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .stat-title { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .stat-icon { font-size: 22px; margin-right: 6px; }
+    .stat-delta { font-size: 12px; color: var(--accent-gold); font-weight: 700; float: right; margin-top: 16px; }
+    .mini-graph {
+      height: 28px;
+      margin-top: 14px;
+      border-bottom: 2px solid #4f86f7;
+      background: linear-gradient(to top, rgba(79, 134, 247, 0.22), transparent);
+    }
+
+    /* BLOQUES GENÉRICOS */
+    .panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .panel h3 { font-size: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* SIDEBAR DERECHA */
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .side-item:last-child { border-bottom: none; }
+    .side-icon { font-size: 26px; width: 34px; text-align: center; }
+    .side-title { font-weight: 700; font-size: 15px; }
+    .side-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* CUADRÍCULA DE AMIGOS */
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .friend-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: #0b1020;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .friend-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* BUSCADOR DE AMIGOS */
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    input[type="text"], input[type="email"] {
+      background: #0a0f1d;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 7px;
+      width: 100%;
+    }
+    input[type="text"]:focus, input[type="email"]:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+    .search-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(10, 15, 29, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 7px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* MODAL EDITAR PERFIL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal h3 { margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .hidden { display: none; }
+    .status-msg { font-size: 13px; color: var(--text-muted); margin-top: 8px; min-height: 18px; }
+    .friend-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 7px;
+      background: rgba(10, 15, 29, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .friend-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(8, 12, 22, 0.85);
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .chat-messages {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 82%;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .msg-mine { align-self: flex-end; background: rgba(79, 134, 247, 0.28); border: 1px solid rgba(147, 197, 253, 0.35); }
+    .msg-other { align-self: flex-start; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); }
+    .reto-acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .chat-form { display: flex; gap: 8px; }
+
+    /* MATCHMAKING TIPO CHESS.COM */
+    .match-card {
+      max-width: 520px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(79, 134, 247, 0.22), transparent 60%),
+        #0f172a;
+    }
+    .match-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .match-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 14px;
+    }
+    .match-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(10, 15, 29, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .match-player img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(147, 197, 253, 0.45);
+    }
+    .match-player span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .match-vs-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+    }
+    .match-radar {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid rgba(247, 198, 49, 0.65);
+      animation: radarPulse 1.4s ease-out infinite;
+    }
+    .match-vs {
+      position: relative;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--accent-gold);
+    }
+    .match-status {
+      font-size: 14px;
+      color: #cbd5e1;
+      min-height: 20px;
+    }
+    .match-card.matched .match-radar {
+      border-color: #4ade80;
+      animation: none;
+      transform: scale(1.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .match-card.matched .match-player:last-child {
+      border-color: rgba(74, 222, 128, 0.65);
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.2);
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:12px;">
+      <a class="btn" href="curso.html" style="text-decoration:none;">Volver al curso</a>
+      <button class="btn" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="profile-header">
+      <div class="avatar-box">
+        <img id="perfilFoto" src="https://api.dicebear.com/9.x/initials/svg?seed=Pumita" alt="Foto de perfil" />
+      </div>
+
+      <div class="user-info">
+        <div class="user-name-row">
+          <span class="badge-star">★</span>
+          <span id="perfilNombre" class="user-name">Cargando...</span>
+        </div>
+        <div class="location">📍 <span id="perfilUbicacion">CDMX</span></div>
+        <div id="perfilBio" class="bio">Aspirante UNAM · Rumbo al examen</div>
+
+        <div class="meta-row">
+          <span>Se unió el <strong id="perfilFecha">-</strong></span>
+          <span><strong id="perfilNumAmigos">0</strong> amigos</span>
+          <span class="online-dot">● En línea ahora</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="btnAbrirEditar" type="button">Editar perfil</button>
+          <button class="btn btn-green hidden" id="btnRetarPerfil" type="button">Retar</button>
+          <button class="btn hidden" id="btnChatPerfil" type="button">Chatear</button>
+          <a class="btn hidden" id="btnVolverMiPerfil" href="perfil.html" style="text-decoration:none;">Mi perfil</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="general">Visión general</button>
+      <button class="tab" data-tab="partidas">Partidas</button>
+      <button class="tab" data-tab="estadisticas">Estadísticas</button>
+      <button class="tab" data-tab="amigos">Amigos</button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="grid-main">
+      <!-- COLUMNA IZQUIERDA -->
+      <div>
+        <!-- PESTAÑA: VISIÓN GENERAL -->
+        <section id="tab-general">
+          <div id="statsRecientes" class="stats-row"></div>
+
+          <div class="panel">
+            <h3>Partidas recientes <span id="totalPartidas" style="color:var(--text-muted);font-size:13px;">0 jugadas</span></h3>
+            <div id="listaPartidasRecientes" style="color:var(--text-muted);font-size:14px;">
+              Cuando termines tus batallas en el modo competitivo aparecerán aquí tus resultados y cambio de Elo.
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: PARTIDAS -->
+        <section id="tab-partidas" class="hidden">
+          <div class="panel">
+            <h3>Historial de batallas</h3>
+            <div id="historialBatallas" style="color:var(--text-muted);font-size:14px;">
+              Próximamente conectado a <code>competitivo.html</code>.
+            </div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: ESTADÍSTICAS -->
+        <section id="tab-estadisticas" class="hidden">
+          <div class="panel">
+            <h3>Elo por materia</h3>
+            <div id="statsDetalle" style="color:var(--text-muted);font-size:14px;">Cargando materias...</div>
+          </div>
+        </section>
+
+        <!-- PESTAÑA: AMIGOS -->
+        <section id="tab-amigos" class="hidden">
+          <div class="panel">
+            <h3>Retos recibidos</h3>
+            <div id="retosRecibidos">
+              <p style="color:var(--text-muted);font-size:13px;">Sin retos pendientes.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Solicitudes recibidas</h3>
+            <div id="solicitudesRecibidas">
+              <p style="color:var(--text-muted);font-size:13px;">Sin solicitudes pendientes.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Mis amigos</h3>
+            <div id="listaAmigosDetallada">
+              <p style="color:var(--text-muted);font-size:13px;">Cargando amigos...</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Buscar y enviar solicitud</h3>
+            <div class="search-row">
+              <input type="text" id="inputBuscarAmigo" placeholder="Escribe correo o nombre del alumno..." />
+              <button class="btn btn-green" id="btnBuscarAmigo" type="button">Buscar</button>
+            </div>
+            <div id="resultadosBusqueda"></div>
+          </div>
+
+          <div id="panelChat" class="panel hidden">
+            <h3 id="tituloChat">Chat</h3>
+            <div class="chat-box">
+              <div id="mensajesChat" class="chat-messages"></div>
+              <form id="formChat" class="chat-form">
+                <input type="text" id="inputMensajeChat" maxlength="400" placeholder="Escribe un mensaje..." />
+                <button class="btn btn-green" type="submit">Enviar</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA (SIDEBAR) -->
+      <aside>
+        <div class="panel">
+          <div class="side-item">
+            <div class="side-icon">🔥</div>
+            <div>
+              <div class="side-title">Racha de <span id="perfilRacha">0</span> días</div>
+              <div class="side-sub">Sigue practicando diario</div>
+            </div>
+          </div>
+          <div class="side-item">
+            <div class="side-icon">⭐</div>
+            <div>
+              <div class="side-title">Miembro Pumitas</div>
+              <div class="side-sub">Curso UNAM 2026</div>
+            </div>
+          </div>
+          <div class="side-item">
+            <div class="side-icon">🏆</div>
+            <div>
+              <div class="side-title">Liga Wood</div>
+              <div class="side-sub">Compite para subir de división</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Amigos <span id="sideNumAmigos" style="color:var(--text-muted);font-size:13px;">0</span></h3>
+          <div id="gridAmigos" class="friends-grid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PERFIL -->
+  <div id="modalEditar" class="modal-backdrop">
+    <div class="modal">
+      <h3>Editar perfil</h3>
+      <div class="field">
+        <label>Nombre o apodo</label>
+        <input type="text" id="editNombre" />
+      </div>
+      <div class="field">
+        <label>Ubicación</label>
+        <input type="text" id="editUbicacion" placeholder="Ej. CDMX" />
+      </div>
+      <div class="field">
+        <label>Biografía corta</label>
+        <input type="text" id="editBio" placeholder="Ej. Rumbo a Ingeniería UNAM" />
+      </div>
+      <div class="field">
+        <label>Cambiar foto de perfil</label>
+        <input type="file" id="editFotoFile" accept="image/*" />
+      </div>
+      <div id="estadoModal" class="status-msg"></div>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelarEditar" type="button">Cancelar</button>
+        <button class="btn btn-green" id="btnGuardarPerfil" type="button">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MATCHMAKING -->
+  <div id="modalMatchmaking" class="modal-backdrop" aria-live="polite">
+    <div class="modal match-card">
+      <div class="match-tag">EMPAREJAMIENTO EN VIVO · PUMITAS UNAM</div>
+      <h3 id="matchMateriaLabel">Matemáticas</h3>
+
+      <div class="match-arena">
+        <div class="match-player">
+          <img id="matchYoFoto" src="" alt="Tu avatar" />
+          <strong id="matchYoNombre">Tú</strong>
+          <span id="matchYoElo">1000 Elo</span>
+        </div>
+
+        <div class="match-vs-wrap">
+          <div class="match-radar"></div>
+          <div class="match-vs">VS</div>
+        </div>
+
+        <div class="match-player">
+          <img id="matchRivalFoto" src="" alt="Rival" />
+          <strong id="matchRivalNombre">Buscando...</strong>
+          <span id="matchRivalElo">1000 Elo</span>
+        </div>
+      </div>
+
+      <p id="matchEstadoTexto" class="match-status">Enviando reto y preparando sala...</p>
+
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn" id="btnCancelarMatch" type="button">Cancelar reto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RETO -->
+  <div id="modalReto" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="tituloModalReto">Retar a amigo</h3>
+      <div class="field">
+        <label>Elige materia (10 materias UNAM)</label>
+        <select id="selectMateriaReto" style="width:100%;padding:10px;border-radius:7px;background:#0a0f1d;color:#f8fafc;border:1px solid rgba(148,163,184,0.24);"></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelarReto" type="button">Cancelar</button>
+        <button class="btn btn-green" id="btnConfirmarReto" type="button">Crear reto</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      doc, getDoc, setDoc, updateDoc, collection, query, where,
+      orderBy, onSnapshot, getDocs, addDoc, arrayUnion, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    let currentUser = null;
+    let currentData = null;     // Siempre datos de la sesión actual
+    let perfilData = null;      // Datos del perfil mostrado (propio o ajeno)
+    let nuevaFotoBase64 = null;
+    let procesandoFoto = false;
+
+    let unsubRetoMatch = null;
+    let retoActualId = null;
+
+    const params = new URLSearchParams(window.location.search);
+    const perfilUidParam = params.get("uid");
+    let amigoRetoActual = null;
+    let chatActivoUid = null;
+    let unsubMensajes = null;
+    let unsubSolicitudes = null;
+    let unsubRetosRecibidos = null;
+
+    const modal = document.getElementById("modalEditar");
+    const estadoModal = document.getElementById("estadoModal");
+    const btnGuardar = document.getElementById("btnGuardarPerfil");
+
+    const CATALOGO_MATERIAS = {
+      espanol: "Español",
+      matematicas: "Matemáticas",
+      fisica: "Física",
+      quimica: "Química",
+      biologia: "Biología",
+      historia_universal: "Historia Universal",
+      historia: "Historia Universal",
+      historia_mexico: "Historia de México",
+      literatura: "Literatura",
+      geografia: "Geografía",
+      filosofia: "Filosofía"
+    };
+
+    const ICONOS_MATERIA = {
+      espanol: "📝",
+      matematicas: "⏱️",
+      fisica: "🧩",
+      quimica: "🧪",
+      biologia: "🧬",
+      historia_universal: "🌍",
+      historia: "🌍",
+      historia_mexico: "🇲🇽",
+      literatura: "📚",
+      geografia: "🗺️",
+      filosofia: "🏛️"
+    };
+
+    const chatIdDe = (uidA, uidB) => [uidA, uidB].sort().join("_");
+
+    function avatarFallback(nombre) {
+      return `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(nombre || "P")}`;
+    }
+
+    function escapeHtml(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+.replace(/"/g, '&quot;');
+    }
+
+    function limpiarSuscripciones() {
+      if (unsubRetoMatch) { unsubRetoMatch(); unsubRetoMatch = null; }
+      if (unsubMensajes) { unsubMensajes(); unsubMensajes = null; }
+      if (unsubSolicitudes) { unsubSolicitudes(); unsubSolicitudes = null; }
+      if (unsubRetosRecibidos) { unsubRetosRecibidos(); unsubRetosRecibidos = null; }
+    }
+
+    window.addEventListener("pagehide", limpiarSuscripciones);
+
+    async function mostrarAnimacionEmparejamiento({ retoId, materia, rivalUid, rivalNombre }) {
+      retoActualId = retoId;
+      const modalMatch = document.getElementById("modalMatchmaking");
+      const card = modalMatch.querySelector(".match-card");
+      card.classList.remove("matched");
+
+      const rivalSnap = await getDoc(doc(db, "usuarios", rivalUid));
+      const rivalData = rivalSnap.exists() ? rivalSnap.data() : {};
+
+      document.getElementById("matchMateriaLabel").textContent = CATALOGO_MATERIAS[materia] || materia;
+      document.getElementById("matchYoFoto").src = currentData?.fotoURL || avatarFallback(currentData?.nombre);
+      document.getElementById("matchYoNombre").textContent = currentData?.nombre || "Tú";
+      document.getElementById("matchYoElo").textContent = `${currentData?.eloGlobal ?? 1000} Elo`;
+
+      document.getElementById("matchRivalFoto").src = rivalData.fotoURL || avatarFallback(rivalNombre);
+      document.getElementById("matchRivalNombre").textContent = rivalData.nombre || rivalNombre || "Rival";
+      document.getElementById("matchRivalElo").textContent = `${rivalData.eloGlobal ?? 1000} Elo`;
+      document.getElementById("matchEstadoTexto").textContent = "Esperando a que acepte el reto...";
+
+      modalMatch.classList.add("open");
+
+      if (unsubRetoMatch) unsubRetoMatch();
+      unsubRetoMatch = onSnapshot(doc(db, "retos", retoId), (snap) => {
+        if (!snap.exists()) return;
+        const r = snap.data();
+
+        if (r.estado === "aceptado" || r.estado === "jugando") {
+          card.classList.add("matched");
+          document.getElementById("matchEstadoTexto").textContent = "¡Emparejamiento listo! Entrando a la arena...";
+          setTimeout(() => {
+            if (unsubRetoMatch) unsubRetoMatch();
+            const qs = new URLSearchParams({ retoId });
+            if (materia) qs.set("materia", materia);
+            if (rivalUid) qs.set("rivalUid", rivalUid);
+            window.location.href = `competitivo.html?${qs.toString()}`;
+          }, 950);
+        } else if (r.estado === "rechazado" || r.estado === "cancelado") {
+          document.getElementById("matchEstadoTexto").textContent =
+            r.estado === "rechazado" ? "El rival rechazó el reto." : "Reto cancelado.";
+          setTimeout(() => {
+            if (unsubRetoMatch) unsubRetoMatch();
+            modalMatch.classList.remove("open");
+          }, 1100);
+        }
+      });
+    }
+
+    document.getElementById("btnCancelarMatch").addEventListener("click", async () => {
+      if (unsubRetoMatch) { unsubRetoMatch(); unsubRetoMatch = null; }
+      if (retoActualId) {
+        await updateDoc(doc(db, "retos", retoActualId), { estado: "cancelado" }).catch(() => {});
+      }
+      retoActualId = null;
+      document.getElementById("modalMatchmaking").classList.remove("open");
+    });
+
+    // Poblar selector de 10 materias para retos
+    const selectMateriaReto = document.getElementById("selectMateriaReto");
+    [
+      "espanol", "matematicas", "fisica", "quimica", "biologia",
+      "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
+    ].forEach((key) => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = CATALOGO_MATERIAS[key];
+      selectMateriaReto.appendChild(opt);
+    });
+
+    function configurarModoPerfilAjeno(esAjeno) {
+      document.getElementById("btnAbrirEditar").classList.toggle("hidden", esAjeno);
+      document.getElementById("btnLogoutPerfil").classList.toggle("hidden", esAjeno);
+      document.getElementById("btnRetarPerfil").classList.toggle("hidden", !esAjeno);
+      document.getElementById("btnChatPerfil").classList.toggle("hidden", !esAjeno);
+      document.getElementById("btnVolverMiPerfil").classList.toggle("hidden", !esAjeno);
+    }
+
+    function formatearFechaFirestore(fecha) {
+      if (!fecha) return "";
+      const d = fecha?.toDate ? fecha.toDate() : new Date(fecha);
+      return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-MX");
+    }
+
+    function renderStatsRecientes(data) {
+      const cont = document.getElementById("statsRecientes");
+      if (!cont) return;
+
+      const mats = data.eloPorMateria || {};
+      const hist = Array.isArray(data.historialPartidas) ? data.historialPartidas : [];
+
+      const ordenReciente = [];
+      for (const partida of hist) {
+        const key = partida.materia;
+        if (key && CATALOGO_MATERIAS[key] && !ordenReciente.includes(key)) {
+          ordenReciente.push(key);
+        }
+      }
+
+      const todasLasClaves = [
+        "espanol", "matematicas", "fisica", "quimica", "biologia",
+        "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
+      ];
+      for (const key of todasLasClaves) {
+        if (!ordenReciente.includes(key)) {
+          ordenReciente.push(key);
+        }
+      }
+
+      const tarjetas = [
+        `
+          <div class="stat-card">
+            <div class="stat-title"><span class="stat-icon">⚡</span> Global</div>
+            <span class="stat-delta">UNAM</span>
+            <div id="eloGlobal" class="stat-value">${data.eloGlobal ?? 1000}</div>
+            <div class="mini-graph"></div>
+          </div>
+        `
+      ];
+
+      for (const key of ordenReciente.slice(0, 10)) {
+        const esReciente = hist.some((p) => p.materia === key);
+        tarjetas.push(`
+          <div class="stat-card">
+            <div class="stat-title">
+              <span class="stat-icon">${ICONOS_MATERIA[key] || "📘"}</span>
+              ${CATALOGO_MATERIAS[key]}
+            </div>
+            ${esReciente ? `<span class="stat-delta" style="color:#4ade80;">Reciente</span>` : ""}
+            <div class="stat-value">${mats[key] ?? 1000}</div>
+            <div class="mini-graph"></div>
+          </div>
+        `);
+      }
+
+      cont.innerHTML = tarjetas.join("");
+    }
+
+    function renderHistorialBatallas(data) {
+      const cont = document.getElementById("historialBatallas");
+      if (!cont) return;
+
+      const hist = Array.isArray(data.historialPartidas) ? data.historialPartidas : [];
+      if (hist.length === 0) {
+        cont.textContent = "Aún no tienes batallas registradas en competitivo.html.";
+        return;
+      }
+
+      cont.innerHTML = hist.map((p) => {
+        const materia = CATALOGO_MATERIAS[p.materia] || p.materia || "Materia";
+        const delta = Number(p.deltaElo ?? 0);
+        const signo = delta >= 0 ? "+" : "";
+        const color = delta >= 0 ? "#4ade80" : "#f87171";
+        const rival = escapeHtml(p.rival || "Rival");
+        const resultado = escapeHtml(p.resultado || (delta >= 0 ? "Victoria" : "Derrota"));
+        const fecha = formatearFechaFirestore(p.fecha);
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(148,163,184,0.14);">
+            <div>
+              <strong style="color:var(--text-main);">${escapeHtml(materia)}</strong>
+              <span style="color:var(--text-muted);"> · vs ${rival} · ${resultado}</span>
+            </div>
+            <div style="text-align:right;white-space:nowrap;">
+              <span style="color:${color};font-weight:700;">${signo}${delta} Elo</span>
+              ${fecha ? `<div style="font-size:12px;color:var(--text-muted);">${fecha}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEstadisticasMaterias(mats) {
+      const cont = document.getElementById("statsDetalle");
+      if (!cont) return;
+
+      const claves = [
+        "espanol", "matematicas", "fisica", "quimica", "biologia",
+        "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
+      ];
+
+      cont.innerHTML = claves.map((key) => {
+        const valor = mats[key] ?? (key === "historia_universal" ? (mats.historia ?? 1000) : 1000);
+        return `
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
+            <span>${ICONOS_MATERIA[key] || "📘"} <strong>${CATALOGO_MATERIAS[key]}</strong></span>
+            <strong style="color:var(--accent-gold);">${valor} Elo</strong>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escucharRetosRecibidos() {
+      if (!currentUser) return;
+      if (unsubRetosRecibidos) unsubRetosRecibidos();
+
+      const q = query(
+        collection(db, "retos"),
+        where("retadoUid", "==", currentUser.uid),
+        where("estado", "==", "pendiente")
+      );
+
+      unsubRetosRecibidos = onSnapshot(q, (snap) => {
+        const cont = document.getElementById("retosRecibidos");
+        if (snap.empty) {
+          cont.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">Sin retos pendientes.</p>`;
+          return;
+        }
+        cont.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const r = docSnap.data();
+          const materiaLabel = CATALOGO_MATERIAS[r.materia] || r.materia || "Materia";
+          const row = document.createElement("div");
+          row.className = "friend-card";
+          row.innerHTML = `
+            <div>
+              <strong>${escapeHtml(r.retadorNombre || "Alumno")}</strong>
+              <span style="color:var(--text-muted);font-size:12px;">te retó en ${escapeHtml(materiaLabel)}</span>
+            </div>
+            <div class="friend-actions">
+              <button class="btn btn-green btn-sm btn-aceptar-reto" type="button">Aceptar</button>
+              <button class="btn btn-sm btn-rechazar-reto" type="button">Rechazar</button>
+            </div>
+          `;
+          row.querySelector(".btn-aceptar-reto").addEventListener("click", async () => {
+            await updateDoc(doc(db, "retos", docSnap.id), { estado: "aceptado", retadoActivo: true });
+            const qs = new URLSearchParams({ retoId: docSnap.id });
+            if (r.materia) qs.set("materia", r.materia);
+            if (r.retadorUid) qs.set("rivalUid", r.retadorUid);
+            window.location.href = `competitivo.html?${qs.toString()}`;
+          });
+          row.querySelector(".btn-rechazar-reto").addEventListener("click", async () => {
+            await updateDoc(doc(db, "retos", docSnap.id), { estado: "rechazado" });
+          });
+          cont.appendChild(row);
+        });
+      });
+    }
+
+    function escucharSolicitudesRecibidas() {
+      if (!currentUser) return;
+      if (unsubSolicitudes) unsubSolicitudes();
+
+      const q = query(
+        collection(db, "solicitudesAmistad"),
+        where("paraUid", "==", currentUser.uid),
+        where("estado", "==", "pendiente")
+      );
+
+      unsubSolicitudes = onSnapshot(q, (snap) => {
+        const cont = document.getElementById("solicitudesRecibidas");
+        if (snap.empty) {
+          cont.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">Sin solicitudes pendientes.</p>`;
+          return;
+        }
+        cont.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const s = docSnap.data();
+          const row = document.createElement("div");
+          row.className = "friend-card";
+          row.innerHTML = `
+            <div><strong>${escapeHtml(s.deNombre || "Alumno")}</strong> <span style="color:var(--text-muted);font-size:12px;">quiere ser tu amigo</span></div>
+            <div class="friend-actions">
+              <button class="btn btn-green btn-sm btn-aceptar" type="button">Aceptar</button>
+              <button class="btn btn-sm btn-rechazar" type="button">Rechazar</button>
+            </div>
+          `;
+          row.querySelector(".btn-aceptar").addEventListener("click", async () => {
+            await updateDoc(doc(db, "solicitudesAmistad", docSnap.id), { estado: "aceptada" });
+            await updateDoc(doc(db, "usuarios", currentUser.uid), { amigos: arrayUnion(s.deUid) });
+            await updateDoc(doc(db, "usuarios", s.deUid), { amigos: arrayUnion(currentUser.uid) }).catch(() => {});
+            await cargarPerfil();
+          });
+          row.querySelector(".btn-rechazar").addEventListener("click", async () => {
+            await updateDoc(doc(db, "solicitudesAmistad", docSnap.id), { estado: "rechazada" });
+          });
+          cont.appendChild(row);
+        });
+      });
+    }
+
+    async function renderizarListaAmigosDetallada(listaUids) {
+      const cont = document.getElementById("listaAmigosDetallada");
+      if (!listaUids.length) {
+        cont.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">Aún no tienes amigos agregados.</p>`;
+        return;
+      }
+      cont.innerHTML = "";
+      for (const uid of listaUids) {
+        const snap = await getDoc(doc(db, "usuarios", uid));
+        if (!snap.exists()) continue;
+        const u = snap.data();
+        const row = document.createElement("div");
+        row.className = "friend-card";
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(u.nombre || "Alumno")}</strong>
+            <div style="font-size:12px;color:var(--text-muted);">Elo global: ${u.eloGlobal ?? 1000}</div>
+          </div>
+          <div class="friend-actions">
+            <a class="btn btn-sm" href="perfil.html?uid=${encodeURIComponent(uid)}" style="text-decoration:none;">Ver perfil</a>
+            <button class="btn btn-green btn-sm btn-retar" type="button">Retar</button>
+            <button class="btn btn-sm btn-chat" type="button">Chat</button>
+          </div>
+        `;
+        row.querySelector(".btn-retar").addEventListener("click", () => abrirModalReto(uid, u.nombre || "Amigo"));
+        row.querySelector(".btn-chat").addEventListener("click", () => abrirChatCon(uid, u.nombre || "Amigo"));
+        cont.appendChild(row);
+      }
+    }
+
+    function abrirModalReto(uid, nombre) {
+      amigoRetoActual = { uid, nombre };
+      document.getElementById("tituloModalReto").textContent = `Retar a ${nombre}`;
+      document.getElementById("modalReto").classList.add("open");
+    }
+
+    document.getElementById("btnCancelarReto").addEventListener("click", () => {
+      document.getElementById("modalReto").classList.remove("open");
+    });
+
+    document.getElementById("btnConfirmarReto").addEventListener("click", async () => {
+      if (!amigoRetoActual || !currentUser) return;
+      const materia = selectMateriaReto.value;
+      const retoRef = await addDoc(collection(db, "retos"), {
+        retadorUid: currentUser.uid,
+        retadorNombre: currentData?.nombre || "Alumno",
+        retadoUid: amigoRetoActual.uid,
+        retadoNombre: amigoRetoActual.nombre,
+        materia,
+        estado: "pendiente",
+        retadorActivo: true,
+        creadoEn: serverTimestamp()
+      });
+
+      const cid = chatIdDe(currentUser.uid, amigoRetoActual.uid);
+      await addDoc(collection(db, "chats", cid, "mensajes"), {
+        autorUid: currentUser.uid,
+        paraUid: amigoRetoActual.uid,
+        tipo: "reto",
+        retoId: retoRef.id,
+        materia,
+        texto: `Te retó a una batalla de ${CATALOGO_MATERIAS[materia] || materia}.`,
+        creadoEn: serverTimestamp()
+      });
+
+      document.getElementById("modalReto").classList.remove("open");
+      await mostrarAnimacionEmparejamiento({
+        retoId: retoRef.id,
+        materia,
+        rivalUid: amigoRetoActual.uid,
+        rivalNombre: amigoRetoActual.nombre
+      });
+    });
+
+    function renderAccionReto(m) {
+      if (m.tipo !== "reto" || !m.retoId) return "";
+
+      const qs = new URLSearchParams({ retoId: m.retoId });
+      if (m.materia) qs.set("materia", m.materia);
+      if (m.autorUid) qs.set("rivalUid", m.autorUid);
+      const urlArena = `competitivo.html?${qs.toString()}`;
+      const esParaMi = m.paraUid ? m.paraUid === currentUser?.uid : m.autorUid !== currentUser?.uid;
+
+      const botones = [];
+      if (esParaMi) {
+        botones.push(
+          `<button type="button" class="btn btn-green btn-sm btn-aceptar-reto-chat" data-reto-id="${escapeHtml(m.retoId)}" data-materia="${escapeHtml(m.materia || "")}" data-rival-uid="${escapeHtml(m.autorUid || "")}">Aceptar reto</button>`
+        );
+      }
+      botones.push(
+        `<a class="btn btn-sm" href="${urlArena}" style="text-decoration:none;">Entrar a la arena</a>`
+      );
+
+      return `<div class="reto-acciones">${botones.join("")}</div>`;
+    }
+
+    function abrirChatCon(uid, nombre) {
+      if (!currentUser) return;
+      chatActivoUid = uid;
+      document.querySelector('.tab[data-tab="amigos"]')?.click();
+      const panel = document.getElementById("panelChat");
+      panel.classList.remove("hidden");
+      document.getElementById("tituloChat").textContent = `Chat con ${nombre}`;
+
+      if (unsubMensajes) unsubMensajes();
+      const cid = chatIdDe(currentUser.uid, uid);
+      const q = query(collection(db, "chats", cid, "mensajes"), orderBy("creadoEn", "asc"));
+
+      unsubMensajes = onSnapshot(q, (snap) => {
+        const cont = document.getElementById("mensajesChat");
+        cont.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          const div = document.createElement("div");
+          div.className = `msg ${m.autorUid === currentUser.uid ? "msg-mine" : "msg-other"}`;
+          div.innerHTML = `<div>${escapeHtml(m.texto || "")}</div>${renderAccionReto(m)}`;
+          cont.appendChild(div);
+        });
+        cont.scrollTop = cont.scrollHeight;
+      });
+    }
+
+    document.getElementById("mensajesChat").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".btn-aceptar-reto-chat");
+      if (!btn || !currentUser) return;
+
+      const retoId = btn.dataset.retoId;
+      const materia = btn.dataset.materia || "";
+      const rivalUid = btn.dataset.rivalUid || "";
+      if (!retoId) return;
+
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "retos", retoId), {
+          estado: "aceptado",
+          retadoActivo: true,
+          actualizadoEn: Date.now()
+        });
+        const qs = new URLSearchParams({ retoId });
+        if (materia) qs.set("materia", materia);
+        if (rivalUid) qs.set("rivalUid", rivalUid);
+        window.location.href = `competitivo.html?${qs.toString()}`;
+      } catch (err) {
+        console.error("No se pudo aceptar el reto desde el chat:", err);
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("formChat").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("inputMensajeChat");
+      const texto = input.value.trim();
+      if (!texto || !chatActivoUid || !currentUser) return;
+
+      const cid = chatIdDe(currentUser.uid, chatActivoUid);
+      input.value = "";
+      await addDoc(collection(db, "chats", cid, "mensajes"), {
+        autorUid: currentUser.uid,
+        paraUid: chatActivoUid,
+        tipo: "texto",
+        texto,
+        creadoEn: serverTimestamp()
+      });
+    });
+
+    // Cerrar sesión
+    document.getElementById("btnLogoutPerfil").addEventListener("click", async () => {
+      try {
+        limpiarSuscripciones();
+        await signOut(auth);
+        window.location.href = "login.html";
+      } catch (err) {
+        alert("No se pudo cerrar sesión: " + err.message);
+      }
+    });
+
+    // Cambio de pestañas
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["general", "partidas", "estadisticas", "amigos"].forEach((id) => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // Redimensionar foto en canvas para guardarla ligera en Firestore
+    document.getElementById("editFotoFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      procesandoFoto = true;
+      btnGuardar.disabled = true;
+      estadoModal.textContent = "Procesando imagen...";
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const size = 256;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          nuevaFotoBase64 = canvas.toDataURL("image/jpeg", 0.78);
+          procesandoFoto = false;
+          btnGuardar.disabled = false;
+          estadoModal.textContent = "Foto lista para guardar.";
+        };
+        img.onerror = () => {
+          procesandoFoto = false;
+          btnGuardar.disabled = false;
+          estadoModal.textContent = "No se pudo leer esa imagen.";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Cargar sesión
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        limpiarSuscripciones();
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      escucharSolicitudesRecibidas();
+      escucharRetosRecibidos();
+      await cargarPerfil();
+    });
+
+    async function cargarPerfil() {
+      const miRef = doc(db, "usuarios", currentUser.uid);
+      const miSnap = await getDoc(miRef);
+
+      if (!miSnap.exists()) {
+        const inicial = {
+          nombre: currentUser.email?.split("@")[0] || "Alumno",
+          email: currentUser.email || "",
+          ubicacion: "CDMX",
+          bio: "Aspirante UNAM · Rumbo al examen",
+          eloGlobal: 1000,
+          eloPorMateria: {
+            espanol: 1000,
+            matematicas: 1000,
+            fisica: 1000,
+            quimica: 1000,
+            biologia: 1000,
+            historia_universal: 1000,
+            historia_mexico: 1000,
+            literatura: 1000,
+            geografia: 1000,
+            filosofia: 1000
+          },
+          historialPartidas: [],
+          rachaActual: 0,
+          partidasJugadas: 0,
+          amigos: [],
+          creadoEn: serverTimestamp()
+        };
+        await setDoc(miRef, inicial, { merge: true });
+        currentData = inicial;
+      } else {
+        currentData = miSnap.data();
+      }
+
+      const objetivoUid = perfilUidParam || currentUser.uid;
+      const esAjeno = Boolean(perfilUidParam && perfilUidParam !== currentUser.uid);
+      configurarModoPerfilAjeno(esAjeno);
+
+      if (esAjeno) {
+        const ajenoSnap = await getDoc(doc(db, "usuarios", objetivoUid));
+        perfilData = ajenoSnap.exists() ? ajenoSnap.data() : currentData;
+      } else {
+        perfilData = currentData;
+      }
+
+      document.getElementById("perfilNombre").textContent = perfilData.nombre || "Alumno";
+      document.getElementById("perfilUbicacion").textContent = perfilData.ubicacion || "CDMX";
+      document.getElementById("perfilBio").textContent = perfilData.bio || "Aspirante UNAM";
+      document.getElementById("perfilRacha").textContent = perfilData.rachaActual || 0;
+      document.getElementById("totalPartidas").textContent = `${perfilData.partidasJugadas || 0} jugadas`;
+
+      if (perfilData.fotoURL) {
+        document.getElementById("perfilFoto").src = perfilData.fotoURL;
+      } else {
+        document.getElementById("perfilFoto").src = avatarFallback(perfilData.nombre);
+      }
+
+      if (perfilData.creadoEn?.toDate) {
+        const d = perfilData.creadoEn.toDate();
+        document.getElementById("perfilFecha").textContent = d.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      const mats = perfilData.eloPorMateria || {};
+      renderStatsRecientes(perfilData);
+      renderHistorialBatallas(perfilData);
+      renderEstadisticasMaterias(mats);
+
+      const hist = Array.isArray(perfilData.historialPartidas) ? perfilData.historialPartidas : [];
+      const listaRecientes = document.getElementById("listaPartidasRecientes");
+      if (listaRecientes && hist.length > 0) {
+        listaRecientes.innerHTML = hist.slice(0, 4).map((p) => {
+          const materia = CATALOGO_MATERIAS[p.materia] || p.materia || "Materia";
+          const delta = Number(p.deltaElo ?? 0);
+          const signo = delta >= 0 ? "+" : "";
+          const color = delta >= 0 ? "#4ade80" : "#f87171";
+          return `
+            <div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
+              <strong>${escapeHtml(materia)}</strong> vs ${escapeHtml(p.rival || "Rival")} · ${escapeHtml(p.resultado || (delta >= 0 ? "Victoria" : "Derrota"))} ·
+              <span style="color:${color};font-weight:700;">${signo}${delta} Elo</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const amigosPerfil = perfilData.amigos || [];
+      document.getElementById("perfilNumAmigos").textContent = amigosPerfil.length;
+      document.getElementById("sideNumAmigos").textContent = amigosPerfil.length;
+      await renderizarAmigos(amigosPerfil);
+
+      // La pestaña Amigos siempre muestra tus propios amigos para retar/chatear
+      const misAmigos = currentData.amigos || [];
+      await renderizarListaAmigosDetallada(misAmigos);
+    }
+
+    async function renderizarAmigos(listaUids) {
+      const grid = document.getElementById("gridAmigos");
+      grid.innerHTML = "";
+      if (listaUids.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1;color:var(--text-muted);font-size:12px;">Aún no tienes amigos agregados. Ve a la pestaña <strong>Amigos</strong>.</p>`;
+        return;
+      }
+      for (const uid of listaUids.slice(0, 8)) {
+        const snap = await getDoc(doc(db, "usuarios", uid));
+        if (!snap.exists()) continue;
+        const f = snap.data();
+        const tile = document.createElement("a");
+        tile.className = "friend-tile";
+        tile.href = `perfil.html?uid=${encodeURIComponent(uid)}`;
+        tile.title = f.nombre || "Amigo";
+        if (f.fotoURL) {
+          tile.innerHTML = `<img src="${escapeHtml(f.fotoURL)}" alt="${escapeHtml(f.nombre || "Amigo")}" />`;
+        } else {
+          tile.textContent = (f.nombre || "?")[0].toUpperCase();
+        }
+        grid.appendChild(tile);
+      }
+    }
+
+    // Botones desde perfil ajeno
+    document.getElementById("btnRetarPerfil").addEventListener("click", () => {
+      if (perfilUidParam && perfilData) abrirModalReto(perfilUidParam, perfilData.nombre || "Alumno");
+    });
+    document.getElementById("btnChatPerfil").addEventListener("click", () => {
+      if (perfilUidParam && perfilData) abrirChatCon(perfilUidParam, perfilData.nombre || "Alumno");
+    });
+
+    // Modal Editar Perfil
+    document.getElementById("btnAbrirEditar").addEventListener("click", () => {
+      nuevaFotoBase64 = null;
+      estadoModal.textContent = "";
+      document.getElementById("editFotoFile").value = "";
+      document.getElementById("editNombre").value = currentData?.nombre || "";
+      document.getElementById("editUbicacion").value = currentData?.ubicacion || "CDMX";
+      document.getElementById("editBio").value = currentData?.bio || "";
+      modal.classList.add("open");
+    });
+
+    document.getElementById("btnCancelarEditar").addEventListener("click", () => {
+      if (procesandoFoto) return;
+      modal.classList.remove("open");
+    });
+
+    btnGuardar.addEventListener("click", async () => {
+      if (!currentUser) {
+        estadoModal.textContent = "Sesión no detectada. Recarga la página.";
+        return;
+      }
+      if (procesandoFoto) {
+        estadoModal.textContent = "Espera a que termine de procesar la foto.";
+        return;
+      }
+
+      btnGuardar.disabled = true;
+      btnGuardar.textContent = "Guardando...";
+      estadoModal.textContent = "";
+
+      try {
+        const updates = {
+          nombre: document.getElementById("editNombre").value.trim() || currentData?.nombre || "Alumno",
+          ubicacion: document.getElementById("editUbicacion").value.trim() || "CDMX",
+          bio: document.getElementById("editBio").value.trim(),
+          email: currentUser.email || ""
+        };
+        if (nuevaFotoBase64) updates.fotoURL = nuevaFotoBase64;
+
+        await setDoc(doc(db, "usuarios", currentUser.uid), updates, { merge: true });
+        nuevaFotoBase64 = null;
+        modal.classList.remove("open");
+        await cargarPerfil();
+      } catch (err) {
+        console.error(err);
+        estadoModal.textContent = "Error al guardar: " + err.message;
+      } finally {
+        btnGuardar.disabled = false;
+        btnGuardar.textContent = "Guardar cambios";
+      }
+    });
+
+    // Buscar y enviar solicitud de amistad
+    document.getElementById("btnBuscarAmigo").addEventListener("click", async () => {
+      const term = document.getElementById("inputBuscarAmigo").value.trim().toLowerCase();
+      const cont = document.getElementById("resultadosBusqueda");
+      cont.innerHTML = "<p style='color:var(--text-muted);font-size:13px;'>Buscando...</p>";
+
+      try {
+        const querySnap = await getDocs(collection(db, "usuarios"));
+        const misAmigos = currentData?.amigos || [];
+        const encontrados = [];
+
+        querySnap.forEach((docSnap) => {
+          if (docSnap.id === currentUser.uid) return;
+          const d = docSnap.data();
+          const coincide =
+            !term ||
+            (d.nombre || "").toLowerCase().includes(term) ||
+            (d.email || "").toLowerCase().includes(term);
+          if (coincide) encontrados.push({ id: docSnap.id, ...d });
+        });
+
+        if (encontrados.length === 0) {
+          cont.innerHTML = "<p style='color:var(--text-muted);font-size:13px;'>No se encontraron alumnos con ese nombre o correo.</p>";
+          return;
+        }
+
+        cont.innerHTML = "";
+        for (const u of encontrados) {
+          const yaEsAmigo = misAmigos.includes(u.id);
+          const solId = `${currentUser.uid}_${u.id}`;
+          const solSnap = await getDoc(doc(db, "solicitudesAmistad", solId));
+          const yaEnviada = solSnap.exists() && solSnap.data()?.estado === "pendiente";
+
+          const div = document.createElement("div");
+          div.className = "search-result";
+          div.innerHTML = `
+            <div>
+              <strong>${escapeHtml(u.nombre || "Alumno")}</strong>
+              <div style="font-size:12px;color:var(--text-muted);">Elo: ${u.eloGlobal ?? 1000}</div>
+            </div>
+            <div class="friend-actions">
+              <a class="btn btn-sm" href="perfil.html?uid=${encodeURIComponent(u.id)}" style="text-decoration:none;">Ver perfil</a>
+              <button class="btn btn-sm ${yaEsAmigo || yaEnviada ? "" : "btn-green"}" type="button" ${yaEsAmigo || yaEnviada ? "disabled" : ""}>
+                ${yaEsAmigo ? "Ya es amigo" : (yaEnviada ? "Solicitud enviada" : "Enviar solicitud")}
+              </button>
+            </div>
+          `;
+          const btn = div.querySelector("button");
+          if (!yaEsAmigo && !yaEnviada) {
+            btn.addEventListener("click", async () => {
+              await setDoc(doc(db, "solicitudesAmistad", solId), {
+                deUid: currentUser.uid,
+                paraUid: u.id,
+                deNombre: currentData?.nombre || currentUser.email?.split("@")[0] || "Alumno",
+                paraNombre: u.nombre || "Alumno",
+                estado: "pendiente",
+                creadoEn: serverTimestamp()
+              }, { merge: true });
+              btn.textContent = "Solicitud enviada";
+              btn.disabled = true;
+              btn.classList.remove("btn-green");
+            });
+          }
+          cont.appendChild(div);
+        }
+      } catch (err) {
+        cont.innerHTML = `<p style='color:#e74c3c;font-size:13px;'>Error al buscar: ${escapeHtml(err.message)}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>

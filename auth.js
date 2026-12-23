@@ -1,0 +1,118 @@
+import { auth, db } from "./firebase-config.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const formRegistro = document.getElementById("formRegistro");
+const formLogin = document.getElementById("formLogin");
+const msgEstado = document.getElementById("msgEstado");
+
+function mostrarMensaje(texto, esError = false) {
+  if (!msgEstado) return;
+  msgEstado.textContent = texto;
+  msgEstado.style.color = esError ? "#c0392b" : "#1e8449";
+}
+
+// REGISTRARSE
+if (formRegistro) {
+  formRegistro.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById("regNombre").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+
+    try {
+      mostrarMensaje("Creando cuenta...");
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      const user = cred.user;
+
+      // Crear perfil inicial en Firestore para el modo competitivo / Elo
+      await setDoc(doc(db, "usuarios", user.uid), {
+        uid: user.uid,
+        nombre: nombre,
+        email: email,
+        eloGlobal: 1000,
+        eloPorMateria: {
+          matematicas: 1000,
+          fisica: 1000,
+          quimica: 1000,
+          espanol: 1000,
+          historia: 1000
+        },
+        partidasJugadas: 0,
+        victorias: 0,
+        derrotas: 0,
+        empates: 0,
+        rachaActual: 0,
+        creadoEn: serverTimestamp()
+      });
+
+      mostrarMensaje("¡Cuenta creada! Entrando al portal...");
+      setTimeout(() => {
+        window.location.href = "curso.html";
+      }, 800);
+    } catch (error) {
+      if (error.code === "auth/email-already-in-use") {
+        mostrarMensaje("Ese correo ya está registrado. Inicia sesión.", true);
+      } else if (error.code === "auth/weak-password") {
+        mostrarMensaje("La contraseña debe tener al menos 6 caracteres.", true);
+      } else {
+        mostrarMensaje("Error al registrar: " + error.message, true);
+      }
+    }
+  });
+}
+
+// INICIAR SESIÓN
+if (formLogin) {
+  formLogin.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+      mostrarMensaje("Verificando...");
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      const docSnap = await getDoc(doc(db, "usuarios", cred.user.uid));
+
+      if (docSnap.exists()) {
+        localStorage.setItem("pumitas_nombre", docSnap.data().nombre);
+        localStorage.setItem("pumitas_elo", docSnap.data().eloGlobal);
+      }
+
+      mostrarMensaje("¡Bienvenido! Entrando...");
+      setTimeout(() => {
+        window.location.href = "curso.html";
+      }, 600);
+    } catch (error) {
+      mostrarMensaje("Correo o contraseña incorrectos.", true);
+    }
+  });
+}
+
+// Helper opcional para cerrar sesión desde cualquier botón con id="btnLogout"
+const btnLogout = document.getElementById("btnLogout");
+if (btnLogout) {
+  btnLogout.addEventListener("click", async () => {
+    await signOut(auth);
+    localStorage.removeItem("pumitas_nombre");
+    localStorage.removeItem("pumitas_elo");
+    window.location.href = "login.html";
+  });
+}
+
+// Comprobar sesión activa en consola
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    console.log("Sesión activa:", user.email);
+  }
+});

@@ -1,0 +1,3544 @@
+{
+  "version": "2.0.0",
+  "examen": "UNAM_LICENCIATURA",
+  "actualizadoEn": "2026-12-22",
+  "rangosElo": {
+    "basico": {
+      "min": 0,
+      "max": 1099,
+      "etiqueta": "Madera / Bronce"
+    },
+    "intermedio": {
+      "min": 1100,
+      "max": 1399,
+      "etiqueta": "Plata / Oro"
+    },
+    "avanzado": {
+      "min": 1400,
+      "max": 9999,
+      "etiqueta": "Platino / Maestro"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "esp-001",
+      "materia": "espanol",
+      "tema": "Funciones de la lengua",
+      "subtema": "Función apelativa",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1250,
+      "tiempoSegundos": 35,
+      "pregunta": "¿Qué función de la lengua predomina en el enunciado: 'Resuelve los ejercicios antes de las 8:00 a. m.'?",
+      "opciones": [
+        "Apelativa o conativa",
+        "Poética",
+        "Metalingüística",
+        "Fática"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Busca provocar una acción o respuesta directa en el receptor.",
+      "activa": true
+    },
+    {
+      "id": "mat-001",
+      "materia": "matematicas",
+      "tema": "Álgebra",
+      "subtema": "Productos notables",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1250,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el desarrollo de (x + 5)²?",
+      "opciones": [
+        "x² + 25",
+        "x² + 10x + 25",
+        "x² + 5x + 25",
+        "2x + 10"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El cuadrado de un binomio es el cuadrado del primero, más el doble del producto, más el cuadrado del segundo.",
+      "activa": true
+    },
+    {
+      "id": "mat-002",
+      "materia": "matematicas",
+      "tema": "Cálculo diferencial",
+      "subtema": "Derivadas",
+      "dificultad": "intermedio",
+      "eloMin": 1100,
+      "eloMax": 1500,
+      "tiempoSegundos": 50,
+      "pregunta": "¿Cuál es la derivada de f(x) = 3x² + 5x - 4?",
+      "opciones": [
+        "6x + 5",
+        "3x + 5",
+        "6x² + 5",
+        "6x - 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "d/dx(3x²) = 6x, d/dx(5x) = 5 y la derivada de una constante es 0.",
+      "activa": true
+    },
+    {
+      "id": "fis-001",
+      "materia": "fisica",
+      "tema": "Cinemática",
+      "subtema": "MRUA",
+      "dificultad": "intermedio",
+      "eloMin": 1000,
+      "eloMax": 1500,
+      "tiempoSegundos": 55,
+      "pregunta": "Un móvil parte del reposo con aceleración constante de 4 m/s². ¿Qué distancia recorre en 3 s?",
+      "opciones": [
+        "12 m",
+        "18 m",
+        "24 m",
+        "36 m"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "d = (1/2)at² = 0.5 · 4 · 9 = 18 m.",
+      "activa": true
+    },
+    {
+      "id": "qui-001",
+      "materia": "quimica",
+      "tema": "Estructura atómica",
+      "subtema": "Número másico",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 40,
+      "pregunta": "¿Qué partículas determinan principalmente el número de masa (A) de un átomo?",
+      "opciones": [
+        "Protones y electrones",
+        "Protones y neutrones",
+        "Neutrones y electrones",
+        "Solo protones"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "A = p⁺ + n⁰.",
+      "activa": true
+    },
+    {
+      "id": "bio-001",
+      "materia": "biologia",
+      "tema": "Metabolismo celular",
+      "subtema": "Fotosíntesis",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 40,
+      "pregunta": "¿En qué organelo celular ocurre principalmente la fotosíntesis en plantas?",
+      "opciones": [
+        "Mitocondria",
+        "Cloroplasto",
+        "Lisosoma",
+        "Aparato de Golgi"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Los cloroplastos contienen clorofila y realizan las fases luminosa y oscura.",
+      "activa": true
+    },
+    {
+      "id": "hu-001",
+      "materia": "historia_universal",
+      "tema": "Edad Contemporánea",
+      "subtema": "Guerra Fría",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1350,
+      "tiempoSegundos": 40,
+      "pregunta": "¿Qué acontecimiento simbolizó el fin de la división de Europa en 1989?",
+      "opciones": [
+        "La crisis de los misiles",
+        "La caída del Muro de Berlín",
+        "El tratado de Versalles",
+        "La revolución bolchevique"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La caída del Muro de Berlín en noviembre de 1989 marcó el colapso del bloque socialista europeo.",
+      "activa": true
+    },
+    {
+      "id": "hm-001",
+      "materia": "historia_mexico",
+      "tema": "México Independiente",
+      "subtema": "Reforma Liberal",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1350,
+      "tiempoSegundos": 40,
+      "pregunta": "¿Qué Constitución promulgó el Congreso liberal en 1857?",
+      "opciones": [
+        "Constitución de Apatzingán",
+        "Constitución Federal de 1857",
+        "Constitución de 1917",
+        "Siete Leyes"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Consolidó principios liberales como la separación Iglesia-Estado y garantías individuales.",
+      "activa": true
+    },
+    {
+      "id": "lit-001",
+      "materia": "literatura",
+      "tema": "Géneros literarios",
+      "subtema": "Narrativa",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 35,
+      "pregunta": "¿Cuál es un rasgo característico de la novela frente al cuento?",
+      "opciones": [
+        "Siempre está escrita en verso",
+        "Mayor extensión y desarrollo de subtramas",
+        "Carece de personajes",
+        "Solo pertenece al teatro"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La novela permite mayor complejidad temporal, espacial y de personajes.",
+      "activa": true
+    },
+    {
+      "id": "geo-001",
+      "materia": "geografia",
+      "tema": "Geografía humana",
+      "subtema": "Demografía",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 35,
+      "pregunta": "¿Qué indicador mide el número de habitantes por unidad de superficie?",
+      "opciones": [
+        "Natalidad",
+        "Densidad de población",
+        "Esperanza de vida",
+        "Mortalidad infantil"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Densidad de población = población total / superficie (km²).",
+      "activa": true
+    },
+    {
+      "id": "fil-001",
+      "materia": "filosofia",
+      "tema": "Disciplinas filosóficas",
+      "subtema": "Lógica",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 35,
+      "pregunta": "¿Qué rama de la filosofía estudia la validez del razonamiento?",
+      "opciones": [
+        "Estética",
+        "Lógica",
+        "Axiología",
+        "Política"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La lógica analiza la estructura formal y validez de las inferencias.",
+      "activa": true
+    },
+    {
+      "id": "mat-003",
+      "materia": "matematicas",
+      "tema": "Álgebra",
+      "subtema": "Ecuaciones lineales",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1250,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el valor de x en 3x - 9 = 12?",
+      "opciones": [
+        "x = 1",
+        "x = 3",
+        "x = 7",
+        "x = 21"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Suma 9 a ambos lados (3x = 21) y divide entre 3 (x = 7).",
+      "activa": true
+    },
+    {
+      "id": "mat-004",
+      "materia": "matematicas",
+      "tema": "Geometría analítica",
+      "subtema": "Pendiente de una recta",
+      "dificultad": "intermedio",
+      "eloMin": 1100,
+      "eloMax": 1550,
+      "tiempoSegundos": 50,
+      "pregunta": "¿Cuál es la pendiente de la recta y = -4x + 2?",
+      "opciones": [
+        "2",
+        "4",
+        "-4",
+        "-1/4"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "En la forma pendiente-ordenada y = mx + b, m es -4.",
+      "activa": true
+    },
+    {
+      "id": "mat-005",
+      "materia": "matematicas",
+      "tema": "Álgebra",
+      "subtema": "Factorización",
+      "dificultad": "intermedio",
+      "eloMin": 1150,
+      "eloMax": 1650,
+      "tiempoSegundos": 50,
+      "pregunta": "Factoriza la expresión x² - 16.",
+      "opciones": [
+        "(x - 4)²",
+        "(x - 8)(x + 2)",
+        "(x - 4)(x + 4)",
+        "(x - 16)(x + 1)"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Es una diferencia de cuadrados: a² - b² = (a - b)(a + b).",
+      "activa": true
+    },
+    {
+      "id": "mat-006",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Identidades básicas",
+      "dificultad": "avanzado",
+      "eloMin": 1350,
+      "eloMax": 9999,
+      "tiempoSegundos": 55,
+      "pregunta": "¿A qué equivale sen²(θ) + cos²(θ)?",
+      "opciones": [
+        "0",
+        "1",
+        "tan(θ)",
+        "sec(θ)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Es la identidad pitagórica fundamental de la trigonometría.",
+      "activa": true
+    },
+    {
+      "id": "mat-007",
+      "materia": "matematicas",
+      "tema": "Cálculo integral",
+      "subtema": "Integral inmediata",
+      "dificultad": "avanzado",
+      "eloMin": 1400,
+      "eloMax": 9999,
+      "tiempoSegundos": 60,
+      "pregunta": "¿Cuál es la integral indefinida de ∫ x² dx?",
+      "opciones": [
+        "2x + C",
+        "x³ + C",
+        "x³/3 + C",
+        "3x³ + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ xⁿ dx = xⁿ⁺¹/(n+1) + C, por lo que con n = 2 resulta x³/3 + C.",
+      "activa": true
+    },
+    {
+      "id": "fis-002",
+      "materia": "fisica",
+      "tema": "Unidades y magnitudes",
+      "subtema": "Sistema Internacional",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1250,
+      "tiempoSegundos": 40,
+      "pregunta": "¿Cuál es la unidad en el SI para medir la fuerza?",
+      "opciones": [
+        "Joule",
+        "Watt",
+        "Newton",
+        "Pascal"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "1 Newton = 1 kg·m/s².",
+      "activa": true
+    },
+    {
+      "id": "fis-003",
+      "materia": "fisica",
+      "tema": "Cinemática",
+      "subtema": "MRU",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 40,
+      "pregunta": "En un movimiento rectilíneo uniforme (MRU), la aceleración es:",
+      "opciones": [
+        "Constante y distinta de cero",
+        "Cero",
+        "Igual a la gravedad",
+        "Creciente"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Como la velocidad es constante, el cambio de velocidad por unidad de tiempo es 0.",
+      "activa": true
+    },
+    {
+      "id": "fis-004",
+      "materia": "fisica",
+      "tema": "Dinámica",
+      "subtema": "Segunda ley de Newton",
+      "dificultad": "intermedio",
+      "eloMin": 1100,
+      "eloMax": 1550,
+      "tiempoSegundos": 50,
+      "pregunta": "¿Qué fuerza neta se requiere para acelerar un cuerpo de 6 kg a 2.5 m/s²?",
+      "opciones": [
+        "2.4 N",
+        "8.5 N",
+        "15 N",
+        "30 N"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "F = m · a = 6 kg · 2.5 m/s² = 15 N.",
+      "activa": true
+    },
+    {
+      "id": "fis-005",
+      "materia": "fisica",
+      "tema": "Energía",
+      "subtema": "Energía cinética",
+      "dificultad": "intermedio",
+      "eloMin": 1150,
+      "eloMax": 1600,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Qué expresión corresponde a la energía cinética traslacional?",
+      "opciones": [
+        "m · g · h",
+        "(1/2) · m · v²",
+        "F · d",
+        "m · v"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Ec = ½mv² depende de la masa y del cuadrado de la rapidez.",
+      "activa": true
+    },
+    {
+      "id": "fis-006",
+      "materia": "fisica",
+      "tema": "Electromagnetismo",
+      "subtema": "Ley de Ohm",
+      "dificultad": "avanzado",
+      "eloMin": 1350,
+      "eloMax": 9999,
+      "tiempoSegundos": 55,
+      "pregunta": "Si un resistor de 10 Ω tiene una corriente de 2 A, ¿cuál es el voltaje entre sus extremos?",
+      "opciones": [
+        "5 V",
+        "12 V",
+        "20 V",
+        "0.2 V"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "V = I · R = 2 A · 10 Ω = 20 V.",
+      "activa": true
+    },
+    {
+      "id": "qui-002",
+      "materia": "quimica",
+      "tema": "Tabla periódica",
+      "subtema": "Símbolos químicos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1250,
+      "tiempoSegundos": 35,
+      "pregunta": "¿Cuál es el símbolo químico del potasio?",
+      "opciones": [
+        "P",
+        "Po",
+        "K",
+        "Pt"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Viene del latín kalium, por eso su símbolo es K.",
+      "activa": true
+    },
+    {
+      "id": "qui-003",
+      "materia": "quimica",
+      "tema": "Enlaces químicos",
+      "subtema": "Covalente",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1300,
+      "tiempoSegundos": 40,
+      "pregunta": "¿Qué tipo de enlace se caracteriza principalmente por compartir pares de electrones?",
+      "opciones": [
+        "Iónico",
+        "Covalente",
+        "Metálico",
+        "Dipolo-dipolo"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "En el enlace covalente los átomos comparten electrones de valencia.",
+      "activa": true
+    },
+    {
+      "id": "qui-004",
+      "materia": "quimica",
+      "tema": "Ácidos y bases",
+      "subtema": "Escala de pH",
+      "dificultad": "intermedio",
+      "eloMin": 1100,
+      "eloMax": 1550,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el pH de una disolución neutra a 25 °C?",
+      "opciones": [
+        "0",
+        "7",
+        "14",
+        "1"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "A 25 °C, [H⁺] = [OH⁻] = 1×10⁻⁷ M, lo que corresponde a pH = 7.",
+      "activa": true
+    },
+    {
+      "id": "qui-005",
+      "materia": "quimica",
+      "tema": "Estequiometría",
+      "subtema": "Mol y Avogadro",
+      "dificultad": "intermedio",
+      "eloMin": 1150,
+      "eloMax": 1650,
+      "tiempoSegundos": 50,
+      "pregunta": "¿Cuál es el valor aproximado del número de Avogadro?",
+      "opciones": [
+        "6.02 × 10²³",
+        "3.00 × 10⁸",
+        "9.81",
+        "1.60 × 10⁻¹⁹"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Un mol contiene aproximadamente 6.022 × 10²³ entidades elementales.",
+      "activa": true
+    },
+    {
+      "id": "qui-006",
+      "materia": "quimica",
+      "tema": "Química orgánica",
+      "subtema": "Hidrocarburos",
+      "dificultad": "avanzado",
+      "eloMin": 1350,
+      "eloMax": 9999,
+      "tiempoSegundos": 50,
+      "pregunta": "¿Cuál es la fórmula general de los alcanos de cadena abierta?",
+      "opciones": [
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ₋₂",
+        "CₙHₙ"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Los alcanos son hidrocarburos saturados y cumplen CₙH₂ₙ₊₂.",
+      "activa": true
+    },
+    {
+      "id": "mat-101",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula el módulo del número complejo z = 6 - 8i.",
+      "opciones": [
+        "2",
+        "10",
+        "14",
+        "100"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "|z| = √(6² + (-8)²) = √100 = 10.",
+      "activa": true
+    },
+    {
+      "id": "mat-102",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Factoriza x² - 49.",
+      "opciones": [
+        "(x - 7)²",
+        "(x - 7)(x + 7)",
+        "(x - 49)(x + 1)",
+        "(x + 7)²"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Diferencia de cuadrados: (x - a)(x + a).",
+      "activa": true
+    },
+    {
+      "id": "mat-103",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuáles son las raíces de x² - 5x + 6 = 0?",
+      "opciones": [
+        "2 y 3",
+        "-2 y -3",
+        "1 y 6",
+        "-1 y -6"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "(x - 2)(x - 3) = 0 -> x = 2, 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-104",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 2x + 3 > 11.",
+      "opciones": [
+        "x > 4",
+        "x < 4",
+        "x > 7",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "2x > 8 -> x > 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-105",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Qué condición indica que un sistema 2x2 es incompatible?",
+      "opciones": [
+        "Determinante ≠ 0",
+        "Rectas paralelas distintas",
+        "Rectas coincidentes",
+        "Misma intersección en y"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "No hay punto de intersección.",
+      "activa": true
+    },
+    {
+      "id": "mat-106",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Si f(x) = 2x + 3, ¿cuánto vale f(4)?",
+      "opciones": [
+        "7",
+        "10",
+        "11",
+        "14"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "2(4) + 3 = 11.",
+      "activa": true
+    },
+    {
+      "id": "mat-107",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿A qué equivale sen²(θ) + cos²(θ)?",
+      "opciones": [
+        "0",
+        "1",
+        "tan(θ)",
+        "sec(θ)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Identidad pitagórica fundamental.",
+      "activa": true
+    },
+    {
+      "id": "mat-108",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si log₁₀(x) = 3, ¿cuánto vale x?",
+      "opciones": [
+        "30",
+        "100",
+        "1000",
+        "3000"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "10³ = 1000.",
+      "activa": true
+    },
+    {
+      "id": "mat-109",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es la pendiente en y = -4x + 2?",
+      "opciones": [
+        "2",
+        "4",
+        "-4",
+        "-1/4"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "En y = mx + b, m = -4.",
+      "activa": true
+    },
+    {
+      "id": "mat-110",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Indica el centro de (x - 2)² + (y + 3)² = 9.",
+      "opciones": [
+        "(2, -3)",
+        "(-2, 3)",
+        "(2, 3)",
+        "(-2, -3)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se toma el signo opuesto dentro de los paréntesis.",
+      "activa": true
+    },
+    {
+      "id": "mat-111",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si la directriz es y = -3 y el vértice es (0, 0), ¿cuánto vale p?",
+      "opciones": [
+        "-3",
+        "3",
+        "6",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La directriz está a -p del vértice -> p = 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-112",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "En una elipse, ¿qué relación cumplen a, b y c?",
+      "opciones": [
+        "a² = b² + c²",
+        "c² = a² + b²",
+        "a = b + c",
+        "b² = a² + c²"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "El semieje mayor a es la hipotenusa del triángulo característico.",
+      "activa": true
+    },
+    {
+      "id": "mat-113",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Qué signo separa los términos en la ecuación canónica de la hipérbola?",
+      "opciones": [
+        "Suma",
+        "Resta",
+        "Producto",
+        "Cociente"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "x²/a² - y²/b² = 1 (o invertido).",
+      "activa": true
+    },
+    {
+      "id": "mat-114",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En Ax² + Bxy + Cy² + Dx + Ey + F = 0, si A = C y B = 0 es:",
+      "opciones": [
+        "Parábola",
+        "Circunferencia",
+        "Hipérbola",
+        "Recta"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Coeficientes cuadráticos iguales y sin término xy.",
+      "activa": true
+    },
+    {
+      "id": "mat-115",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula lim_{x→∞} (3x² + 2)/(6x² - 5).",
+      "opciones": [
+        "0",
+        "1/2",
+        "2",
+        "∞"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Cociente de coeficientes principales: 3/6 = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-116",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Deriva f(x) = x⁴.",
+      "opciones": [
+        "3x³",
+        "4x³",
+        "4x⁴",
+        "x³"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Regla de la potencia: n·x^{n-1}.",
+      "activa": true
+    },
+    {
+      "id": "mat-117",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx.",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-118",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula el resultado de (-3)² + | -7 | - 4. (Variante #2)",
+      "opciones": [
+        "2",
+        "12",
+        "16",
+        "20"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "(-3)² = 9, |-7| = 7; 9 + 7 - 4 = 12.",
+      "activa": true
+    },
+    {
+      "id": "mat-119",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Desarrolla (x + 5)². (Variante #2)",
+      "opciones": [
+        "x² + 25",
+        "x² + 5x + 25",
+        "x² + 10x + 25",
+        "2x + 10"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "El binomio al cuadrado es a² + 2ab + b².",
+      "activa": true
+    },
+    {
+      "id": "mat-120",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 3x - 9 = 12. (Variante #2)",
+      "opciones": [
+        "x = 1",
+        "x = 3",
+        "x = 7",
+        "x = 21"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "3x = 21 -> x = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-121",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Resuelve -3x ≥ 12. (Variante #2)",
+      "opciones": [
+        "x ≥ -4",
+        "x ≤ -4",
+        "x ≤ 4",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Al dividir entre -3 se invierte el sentido de la desigualdad.",
+      "activa": true
+    },
+    {
+      "id": "mat-122",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x + y = 10 y x - y = 2, ¿cuánto vale x? (Variante #2)",
+      "opciones": [
+        "4",
+        "6",
+        "8",
+        "5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Sumando ambas ecuaciones: 2x = 12 -> x = 6.",
+      "activa": true
+    },
+    {
+      "id": "mat-123",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es la asíntota vertical de f(x) = 1/(x + 5)? (Variante #2)",
+      "opciones": [
+        "x = 5",
+        "x = -5",
+        "y = 0",
+        "y = -5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Anula el denominador cuando x = -5.",
+      "activa": true
+    },
+    {
+      "id": "mat-124",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Convierte 180° a radianes. (Variante #2)",
+      "opciones": [
+        "π/2",
+        "π",
+        "2π",
+        "π/4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "180° equivale a π rad.",
+      "activa": true
+    },
+    {
+      "id": "mat-125",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Aplica propiedades: ln(a) - ln(b). (Variante #2)",
+      "opciones": [
+        "ln(a - b)",
+        "ln(a / b)",
+        "ln(ab)",
+        "ln(b / a)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El logaritmo de un cociente es la resta de logaritmos.",
+      "activa": true
+    },
+    {
+      "id": "mat-126",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es la pendiente en y = -4x + 2? (Variante #2)",
+      "opciones": [
+        "2",
+        "4",
+        "-4",
+        "-1/4"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "En y = mx + b, m = -4.",
+      "activa": true
+    },
+    {
+      "id": "mat-127",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "En x² + y² + Dx + Ey + F = 0, ¿cuál es la coordenada x del centro? (Variante #2)",
+      "opciones": [
+        "D",
+        "-D/2",
+        "D/2",
+        "-E/2"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "h = -D/2 y k = -E/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-128",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es el vértice de (x - 1)² = 8(y + 4)? (Variante #2)",
+      "opciones": [
+        "(1, -4)",
+        "(-1, 4)",
+        "(1, 4)",
+        "(-1, -4)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "V(h, k) = (1, -4).",
+      "activa": true
+    },
+    {
+      "id": "mat-129",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #2)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-130",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Qué signo separa los términos en la ecuación canónica de la hipérbola? (Variante #2)",
+      "opciones": [
+        "Suma",
+        "Resta",
+        "Producto",
+        "Cociente"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "x²/a² - y²/b² = 1 (o invertido).",
+      "activa": true
+    },
+    {
+      "id": "mat-131",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si B² - 4AC < 0 y A ≠ C (con B = 0), la cónica es: (Variante #2)",
+      "opciones": [
+        "Elipse",
+        "Hipérbola",
+        "Parábola",
+        "Dos rectas"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Discriminante negativo.",
+      "activa": true
+    },
+    {
+      "id": "mat-132",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Calcula lim_{x→2} (x² - 4)/(x - 2). (Variante #2)",
+      "opciones": [
+        "0",
+        "2",
+        "4",
+        "No existe"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Factoriza (x-2)(x+2)/(x-2) = x+2 -> 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-133",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Deriva f(x) = sen(2x). (Variante #2)",
+      "opciones": [
+        "cos(2x)",
+        "2cos(2x)",
+        "-2cos(2x)",
+        "-sen(2x)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Regla de la cadena: cos(2x) · 2.",
+      "activa": true
+    },
+    {
+      "id": "mat-134",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx. (Variante #2)",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-135",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula el módulo del número complejo z = 6 - 8i. (Variante #3)",
+      "opciones": [
+        "2",
+        "10",
+        "14",
+        "100"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "|z| = √(6² + (-8)²) = √100 = 10.",
+      "activa": true
+    },
+    {
+      "id": "mat-136",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Factoriza x³ - 8. (Variante #3)",
+      "opciones": [
+        "(x - 2)(x² + 2x + 4)",
+        "(x - 2)(x² - 2x + 4)",
+        "(x + 2)(x² - 2x + 4)",
+        "(x - 2)³"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Diferencia de cubos: (a-b)(a²+ab+b²).",
+      "activa": true
+    },
+    {
+      "id": "mat-137",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 3x - 9 = 12. (Variante #3)",
+      "opciones": [
+        "x = 1",
+        "x = 3",
+        "x = 7",
+        "x = 21"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "3x = 21 -> x = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-138",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 2x + 3 > 11. (Variante #3)",
+      "opciones": [
+        "x > 4",
+        "x < 4",
+        "x > 7",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "2x > 8 -> x > 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-139",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x + y = 10 y x - y = 2, ¿cuánto vale x? (Variante #3)",
+      "opciones": [
+        "4",
+        "6",
+        "8",
+        "5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Sumando ambas ecuaciones: 2x = 12 -> x = 6.",
+      "activa": true
+    },
+    {
+      "id": "mat-140",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Si f(x) = 2x + 3, ¿cuánto vale f(4)? (Variante #3)",
+      "opciones": [
+        "7",
+        "10",
+        "11",
+        "14"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "2(4) + 3 = 11.",
+      "activa": true
+    },
+    {
+      "id": "mat-141",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿A qué equivale sen²(θ) + cos²(θ)? (Variante #3)",
+      "opciones": [
+        "0",
+        "1",
+        "tan(θ)",
+        "sec(θ)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Identidad pitagórica fundamental.",
+      "activa": true
+    },
+    {
+      "id": "mat-142",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Aplica propiedades: ln(a) - ln(b). (Variante #3)",
+      "opciones": [
+        "ln(a - b)",
+        "ln(a / b)",
+        "ln(ab)",
+        "ln(b / a)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El logaritmo de un cociente es la resta de logaritmos.",
+      "activa": true
+    },
+    {
+      "id": "mat-143",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Qué pendiente es perpendicular a m = 2/3? (Variante #3)",
+      "opciones": [
+        "2/3",
+        "-2/3",
+        "-3/2",
+        "3/2"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "m₁ · m₂ = -1 -> m₂ = -3/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-144",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Indica el centro de (x - 2)² + (y + 3)² = 9. (Variante #3)",
+      "opciones": [
+        "(2, -3)",
+        "(-2, 3)",
+        "(2, 3)",
+        "(-2, -3)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se toma el signo opuesto dentro de los paréntesis.",
+      "activa": true
+    },
+    {
+      "id": "mat-145",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es el vértice de (x - 1)² = 8(y + 4)? (Variante #3)",
+      "opciones": [
+        "(1, -4)",
+        "(-1, 4)",
+        "(1, 4)",
+        "(-1, -4)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "V(h, k) = (1, -4).",
+      "activa": true
+    },
+    {
+      "id": "mat-146",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "En una elipse, ¿qué relación cumplen a, b y c? (Variante #3)",
+      "opciones": [
+        "a² = b² + c²",
+        "c² = a² + b²",
+        "a = b + c",
+        "b² = a² + c²"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "El semieje mayor a es la hipotenusa del triángulo característico.",
+      "activa": true
+    },
+    {
+      "id": "mat-147",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es la relación entre a, b y c en la hipérbola? (Variante #3)",
+      "opciones": [
+        "c² = a² + b²",
+        "a² = b² + c²",
+        "b² = c² + a²",
+        "c = a - b"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "En la hipérbola c > a.",
+      "activa": true
+    },
+    {
+      "id": "mat-148",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si B² - 4AC < 0 y A ≠ C (con B = 0), la cónica es: (Variante #3)",
+      "opciones": [
+        "Elipse",
+        "Hipérbola",
+        "Parábola",
+        "Dos rectas"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Discriminante negativo.",
+      "activa": true
+    },
+    {
+      "id": "mat-149",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula lim_{x→3} (2x + 1). (Variante #3)",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Sustitución directa: 2(3) + 1 = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-150",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Deriva f(x) = 3x² + 5x. (Variante #3)",
+      "opciones": [
+        "6x + 5",
+        "3x + 5",
+        "6x²",
+        "9x + 5"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "d/dx(3x²) = 6x y d/dx(5x) = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-151",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx. (Variante #3)",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-152",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula el resultado de (-3)² + | -7 | - 4. (Variante #4)",
+      "opciones": [
+        "2",
+        "12",
+        "16",
+        "20"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "(-3)² = 9, |-7| = 7; 9 + 7 - 4 = 12.",
+      "activa": true
+    },
+    {
+      "id": "mat-153",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Factoriza x² - 49. (Variante #4)",
+      "opciones": [
+        "(x - 7)²",
+        "(x - 7)(x + 7)",
+        "(x - 49)(x + 1)",
+        "(x + 7)²"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Diferencia de cuadrados: (x - a)(x + a).",
+      "activa": true
+    },
+    {
+      "id": "mat-154",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuáles son las raíces de x² - 5x + 6 = 0? (Variante #4)",
+      "opciones": [
+        "2 y 3",
+        "-2 y -3",
+        "1 y 6",
+        "-1 y -6"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "(x - 2)(x - 3) = 0 -> x = 2, 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-155",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Resuelve -3x ≥ 12. (Variante #4)",
+      "opciones": [
+        "x ≥ -4",
+        "x ≤ -4",
+        "x ≤ 4",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Al dividir entre -3 se invierte el sentido de la desigualdad.",
+      "activa": true
+    },
+    {
+      "id": "mat-156",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuántas soluciones tiene un sistema compatible indeterminado? (Variante #4)",
+      "opciones": [
+        "Ninguna",
+        "Una única",
+        "Infinitas",
+        "Dos"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Las rectas son coincidentes.",
+      "activa": true
+    },
+    {
+      "id": "mat-157",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es la asíntota vertical de f(x) = 1/(x + 5)? (Variante #4)",
+      "opciones": [
+        "x = 5",
+        "x = -5",
+        "y = 0",
+        "y = -5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Anula el denominador cuando x = -5.",
+      "activa": true
+    },
+    {
+      "id": "mat-158",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es el valor exacto de cos(60°)? (Variante #4)",
+      "opciones": [
+        "√3/2",
+        "1/2",
+        "√2/2",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "cos(60°) = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-159",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Aplica propiedades: ln(a) - ln(b). (Variante #4)",
+      "opciones": [
+        "ln(a - b)",
+        "ln(a / b)",
+        "ln(ab)",
+        "ln(b / a)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El logaritmo de un cociente es la resta de logaritmos.",
+      "activa": true
+    },
+    {
+      "id": "mat-160",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es la pendiente en y = -4x + 2? (Variante #4)",
+      "opciones": [
+        "2",
+        "4",
+        "-4",
+        "-1/4"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "En y = mx + b, m = -4.",
+      "activa": true
+    },
+    {
+      "id": "mat-161",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Indica el centro de (x - 2)² + (y + 3)² = 9. (Variante #4)",
+      "opciones": [
+        "(2, -3)",
+        "(-2, 3)",
+        "(2, 3)",
+        "(-2, -3)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se toma el signo opuesto dentro de los paréntesis.",
+      "activa": true
+    },
+    {
+      "id": "mat-162",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es el vértice de (x - 1)² = 8(y + 4)? (Variante #4)",
+      "opciones": [
+        "(1, -4)",
+        "(-1, 4)",
+        "(1, 4)",
+        "(-1, -4)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "V(h, k) = (1, -4).",
+      "activa": true
+    },
+    {
+      "id": "mat-163",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #4)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-164",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuáles son las asíntotas de x²/a² - y²/b² = 1? (Variante #4)",
+      "opciones": [
+        "y = ±(b/a)x",
+        "y = ±(a/b)x",
+        "y = ±(c/a)x",
+        "x = ±(b/a)y"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Pendientes ±b/a.",
+      "activa": true
+    },
+    {
+      "id": "mat-165",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si B² - 4AC < 0 y A ≠ C (con B = 0), la cónica es: (Variante #4)",
+      "opciones": [
+        "Elipse",
+        "Hipérbola",
+        "Parábola",
+        "Dos rectas"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Discriminante negativo.",
+      "activa": true
+    },
+    {
+      "id": "mat-166",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula lim_{x→3} (2x + 1). (Variante #4)",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Sustitución directa: 2(3) + 1 = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-167",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Deriva f(x) = 3x² + 5x. (Variante #4)",
+      "opciones": [
+        "6x + 5",
+        "3x + 5",
+        "6x²",
+        "9x + 5"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "d/dx(3x²) = 6x y d/dx(5x) = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-168",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx. (Variante #4)",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-169",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula el módulo del número complejo z = 6 - 8i. (Variante #5)",
+      "opciones": [
+        "2",
+        "10",
+        "14",
+        "100"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "|z| = √(6² + (-8)²) = √100 = 10.",
+      "activa": true
+    },
+    {
+      "id": "mat-170",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Factoriza x³ - 8. (Variante #5)",
+      "opciones": [
+        "(x - 2)(x² + 2x + 4)",
+        "(x - 2)(x² - 2x + 4)",
+        "(x + 2)(x² - 2x + 4)",
+        "(x - 2)³"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Diferencia de cubos: (a-b)(a²+ab+b²).",
+      "activa": true
+    },
+    {
+      "id": "mat-171",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula el discriminante Δ de 2x² + 4x + 5 = 0. (Variante #5)",
+      "opciones": [
+        "-24",
+        "24",
+        "-4",
+        "56"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Δ = b² - 4ac = 16 - 4(2)(5) = -24.",
+      "activa": true
+    },
+    {
+      "id": "mat-172",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Resuelve -3x ≥ 12. (Variante #5)",
+      "opciones": [
+        "x ≥ -4",
+        "x ≤ -4",
+        "x ≤ 4",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Al dividir entre -3 se invierte el sentido de la desigualdad.",
+      "activa": true
+    },
+    {
+      "id": "mat-173",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuántas soluciones tiene un sistema compatible indeterminado? (Variante #5)",
+      "opciones": [
+        "Ninguna",
+        "Una única",
+        "Infinitas",
+        "Dos"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Las rectas son coincidentes.",
+      "activa": true
+    },
+    {
+      "id": "mat-174",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es la asíntota vertical de f(x) = 1/(x + 5)? (Variante #5)",
+      "opciones": [
+        "x = 5",
+        "x = -5",
+        "y = 0",
+        "y = -5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Anula el denominador cuando x = -5.",
+      "activa": true
+    },
+    {
+      "id": "mat-175",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es el valor exacto de cos(60°)? (Variante #5)",
+      "opciones": [
+        "√3/2",
+        "1/2",
+        "√2/2",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "cos(60°) = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-176",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si log₁₀(x) = 3, ¿cuánto vale x? (Variante #5)",
+      "opciones": [
+        "30",
+        "100",
+        "1000",
+        "3000"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "10³ = 1000.",
+      "activa": true
+    },
+    {
+      "id": "mat-177",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cómo son dos rectas con pendientes m₁ = 3 y m₂ = 3? (Variante #5)",
+      "opciones": [
+        "Perpendiculares",
+        "Paralelas",
+        "Coincidentes obligatorias",
+        "Oblicuas a 45°"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Pendientes iguales indican paralelismo.",
+      "activa": true
+    },
+    {
+      "id": "mat-178",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el radio de x² + y² = 25? (Variante #5)",
+      "opciones": [
+        "25",
+        "5",
+        "12.5",
+        "√250"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "r² = 25 -> r = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-179",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si la directriz es y = -3 y el vértice es (0, 0), ¿cuánto vale p? (Variante #5)",
+      "opciones": [
+        "-3",
+        "3",
+        "6",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La directriz está a -p del vértice -> p = 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-180",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #5)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-181",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuáles son las asíntotas de x²/a² - y²/b² = 1? (Variante #5)",
+      "opciones": [
+        "y = ±(b/a)x",
+        "y = ±(a/b)x",
+        "y = ±(c/a)x",
+        "x = ±(b/a)y"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Pendientes ±b/a.",
+      "activa": true
+    },
+    {
+      "id": "mat-182",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En Ax² + Bxy + Cy² + Dx + Ey + F = 0, si A = C y B = 0 es: (Variante #5)",
+      "opciones": [
+        "Parábola",
+        "Circunferencia",
+        "Hipérbola",
+        "Recta"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Coeficientes cuadráticos iguales y sin término xy.",
+      "activa": true
+    },
+    {
+      "id": "mat-183",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula lim_{x→3} (2x + 1). (Variante #5)",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Sustitución directa: 2(3) + 1 = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-184",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Deriva f(x) = 3x² + 5x. (Variante #5)",
+      "opciones": [
+        "6x + 5",
+        "3x + 5",
+        "6x²",
+        "9x + 5"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "d/dx(3x²) = 6x y d/dx(5x) = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-185",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Calcula ∫₀² 3x dx. (Variante #5)",
+      "opciones": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "[3x²/2]₀² = 3(4)/2 = 6.",
+      "activa": true
+    },
+    {
+      "id": "mat-186",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Simplifica (2 + 3i) + (4 - 5i). (Variante #6)",
+      "opciones": [
+        "6 - 2i",
+        "6 + 8i",
+        "-2 + 8i",
+        "2 - 2i"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se suman partes reales (2+4=6) e imaginarias (3-5=-2).",
+      "activa": true
+    },
+    {
+      "id": "mat-187",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Factoriza x³ - 8. (Variante #6)",
+      "opciones": [
+        "(x - 2)(x² + 2x + 4)",
+        "(x - 2)(x² - 2x + 4)",
+        "(x + 2)(x² - 2x + 4)",
+        "(x - 2)³"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Diferencia de cubos: (a-b)(a²+ab+b²).",
+      "activa": true
+    },
+    {
+      "id": "mat-188",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula el discriminante Δ de 2x² + 4x + 5 = 0. (Variante #6)",
+      "opciones": [
+        "-24",
+        "24",
+        "-4",
+        "56"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Δ = b² - 4ac = 16 - 4(2)(5) = -24.",
+      "activa": true
+    },
+    {
+      "id": "mat-189",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 2x + 3 > 11. (Variante #6)",
+      "opciones": [
+        "x > 4",
+        "x < 4",
+        "x > 7",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "2x > 8 -> x > 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-190",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuántas soluciones tiene un sistema compatible indeterminado? (Variante #6)",
+      "opciones": [
+        "Ninguna",
+        "Una única",
+        "Infinitas",
+        "Dos"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Las rectas son coincidentes.",
+      "activa": true
+    },
+    {
+      "id": "mat-191",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es el dominio de f(x) = √(x - 3)? (Variante #6)",
+      "opciones": [
+        "x > 3",
+        "x ≥ 3",
+        "x ≤ 3",
+        "Todos los reales"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El radicando debe ser mayor o igual que 0.",
+      "activa": true
+    },
+    {
+      "id": "mat-192",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es el valor exacto de cos(60°)? (Variante #6)",
+      "opciones": [
+        "√3/2",
+        "1/2",
+        "√2/2",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "cos(60°) = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-193",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si log₁₀(x) = 3, ¿cuánto vale x? (Variante #6)",
+      "opciones": [
+        "30",
+        "100",
+        "1000",
+        "3000"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "10³ = 1000.",
+      "activa": true
+    },
+    {
+      "id": "mat-194",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cómo son dos rectas con pendientes m₁ = 3 y m₂ = 3? (Variante #6)",
+      "opciones": [
+        "Perpendiculares",
+        "Paralelas",
+        "Coincidentes obligatorias",
+        "Oblicuas a 45°"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Pendientes iguales indican paralelismo.",
+      "activa": true
+    },
+    {
+      "id": "mat-195",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el radio de x² + y² = 25? (Variante #6)",
+      "opciones": [
+        "25",
+        "5",
+        "12.5",
+        "√250"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "r² = 25 -> r = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-196",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si la directriz es y = -3 y el vértice es (0, 0), ¿cuánto vale p? (Variante #6)",
+      "opciones": [
+        "-3",
+        "3",
+        "6",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La directriz está a -p del vértice -> p = 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-197",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #6)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-198",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuáles son las asíntotas de x²/a² - y²/b² = 1? (Variante #6)",
+      "opciones": [
+        "y = ±(b/a)x",
+        "y = ±(a/b)x",
+        "y = ±(c/a)x",
+        "x = ±(b/a)y"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Pendientes ±b/a.",
+      "activa": true
+    },
+    {
+      "id": "mat-199",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En Ax² + Bxy + Cy² + Dx + Ey + F = 0, si A = C y B = 0 es: (Variante #6)",
+      "opciones": [
+        "Parábola",
+        "Circunferencia",
+        "Hipérbola",
+        "Recta"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Coeficientes cuadráticos iguales y sin término xy.",
+      "activa": true
+    },
+    {
+      "id": "mat-200",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Calcula lim_{x→2} (x² - 4)/(x - 2). (Variante #6)",
+      "opciones": [
+        "0",
+        "2",
+        "4",
+        "No existe"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Factoriza (x-2)(x+2)/(x-2) = x+2 -> 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-201",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Deriva f(x) = x⁴. (Variante #6)",
+      "opciones": [
+        "3x³",
+        "4x³",
+        "4x⁴",
+        "x³"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Regla de la potencia: n·x^{n-1}.",
+      "activa": true
+    },
+    {
+      "id": "mat-202",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula ∫ x² dx. (Variante #6)",
+      "opciones": [
+        "x³ + C",
+        "x³/3 + C",
+        "2x + C",
+        "3x² + C"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "∫ xⁿ dx = x^{n+1}/(n+1) + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-203",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula el resultado de (-3)² + | -7 | - 4. (Variante #7)",
+      "opciones": [
+        "2",
+        "12",
+        "16",
+        "20"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "(-3)² = 9, |-7| = 7; 9 + 7 - 4 = 12.",
+      "activa": true
+    },
+    {
+      "id": "mat-204",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Factoriza x³ - 8. (Variante #7)",
+      "opciones": [
+        "(x - 2)(x² + 2x + 4)",
+        "(x - 2)(x² - 2x + 4)",
+        "(x + 2)(x² - 2x + 4)",
+        "(x - 2)³"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Diferencia de cubos: (a-b)(a²+ab+b²).",
+      "activa": true
+    },
+    {
+      "id": "mat-205",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuáles son las raíces de x² - 5x + 6 = 0? (Variante #7)",
+      "opciones": [
+        "2 y 3",
+        "-2 y -3",
+        "1 y 6",
+        "-1 y -6"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "(x - 2)(x - 3) = 0 -> x = 2, 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-206",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 2x + 3 > 11. (Variante #7)",
+      "opciones": [
+        "x > 4",
+        "x < 4",
+        "x > 7",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "2x > 8 -> x > 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-207",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuántas soluciones tiene un sistema compatible indeterminado? (Variante #7)",
+      "opciones": [
+        "Ninguna",
+        "Una única",
+        "Infinitas",
+        "Dos"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Las rectas son coincidentes.",
+      "activa": true
+    },
+    {
+      "id": "mat-208",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Si f(x) = 2x + 3, ¿cuánto vale f(4)? (Variante #7)",
+      "opciones": [
+        "7",
+        "10",
+        "11",
+        "14"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "2(4) + 3 = 11.",
+      "activa": true
+    },
+    {
+      "id": "mat-209",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Convierte 180° a radianes. (Variante #7)",
+      "opciones": [
+        "π/2",
+        "π",
+        "2π",
+        "π/4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "180° equivale a π rad.",
+      "activa": true
+    },
+    {
+      "id": "mat-210",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Aplica propiedades: ln(a) - ln(b). (Variante #7)",
+      "opciones": [
+        "ln(a - b)",
+        "ln(a / b)",
+        "ln(ab)",
+        "ln(b / a)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El logaritmo de un cociente es la resta de logaritmos.",
+      "activa": true
+    },
+    {
+      "id": "mat-211",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Qué pendiente es perpendicular a m = 2/3? (Variante #7)",
+      "opciones": [
+        "2/3",
+        "-2/3",
+        "-3/2",
+        "3/2"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "m₁ · m₂ = -1 -> m₂ = -3/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-212",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el radio de x² + y² = 25? (Variante #7)",
+      "opciones": [
+        "25",
+        "5",
+        "12.5",
+        "√250"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "r² = 25 -> r = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-213",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si la directriz es y = -3 y el vértice es (0, 0), ¿cuánto vale p? (Variante #7)",
+      "opciones": [
+        "-3",
+        "3",
+        "6",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La directriz está a -p del vértice -> p = 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-214",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Qué indica una excentricidad e cercana a 0? (Variante #7)",
+      "opciones": [
+        "Muy alargada",
+        "Casi circular",
+        "Degenerada en recta",
+        "Hipérbola"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "0 ≤ e < 1; menor e significa mayor cercanía a circunferencia.",
+      "activa": true
+    },
+    {
+      "id": "mat-215",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Qué signo separa los términos en la ecuación canónica de la hipérbola? (Variante #7)",
+      "opciones": [
+        "Suma",
+        "Resta",
+        "Producto",
+        "Cociente"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "x²/a² - y²/b² = 1 (o invertido).",
+      "activa": true
+    },
+    {
+      "id": "mat-216",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si B² - 4AC > 0, la ecuación representa: (Variante #7)",
+      "opciones": [
+        "Elipse",
+        "Circunferencia",
+        "Hipérbola",
+        "Punto"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Discriminante positivo.",
+      "activa": true
+    },
+    {
+      "id": "mat-217",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Calcula lim_{x→2} (x² - 4)/(x - 2). (Variante #7)",
+      "opciones": [
+        "0",
+        "2",
+        "4",
+        "No existe"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Factoriza (x-2)(x+2)/(x-2) = x+2 -> 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-218",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Deriva f(x) = sen(2x). (Variante #7)",
+      "opciones": [
+        "cos(2x)",
+        "2cos(2x)",
+        "-2cos(2x)",
+        "-sen(2x)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Regla de la cadena: cos(2x) · 2.",
+      "activa": true
+    },
+    {
+      "id": "mat-219",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx. (Variante #7)",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-220",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Simplifica (2 + 3i) + (4 - 5i). (Variante #8)",
+      "opciones": [
+        "6 - 2i",
+        "6 + 8i",
+        "-2 + 8i",
+        "2 - 2i"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se suman partes reales (2+4=6) e imaginarias (3-5=-2).",
+      "activa": true
+    },
+    {
+      "id": "mat-221",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Factoriza x² - 49. (Variante #8)",
+      "opciones": [
+        "(x - 7)²",
+        "(x - 7)(x + 7)",
+        "(x - 49)(x + 1)",
+        "(x + 7)²"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Diferencia de cuadrados: (x - a)(x + a).",
+      "activa": true
+    },
+    {
+      "id": "mat-222",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuáles son las raíces de x² - 5x + 6 = 0? (Variante #8)",
+      "opciones": [
+        "2 y 3",
+        "-2 y -3",
+        "1 y 6",
+        "-1 y -6"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "(x - 2)(x - 3) = 0 -> x = 2, 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-223",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Resuelve -3x ≥ 12. (Variante #8)",
+      "opciones": [
+        "x ≥ -4",
+        "x ≤ -4",
+        "x ≤ 4",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Al dividir entre -3 se invierte el sentido de la desigualdad.",
+      "activa": true
+    },
+    {
+      "id": "mat-224",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x + y = 10 y x - y = 2, ¿cuánto vale x? (Variante #8)",
+      "opciones": [
+        "4",
+        "6",
+        "8",
+        "5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Sumando ambas ecuaciones: 2x = 12 -> x = 6.",
+      "activa": true
+    },
+    {
+      "id": "mat-225",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es la asíntota vertical de f(x) = 1/(x + 5)? (Variante #8)",
+      "opciones": [
+        "x = 5",
+        "x = -5",
+        "y = 0",
+        "y = -5"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Anula el denominador cuando x = -5.",
+      "activa": true
+    },
+    {
+      "id": "mat-226",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es el valor exacto de cos(60°)? (Variante #8)",
+      "opciones": [
+        "√3/2",
+        "1/2",
+        "√2/2",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "cos(60°) = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-227",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Si log₁₀(x) = 3, ¿cuánto vale x? (Variante #8)",
+      "opciones": [
+        "30",
+        "100",
+        "1000",
+        "3000"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "10³ = 1000.",
+      "activa": true
+    },
+    {
+      "id": "mat-228",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es la pendiente en y = -4x + 2? (Variante #8)",
+      "opciones": [
+        "2",
+        "4",
+        "-4",
+        "-1/4"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "En y = mx + b, m = -4.",
+      "activa": true
+    },
+    {
+      "id": "mat-229",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Cuál es el radio de x² + y² = 25? (Variante #8)",
+      "opciones": [
+        "25",
+        "5",
+        "12.5",
+        "√250"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "r² = 25 -> r = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-230",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuál es el vértice de (x - 1)² = 8(y + 4)? (Variante #8)",
+      "opciones": [
+        "(1, -4)",
+        "(-1, 4)",
+        "(1, 4)",
+        "(-1, -4)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "V(h, k) = (1, -4).",
+      "activa": true
+    },
+    {
+      "id": "mat-231",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #8)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-232",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuáles son las asíntotas de x²/a² - y²/b² = 1? (Variante #8)",
+      "opciones": [
+        "y = ±(b/a)x",
+        "y = ±(a/b)x",
+        "y = ±(c/a)x",
+        "x = ±(b/a)y"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Pendientes ±b/a.",
+      "activa": true
+    },
+    {
+      "id": "mat-233",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En Ax² + Bxy + Cy² + Dx + Ey + F = 0, si A = C y B = 0 es: (Variante #8)",
+      "opciones": [
+        "Parábola",
+        "Circunferencia",
+        "Hipérbola",
+        "Recta"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Coeficientes cuadráticos iguales y sin término xy.",
+      "activa": true
+    },
+    {
+      "id": "mat-234",
+      "materia": "matematicas",
+      "tema": "Límites",
+      "subtema": "Evaluación y formas indeterminadas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula lim_{x→∞} (3x² + 2)/(6x² - 5). (Variante #8)",
+      "opciones": [
+        "0",
+        "1/2",
+        "2",
+        "∞"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Cociente de coeficientes principales: 3/6 = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-235",
+      "materia": "matematicas",
+      "tema": "La derivada",
+      "subtema": "Reglas de derivación",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Deriva f(x) = 3x² + 5x. (Variante #8)",
+      "opciones": [
+        "6x + 5",
+        "3x + 5",
+        "6x²",
+        "9x + 5"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "d/dx(3x²) = 6x y d/dx(5x) = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-236",
+      "materia": "matematicas",
+      "tema": "La integral",
+      "subtema": "Inmediatas y definidas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Calcula ∫ e^{4x} dx. (Variante #8)",
+      "opciones": [
+        "e^{4x} + C",
+        "4e^{4x} + C",
+        "(1/4)e^{4x} + C",
+        "e^x/4 + C"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "∫ e^{kx} dx = (1/k)e^{kx} + C.",
+      "activa": true
+    },
+    {
+      "id": "mat-237",
+      "materia": "matematicas",
+      "tema": "Operaciones con números reales, complejos y expresiones algebraicas",
+      "subtema": "Números reales y complejos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Calcula el resultado de (-3)² + | -7 | - 4. (Variante #9)",
+      "opciones": [
+        "2",
+        "12",
+        "16",
+        "20"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "(-3)² = 9, |-7| = 7; 9 + 7 - 4 = 12.",
+      "activa": true
+    },
+    {
+      "id": "mat-238",
+      "materia": "matematicas",
+      "tema": "Productos notables y factorización",
+      "subtema": "Factorización y binomios",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Factoriza x² - 49. (Variante #9)",
+      "opciones": [
+        "(x - 7)²",
+        "(x - 7)(x + 7)",
+        "(x - 49)(x + 1)",
+        "(x + 7)²"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "Diferencia de cuadrados: (x - a)(x + a).",
+      "activa": true
+    },
+    {
+      "id": "mat-239",
+      "materia": "matematicas",
+      "tema": "Ecuaciones",
+      "subtema": "Lineales y cuadráticas",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 3x - 9 = 12. (Variante #9)",
+      "opciones": [
+        "x = 1",
+        "x = 3",
+        "x = 7",
+        "x = 21"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "3x = 21 -> x = 7.",
+      "activa": true
+    },
+    {
+      "id": "mat-240",
+      "materia": "matematicas",
+      "tema": "Desigualdades",
+      "subtema": "Lineales e intervalos",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Resuelve 2x + 3 > 11. (Variante #9)",
+      "opciones": [
+        "x > 4",
+        "x < 4",
+        "x > 7",
+        "x ≥ 4"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "2x > 8 -> x > 4.",
+      "activa": true
+    },
+    {
+      "id": "mat-241",
+      "materia": "matematicas",
+      "tema": "Sistemas de ecuaciones",
+      "subtema": "2x2 y métodos",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "¿Cuántas soluciones tiene un sistema compatible indeterminado? (Variante #9)",
+      "opciones": [
+        "Ninguna",
+        "Una única",
+        "Infinitas",
+        "Dos"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Las rectas son coincidentes.",
+      "activa": true
+    },
+    {
+      "id": "mat-242",
+      "materia": "matematicas",
+      "tema": "Funciones algebraicas",
+      "subtema": "Dominio, rango y evaluación",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "Si f(x) = 2x + 3, ¿cuánto vale f(4)? (Variante #9)",
+      "opciones": [
+        "7",
+        "10",
+        "11",
+        "14"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "2(4) + 3 = 11.",
+      "activa": true
+    },
+    {
+      "id": "mat-243",
+      "materia": "matematicas",
+      "tema": "Trigonometría",
+      "subtema": "Razones e identidades",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Cuál es el valor exacto de cos(60°)? (Variante #9)",
+      "opciones": [
+        "√3/2",
+        "1/2",
+        "√2/2",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "cos(60°) = 1/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-244",
+      "materia": "matematicas",
+      "tema": "Funciones exponenciales y logarítmicas",
+      "subtema": "Leyes de exponentes y logaritmos",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Aplica propiedades: ln(a) - ln(b). (Variante #9)",
+      "opciones": [
+        "ln(a - b)",
+        "ln(a / b)",
+        "ln(ab)",
+        "ln(b / a)"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "El logaritmo de un cociente es la resta de logaritmos.",
+      "activa": true
+    },
+    {
+      "id": "mat-245",
+      "materia": "matematicas",
+      "tema": "Recta",
+      "subtema": "Pendiente y ecuación ordinaria",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "¿Qué pendiente es perpendicular a m = 2/3? (Variante #9)",
+      "opciones": [
+        "2/3",
+        "-2/3",
+        "-3/2",
+        "3/2"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "m₁ · m₂ = -1 -> m₂ = -3/2.",
+      "activa": true
+    },
+    {
+      "id": "mat-246",
+      "materia": "matematicas",
+      "tema": "Circunferencia",
+      "subtema": "Centro y radio",
+      "dificultad": "intermedio",
+      "eloMin": 1151,
+      "eloMax": 1450,
+      "tiempoSegundos": 55,
+      "pregunta": "Indica el centro de (x - 2)² + (y + 3)² = 9. (Variante #9)",
+      "opciones": [
+        "(2, -3)",
+        "(-2, 3)",
+        "(2, 3)",
+        "(-2, -3)"
+      ],
+      "respuestaCorrecta": 0,
+      "explicacion": "Se toma el signo opuesto dentro de los paréntesis.",
+      "activa": true
+    },
+    {
+      "id": "mat-247",
+      "materia": "matematicas",
+      "tema": "Parábola",
+      "subtema": "Vértice y parámetro p",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si la directriz es y = -3 y el vértice es (0, 0), ¿cuánto vale p? (Variante #9)",
+      "opciones": [
+        "-3",
+        "3",
+        "6",
+        "0"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "La directriz está a -p del vértice -> p = 3.",
+      "activa": true
+    },
+    {
+      "id": "mat-248",
+      "materia": "matematicas",
+      "tema": "Elipse",
+      "subtema": "Semiejes y excentricidad",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "En x²/25 + y²/9 = 1, ¿cuánto vale a? (Variante #9)",
+      "opciones": [
+        "25",
+        "9",
+        "5",
+        "3"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "a² = 25 -> a = 5.",
+      "activa": true
+    },
+    {
+      "id": "mat-249",
+      "materia": "matematicas",
+      "tema": "Hipérbola",
+      "subtema": "Asíntotas y forma canónica",
+      "dificultad": "basico",
+      "eloMin": 0,
+      "eloMax": 1150,
+      "tiempoSegundos": 45,
+      "pregunta": "¿Qué signo separa los términos en la ecuación canónica de la hipérbola? (Variante #9)",
+      "opciones": [
+        "Suma",
+        "Resta",
+        "Producto",
+        "Cociente"
+      ],
+      "respuestaCorrecta": 1,
+      "explicacion": "x²/a² - y²/b² = 1 (o invertido).",
+      "activa": true
+    },
+    {
+      "id": "mat-250",
+      "materia": "matematicas",
+      "tema": "Ecuación general de segundo grado",
+      "subtema": "Discriminante y cónicas",
+      "dificultad": "avanzado",
+      "eloMin": 1451,
+      "eloMax": 9999,
+      "tiempoSegundos": 65,
+      "pregunta": "Si B² - 4AC > 0, la ecuación representa: (Variante #9)",
+      "opciones": [
+        "Elipse",
+        "Circunferencia",
+        "Hipérbola",
+        "Punto"
+      ],
+      "respuestaCorrecta": 2,
+      "explicacion": "Discriminante positivo.",
+      "activa": true
+    }
+  ]
+}
