@@ -39,7 +39,7 @@
       <a href="perfil.html">👤 Mi perfil</a>
     </nav>
     <h1>🏆 Ranking general</h1>
-    <p class="sub">Los 50 jugadores con más Elo</p>
+    <p class="sub">Todos los alumnos registrados, ordenados por Elo</p>
     <ol id="lista"></ol>
     <p id="estado">Cargando ranking...</p>
   </main>
@@ -47,7 +47,7 @@
   <script type="module">
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const avatarFallback = (n) => `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(n || "P")}`;
 
@@ -102,21 +102,19 @@
         .then(m => m.liquidarPendientes(db, user.uid))
         .catch(err => console.warn("No se pudieron guardar duelos pendientes:", err));
 
-      const q = query(collection(db, "usuarios"), orderBy("eloGlobal", "desc"), limit(500));
-      parar = onSnapshot(q, (snap) => {
-        // Solo quienes ya jugaron (o cuyo Elo ya cambió)
+      parar = onSnapshot(collection(db, "usuarios"), (snap) => {
         const jugadores = snap.docs
           .map(d => ({ uid: d.id, ...d.data() }))
-          .filter(j => Number(j.partidasJugadas || 0) > 0 || Number(j.eloGlobal) !== 1000);
+          .sort((x, y) => Number(y.eloGlobal ?? 1000) - Number(x.eloGlobal ?? 1000)
+            || String(x.nombre || "").localeCompare(String(y.nombre || ""), "es"));
 
         const lista = document.getElementById("lista");
-        lista.replaceChildren(...jugadores.slice(0, 50).map((j, i) => crearFila(j, i + 1, user.uid)));
+        lista.replaceChildren(...jugadores.map((j, i) => crearFila(j, i + 1, user.uid)));
 
         const mio = jugadores.findIndex(j => j.uid === user.uid);
         document.getElementById("estado").textContent =
-          !jugadores.length ? "Todavía nadie ha jugado. ¡Sé el primero!"
-          : mio >= 50 ? `Tu puesto: ${mio + 1} de ${jugadores.length}`
-          : mio < 0 ? "Juega un duelo contra otra persona para aparecer aquí."
+          !jugadores.length ? "Todavía no hay alumnos registrados."
+          : mio >= 0 ? `Tu puesto: ${mio + 1} de ${jugadores.length}`
           : "";
       }, (err) => {
         console.warn(err);
