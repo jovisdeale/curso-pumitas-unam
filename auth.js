@@ -82,11 +82,16 @@ if (formLogin) {
     try {
       mostrarMensaje("Verificando...");
       const cred = await signInWithEmailAndPassword(auth, email, password);
-      const docSnap = await getDoc(doc(db, "usuarios", cred.user.uid));
 
-      if (docSnap.exists()) {
-        localStorage.setItem("pumitas_nombre", docSnap.data().nombre);
-        localStorage.setItem("pumitas_elo", docSnap.data().eloGlobal);
+      // Leemos el perfil aparte para que un error de Firestore no bloquee el login
+      try {
+        const docSnap = await getDoc(doc(db, "usuarios", cred.user.uid));
+        if (docSnap.exists()) {
+          localStorage.setItem("pumitas_nombre", docSnap.data().nombre);
+          localStorage.setItem("pumitas_elo", docSnap.data().eloGlobal);
+        }
+      } catch (fsError) {
+        console.warn("Error leyendo perfil en Firestore:", fsError);
       }
 
       mostrarMensaje("¡Bienvenido! Entrando...");
@@ -94,7 +99,16 @@ if (formLogin) {
         window.location.href = "curso.html";
       }, 600);
     } catch (error) {
-      mostrarMensaje("Correo o contraseña incorrectos.", true);
+      console.error("Error de login:", error.code, error.message);
+      if (
+        error.code === "auth/invalid-credential" ||
+        error.code === "auth/wrong-password" ||
+        error.code === "auth/user-not-found"
+      ) {
+        mostrarMensaje("Correo o contraseña incorrectos.", true);
+      } else {
+        mostrarMensaje("Error al entrar: " + error.code, true);
+      }
     }
   });
 }
