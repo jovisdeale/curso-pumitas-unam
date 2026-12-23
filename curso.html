@@ -1180,9 +1180,6 @@ body.dark-mode .paquete-sub {
   </button>
 
   <script>
-    if (!localStorage.getItem("pumitas_sesion_activa")) {
-  window.location.href = "login.html";
-}
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("pumitas_theme");
 
@@ -1753,6 +1750,24 @@ body.dark-mode .paquete-sub {
   renderPreguntaActual();
   iniciarCronometroExamen();
   </script>
+  <script type="module">
+  import { auth } from "./firebase-config.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  let yaVerifico = false;
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      localStorage.setItem("pumitas_sesion_activa", "1");
+      yaVerifico = true;
+      return;
+    }
+    setTimeout(() => {
+      if (!auth.currentUser && !localStorage.getItem("pumitas_sesion_activa") && !yaVerifico) {
+        window.location.href = "login.html";
+      }
+    }, 1200);
+  });
+</script>
 </body>
 </html>
 </body>

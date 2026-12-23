@@ -56,6 +56,10 @@ if (formRegistro) {
         creadoEn: serverTimestamp()
       });
 
+      localStorage.setItem("pumitas_nombre", nombre);
+      localStorage.setItem("pumitas_elo", "1000");
+      localStorage.setItem("pumitas_sesion_activa", "1");
+
       mostrarMensaje("¡Cuenta creada! Entrando al portal...");
       setTimeout(() => {
         window.location.href = "curso.html";
@@ -82,6 +86,9 @@ if (formLogin) {
     try {
       mostrarMensaje("Verificando...");
       const cred = await signInWithEmailAndPassword(auth, email, password);
+
+      // Marcamos sesión activa antes de leer Firestore para no bloquear el acceso
+      localStorage.setItem("pumitas_sesion_activa", "1");
 
       // Leemos el perfil aparte para que un error de Firestore no bloquee el login
       try {
@@ -120,6 +127,7 @@ if (btnLogout) {
     await signOut(auth);
     localStorage.removeItem("pumitas_nombre");
     localStorage.removeItem("pumitas_elo");
+    localStorage.removeItem("pumitas_sesion_activa");
     window.location.href = "login.html";
   });
 }
@@ -127,6 +135,7 @@ if (btnLogout) {
 // Comprobar sesión activa en consola
 onAuthStateChanged(auth, (user) => {
   if (user) {
+    localStorage.setItem("pumitas_sesion_activa", "1");
     console.log("Sesión activa:", user.email);
   }
 });
