@@ -557,6 +557,7 @@
       getDoc,
       getDocs,
       addDoc,
+      runTransaction,
       updateDoc,
       deleteDoc,
       query,
@@ -571,6 +572,8 @@
     let salaBuscandoId = null;
     let unsubRetos = null;
     let unsubSalaActiva = null;
+    let latidoId = null;
+    const SALA_VIGENTE_MS = 90000; // sin señal en este tiempo = sala abandonada
 
     function calcularTitulo(elo) {
       if (elo >= 2000) return "GP";
@@ -687,6 +690,8 @@
           toast.querySelector(".btn-accept").onclick = async () => {
             await updateDoc(doc(db, "retos", docSnap.id), {
               estado: "jugando",
+              retadoNombre: miPerfil.nombre || currentUser.email,
+              retadoElo: miPerfil.eloGlobal ?? 1000,
               iniciadoEn: serverTimestamp()
             });
             window.location.href = `duelo.html?id=${docSnap.id}`;
@@ -726,25 +731,42 @@
         collection(db, "retos"),
         where("estado", "==", "buscando"),
         where("materia", "==", materia),
-        limit(5)
+        where("preguntas", "==", preguntas),
+        limit(30)
       );
       const snap = await getDocs(q);
-      const salaDisponible = snap.docs.find(d => d.data().retadorUid !== currentUser.uid);
+      const salas = snap.docs.filter(d => {
+        const sala = d.data();
+        const latido = sala.latido?.toMillis?.() ?? 0;
+        return sala.retadorUid !== currentUser.uid && Date.now() - latido < SALA_VIGENTE_MS;
+      });
 
-      if (salaDisponible) {
-        await updateDoc(doc(db, "retos", salaDisponible.id), {
-          retadoUid: currentUser.uid,
-          retadoNombre: miPerfil.nombre,
-          estado: "jugando",
-          iniciadoEn: serverTimestamp()
+      for (const sala of salas) {
+        // Transacción: solo UNA persona puede ocupar la sala
+        const entre = await runTransaction(db, async (tx) => {
+          const ref = doc(db, "retos", sala.id);
+          const actual = await tx.get(ref);
+          if (!actual.exists() || actual.data().estado !== "buscando") return false;
+          tx.update(ref, {
+            retadoUid: currentUser.uid,
+            retadoNombre: miPerfil.nombre || currentUser.email,
+            retadoElo: miPerfil.eloGlobal ?? 1000,
+            estado: "jugando",
+            iniciadoEn: serverTimestamp()
+          });
+          return true;
         });
-        window.location.href = `duelo.html?id=${salaDisponible.id}`;
-        return;
+        if (entre) {
+          window.location.href = `duelo.html?id=${sala.id}`;
+          return;
+        }
       }
 
       const nuevoReto = await addDoc(collection(db, "retos"), {
         retadorUid: currentUser.uid,
-        retadorNombre: miPerfil.nombre,
+        retadorNombre: miPerfil.nombre || currentUser.email,
+        retadorElo: miPerfil.eloGlobal ?? 1000,
+        latido: serverTimestamp(),
         retadoUid: null,
         materia,
         preguntas,
@@ -755,9 +777,15 @@
       salaBuscandoId = nuevoReto.id;
       btnCancel.classList.remove("hidden");
       vigilarSala(salaBuscandoId);
+      clearInterval(latidoId);
+      latidoId = setInterval(() => {
+        updateDoc(doc(db, "retos", nuevoReto.id), { latido: serverTimestamp() })
+          .catch(err => console.warn("No se pudo mantener la sala:", err));
+      }, 10000);
     });
 
     document.getElementById("btnCancelarBusqueda").addEventListener("click", async () => {
+      clearInterval(latidoId);
       if (salaBuscandoId) {
         await deleteDoc(doc(db, "retos", salaBuscandoId));
         salaBuscandoId = null;
@@ -770,6 +798,8 @@
       document.getElementById("estadoSubtitulo").textContent = "Elige materia y duración, o reta a alguien de tu lista de amigos.";
     });
 
+    window.addEventListener("pagehide", () => clearInterval(latidoId));
+
     // Retar amigo
     document.getElementById("btnRetarAmigo").addEventListener("click", async () => {
       const retadoUid = document.getElementById("selAmigo").value;
@@ -780,6 +810,7 @@
       const nuevoReto = await addDoc(collection(db, "retos"), {
         retadorUid: currentUser.uid,
         retadorNombre: miPerfil.nombre,
+        retadorElo: miPerfil.eloGlobal ?? 1000,
         retadoUid,
         materia,
         preguntas,

@@ -886,6 +886,12 @@
             `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo · ${rival.terminado ? "Terminó" : "Jugando"}`;
         }
 
+        if (!p) {
+          const viejo = d.progreso?.retador || d.progreso?.retado;
+          document.getElementById("rivalMeta").textContent =
+            viejo ? "Usa una versión vieja: que recargue con Ctrl+F5" : "Aún no entra al duelo";
+        }
+
         pintarResultado1v1();
 
         // Espera a que el servidor confirme tu último punto antes de calcular el Elo
