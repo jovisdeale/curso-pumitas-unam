@@ -5,40 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Práctica · Arena Pumitas</title>
   <style>
+    :root { --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --azul:#0f3d68; --titulo:#0f3d68; --oro:#c59b27; --oro-suave:#fbf3dc; --border:rgba(0,0,0,.1); }
+    body.dark-mode { --bg:#0f1115; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --azul:#3b74ad; --titulo:#bcd8f5; --oro-suave:#332b14; --border:rgba(255,255,255,.12); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { color: #f8fafc; background: #00102e; min-height: 100vh; padding: 16px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); min-height: 100vh; padding: 16px; line-height: 1.5; }
     main { max-width: 720px; margin: 0 auto; }
-    nav { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
-    nav a, .boton, select, input {
-      background: var(--bg-input, #0d2d75); color: #f8fafc; border: 1px solid var(--border, #345);
-      border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 14px; text-decoration: none;
-    }
+    nav { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 18px; }
+    nav a, .boton, select, input { font: 600 14px inherit; font-family: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; text-decoration: none; }
     .boton { cursor: pointer; }
-    .boton.oro { background: var(--oro, #f2b705); color: #00102e; border: none; }
-    h1 { font-size: 30px; margin-bottom: 12px; } h2 { font-size: 24px; margin-bottom: 6px; }
-    .caja { background: var(--bg-card, #082463); border: 1px solid var(--border, #345); border-radius: 16px; padding: 18px; margin-bottom: 12px; }
-    .suave { color: var(--text-muted, #a9bbe6); font-size: 14px; line-height: 1.45; margin-bottom: 12px; }
-    .campos { display: flex; gap: 8px; flex-wrap: wrap; }
+    .boton.oro { background: var(--azul); border-color: var(--azul); color: #fff; }
+    h1 { font-size: 28px; color: var(--titulo); margin-bottom: 14px; }
+    h2 { font-size: 19px; color: var(--titulo); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    h3 { color: var(--titulo); margin-bottom: 8px; }
+    .ic { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--oro-suave); color: var(--oro); flex-shrink: 0; }
+    .caja { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.04); }
+    .suave { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .clock { font-size: 24px; font-variant-numeric: tabular-nums; }
+    .campos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .campos input { flex: 1; min-width: 250px; }
-    .pregunta { font-size: 19px; font-weight: 700; line-height: 1.45; margin: 12px 0; }
+    select { max-width: 100%; }
+    .pregunta { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
     .opciones { display: flex; flex-direction: column; gap: 8px; }
-    .opt-btn { text-align: left; color: #f8fafc; background: var(--bg-input, #0d2d75); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; }
-    .opt-btn.elegida { border-color: var(--oro, #f2b705); }
-    .opt-btn.ok { border-color: #22c55e; background: rgba(34,197,94,.22); }
-    .opt-btn.bad { border-color: #ef4444; background: rgba(239,68,68,.22); }
-    .barra { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .opt-btn { font-family: inherit; font-size: 15px; text-align: left; color: var(--text); background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 13px 14px; cursor: pointer; }
+    .opt-btn.elegida { border-color: var(--azul); background: rgba(59,116,173,.14); font-weight: 700; }
+    .opt-btn.ok { border-color: #16a34a; background: rgba(22,163,74,.16); }
+    .opt-btn.bad { border-color: #dc2626; background: rgba(220,38,38,.14); }
+    .barra { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 16px; }
+    .mapa button { font: 600 13px inherit; font-family: inherit; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; }
+    .mapa button.hecha { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .mapa button.actual { outline: 3px solid var(--oro); }
+    .contador { font-size: 34px; font-weight: 800; color: var(--oro); }
     table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
-    td { padding: 7px 0; border-bottom: 1px solid var(--border, #345); } td:last-child { text-align: right; font-weight: 800; }
+    td { padding: 8px 0; border-bottom: 1px solid var(--border); } td:last-child { text-align: right; font-weight: 800; }
+    .repaso article { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .mal { color: #dc2626; } .bien { color: #16a34a; } .why { color: var(--muted); margin-top: 6px; }
+    .reportar { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 12px 0 0; }
   </style>
-  <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
+  <script>
+    // Mismo modo claro u oscuro que se eligió en el curso
+    try { document.body.classList.toggle("dark-mode", localStorage.getItem("pumitas_theme") === "dark"); } catch {}
+  </script>
   <main>
     <nav>
+      <a href="curso.html">Curso</a>
       <a href="competitivo.html">Lobby</a>
       <a href="ranking.html">Ranking</a>
       <a href="perfil.html">Mi perfil</a>
       <a href="practica.html">Práctica</a>
+      <button type="button" class="boton" id="btnTema">Claro / oscuro</button>
     </nav>
     <div id="vista"><p class="suave">Cargando...</p></div>
   </main>
@@ -81,9 +98,17 @@
       b.onclick = accion;
       return b;
     }
-    function caja(titulo, texto) {
+    document.getElementById("btnTema").onclick = () => {
+      const oscuro = document.body.classList.toggle("dark-mode");
+      try { localStorage.setItem("pumitas_theme", oscuro ? "dark" : "light"); } catch {}
+    };
+
+    function caja(titulo, texto, icono) {
       const c = el("section", "caja");
-      c.append(el("h2", "", titulo), el("p", "suave", texto));
+      const h = el("h2");
+      if (icono) h.insertAdjacentHTML("beforeend", `<svg class="ic" aria-hidden="true"><use href="iconos.svg#${icono}"></use></svg>`);
+      h.append(el("span", "", titulo));
+      c.append(h, el("p", "suave", texto));
       return c;
     }
     function pintar(...hijos) {
@@ -102,10 +127,10 @@
     // ---------- MENÚ ----------
     async function menu() {
       await leerPerfil();
-      const diario = caja("Reto del día", "10 preguntas iguales para todos. Un solo intento y ranking diario.");
+      const diario = caja("Reto del día", "10 preguntas iguales para todos. Un solo intento y ranking diario.", "fuego");
       diario.append(boton(perfil.retoDia?.fecha === hoy() ? "Ver ranking de hoy" : "Jugar el reto", retoDelDia, "boton oro"));
 
-      const sim = caja("Simulacro completo", "120 preguntas y 3 horas. No cambia tu Elo.");
+      const sim = caja("Simulacro completo", "120 preguntas y 3 horas. No cambia tu Elo.", "literatura");
       const campos = el("div", "campos");
       const area = el("select");
       ["Área 1 · Físico-Matemáticas e Ingenierías", "Área 2 · Biológicas y de la Salud", "Área 3 · Ciencias Sociales", "Área 4 · Humanidades y Artes"]
@@ -118,14 +143,14 @@
       if (leerGuardado()) sim.append(boton("Continuar simulacro pendiente", () => simulacro(leerGuardado())));
 
       const n = (perfil.errores || []).length;
-      const err = caja("Mis errores", n ? `Tienes ${n} preguntas por dominar. Al acertarlas salen de la lista.` : "No tienes errores guardados.");
+      const err = caja("Mis errores", n ? `Tienes ${n} preguntas por dominar. Al acertarlas salen de la lista.` : "No tienes errores guardados.", "estrella");
       if (n) err.append(boton("Practicar", practicarErrores, "boton oro"));
 
-      const liga = caja("Liga semanal", "Calculando...");
+      const liga = caja("Liga semanal", "Calculando...", "trofeo");
       pintar(el("h1", "", "Práctica"), diario, sim, err, liga);
 
       actualizarLiga(db, uid).then((l) => {
-        liga.querySelector("h2").textContent = `Liga ${l.nombre}`;
+        liga.querySelector("h2 span").textContent = `Liga ${l.nombre}`;
         liga.querySelector("p").textContent =
           `Llevas ${l.puntos} puntos esta semana. Con ${PARA_SUBIR} subes; con menos de ${PARA_NO_BAJAR} bajas. ` +
           "Victoria 10, empate 5, derrota 2 y cada acierto del reto del día 1.";
@@ -310,16 +335,20 @@
             respuestas[i] === idx ? "opt-btn elegida" : "opt-btn"));
         });
         const ir = (n) => { estado.i = Math.max(0, Math.min(preguntas.length - 1, n)); guardar(estado); mostrar(); };
-        const salto = el("select");
-        preguntas.forEach((_, n) => salto.add(new Option(`${n + 1}${respuestas[n] === undefined ? " · sin contestar" : ""}`, n, false, n === i)));
-        salto.onchange = () => ir(Number(salto.value));
         const barra = el("div", "barra");
-        barra.append(boton("Anterior", () => ir(i - 1)), salto, boton("Siguiente", () => ir(i + 1)),
+        barra.append(boton("Anterior", () => ir(i - 1)), boton("Siguiente", () => ir(i + 1)),
           boton("Entregar examen", () => {
             const faltan = preguntas.length - Object.keys(respuestas).length;
             if (confirm(faltan ? `Te faltan ${faltan}. ¿Entregar de todos modos?` : "¿Entregar examen?")) terminar();
           }, "boton oro"));
-        cuerpo.replaceChildren(el("p", "pregunta", p.q), opciones, barra, botonReporte(db, uid, p));
+        const mapa = el("div", "mapa");
+        preguntas.forEach((_, n) => {
+          const clases = [respuestas[n] !== undefined && "hecha", n === i && "actual"].filter(Boolean).join(" ");
+          const b = boton(String(n + 1), () => ir(n), clases);
+          b.setAttribute("aria-label", `Pregunta ${n + 1}${respuestas[n] === undefined ? ", sin contestar" : ""}`);
+          mapa.append(b);
+        });
+        cuerpo.replaceChildren(el("p", "pregunta", p.q), opciones, barra, mapa, botonReporte(db, uid, p));
       };
       mostrar();
       marcar();
@@ -328,6 +357,19 @@
 
     async function calificar({ preguntas, respuestas, meta }) {
       guardar(null);
+      const hechas = preguntas.filter((p, i) => respuestas[i] === p.ans).length;
+      try {
+        const agenda = JSON.parse(localStorage.getItem("pumitas_simulacros_v1") || "[]");
+        const ahora = new Date();
+        agenda.push({
+          id: `sim-${ahora.getTime()}`,
+          nombre: `Simulacro resuelto (${preguntas.length} reactivos)`,
+          fecha: hoy(ahora),
+          hora: ahora.toTimeString().slice(0, 5),
+          resultado: `${hechas}/${preguntas.length}`
+        });
+        localStorage.setItem("pumitas_simulacros_v1", JSON.stringify(agenda));
+      } catch {}
       const porMateria = {};
       const fallos = [];
       let aciertos = 0;
