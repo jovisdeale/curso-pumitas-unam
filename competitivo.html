@@ -423,6 +423,7 @@
       <nav class="nav-list">
         <a class="nav-item active" href="competitivo.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#lobby"></use></svg> Lobby</a>
         <a class="nav-item" href="ranking.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ranking</a>
+        <a class="nav-item" href="practica.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#estrella"></use></svg> Práctica</a>
         <a class="nav-item" href="curso.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#literatura"></use></svg> Volver al curso</a>
         <a class="nav-item" href="perfil.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#usuario"></use></svg> Mi perfil</a>
       </nav>
@@ -471,8 +472,8 @@
       </div>
 
       <div class="meta-chips">
-        <span id="chipMateria" class="chip">Materia: Matemáticas</span>
-        <span id="chipDuracion" class="chip">5 preguntas</span>
+        <span id="chipMateria" class="chip">Materia: Mixto (simulacro)</span>
+        <span id="chipDuracion" class="chip">10 preguntas</span>
         <span id="chipModo" class="chip">Modo: Matchmaking</span>
       </div>
     </section>
@@ -499,6 +500,7 @@
       <div>
         <label class="field-label" for="selMateria">Materia</label>
         <select id="selMateria">
+  <option value="mixto" selected>Mixto (simulacro)</option>
   <option value="biologia">Biología</option>
   <option value="espanol">Español</option>
   <option value="filosofia">Filosofía</option>
@@ -516,7 +518,7 @@
         <label class="field-label" for="selDuracion">Duración</label>
         <select id="selDuracion">
           <option value="5">Estándar (5 preguntas)</option>
-          <option value="10">Larga (10 preguntas)</option>
+          <option value="10" selected>Larga (10 preguntas)</option>
         </select>
       </div>
 
@@ -525,6 +527,7 @@
       <button id="btnIrAmigos" class="btn-secondary"><svg class="ic" aria-hidden="true"><use href="iconos.svg#amigos"></use></svg> Retar amigo</button>
       <button id="btnIrBots" class="btn-secondary"><svg class="ic" aria-hidden="true"><use href="iconos.svg#bot"></use></svg> Jugar vs. Bot</button>
       <a class="btn-secondary" href="ranking.html" style="display:block;text-align:center;text-decoration:none;"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ver ranking</a>
+      <a class="btn-secondary" href="practica.html" style="display:block;text-align:center;text-decoration:none;">Reto del día y práctica</a>
     </div>
 
     <!-- TAB: AMIGOS -->

@@ -409,6 +409,7 @@
   <div class="container">
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:12px;">
       <a class="btn" href="ranking.html" style="text-decoration:none;"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ranking</a>
+      <a class="btn" href="practica.html" style="text-decoration:none;">Práctica</a>
       <a class="btn" href="curso.html" style="text-decoration:none;">Volver al curso</a>
       <button class="btn" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
     </div>
@@ -557,8 +558,8 @@
           <div class="side-item">
             <div class="side-icon"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg></div>
             <div>
-              <div class="side-title">Liga Wood</div>
-              <div class="side-sub">Compite para subir de división</div>
+              <div class="side-title" id="ligaNombre">Liga Wood</div>
+              <div class="side-sub" id="ligaDetalle">Compite para subir de división</div>
             </div>
           </div>
         </div>
@@ -637,7 +638,7 @@
     <div class="modal">
       <h3 id="tituloModalReto">Retar a amigo</h3>
       <div class="field">
-        <label>Elige materia (10 materias UNAM)</label>
+        <label>Elige materia o simulacro mixto</label>
         <select id="selectMateriaReto" style="width:100%;padding:10px;border-radius:7px;background:#0a0f1d;color:#f8fafc;border:1px solid rgba(148,163,184,0.24);"></select>
       </div>
       <div class="modal-actions">
@@ -677,6 +678,7 @@
     const btnGuardar = document.getElementById("btnGuardarPerfil");
 
     const CATALOGO_MATERIAS = {
+      mixto: "Mixto",
       espanol: "Español",
       matematicas: "Matemáticas",
       fisica: "Física",
@@ -770,7 +772,7 @@
     // Poblar selector de 10 materias para retos
     const selectMateriaReto = document.getElementById("selectMateriaReto");
     [
-      "espanol", "matematicas", "fisica", "quimica", "biologia",
+      "mixto", "espanol", "matematicas", "fisica", "quimica", "biologia",
       "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
     ].forEach((key) => {
       const opt = document.createElement("option");
@@ -809,7 +811,7 @@
       }
 
       const todasLasClaves = [
-        "espanol", "matematicas", "fisica", "quimica", "biologia",
+        "mixto", "espanol", "matematicas", "fisica", "quimica", "biologia",
         "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
       ];
       for (const key of todasLasClaves) {
@@ -899,7 +901,7 @@
       if (!cont) return;
 
       const claves = [
-        "espanol", "matematicas", "fisica", "quimica", "biologia",
+        "mixto", "espanol", "matematicas", "fisica", "quimica", "biologia",
         "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"
       ];
 
@@ -1070,7 +1072,7 @@
         retadoUid: amigoRetoActual.uid,
         retadoNombre: amigoRetoActual.nombre,
         materia,
-        preguntas: 5,
+        preguntas: materia === "mixto" ? 10 : 5,
         retadorElo: currentData?.eloGlobal ?? 1000,
         estado: "pendiente",
         retadorActivo: true,
@@ -1333,6 +1335,13 @@
       const mats = perfilData.eloPorMateria || {};
       renderStatsRecientes(perfilData);
       renderPremium(perfilData);
+      import("./extras.js").then(async (x) => {
+        const liga = objetivoUid === currentUser.uid
+          ? await x.actualizarLiga(db, currentUser.uid)
+          : { nombre: x.DIVISIONES[perfilData.liga?.division || 0], puntos: x.puntosSemana(perfilData, x.lunesDe()) };
+        document.getElementById("ligaNombre").textContent = `Liga ${liga.nombre}`;
+        document.getElementById("ligaDetalle").textContent = `${liga.puntos} puntos esta semana`;
+      }).catch(err => console.warn("No se pudo cargar la liga:", err));
       document.getElementById("perfilProgreso").innerHTML = htmlProgreso(Number(perfilData.eloGlobal ?? 1000));
       renderHistorialBatallas(perfilData);
       renderEstadisticasMaterias(mats);

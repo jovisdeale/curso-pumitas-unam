@@ -223,6 +223,7 @@
       <div id="vistaJuego">
         <p id="txtPregunta" class="pregunta">Cargando reactivos...</p>
         <div id="boxOpciones" class="opciones" style="margin-top:16px;"></div>
+        <div id="boxReporte"></div>
       </div>
 
       <div id="vistaResultado" class="hidden" style="text-align:center; display:flex; flex-direction:column; gap:12px;">
@@ -230,6 +231,7 @@
         <p id="resDetalle" style="color:var(--text-muted);"></p>
         <p id="resElo" style="font-weight:800; color:#ffd45c;"></p>
         <div id="resProgreso" class="progreso"></div>
+        <div id="resMaterias" class="progreso hidden"></div>
         <div id="resRepaso" class="repaso hidden"></div>
       </div>
 
@@ -512,6 +514,7 @@
     }
 
     async function seleccionarPreguntas(materia, total, seedStr, eloObjetivo = 1000, usarHistorial = true) {
+      if (normalizarClave(materia) === "mixto") return seleccionarMixto(total, seedStr, eloObjetivo, usarHistorial);
       const pool = await obtenerPoolMateria(materia, eloObjetivo);
       if (!pool.length) return [];
 
@@ -539,6 +542,43 @@
       const elegidas = [...tierNoVistas, ...tierVistas, ...resto].slice(0, Math.min(total, pool.length));
       guardarHistorialVistas(materiaKey, elegidas.map(p => p.id));
       return elegidas.map(p => revolverOpciones(p, seedStr));
+    }
+
+    const NOMBRES_MATERIA = {
+      matematicas: "Matemáticas", espanol: "Español", fisica: "Física", literatura: "Literatura",
+      geografia: "Geografía", biologia: "Biología", quimica: "Química", filosofia: "Filosofía",
+      historia_universal: "Historia Universal", historia_mexico: "Historia de México"
+    };
+
+    // Simulacro: más Matemáticas y Español, y el resto repartido al azar
+    async function seleccionarMixto(total, seedStr, eloObjetivo, usarHistorial) {
+      const rand = rngFromSeed(`${seedStr}_mixto`);
+      const barajar = (a) => {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      const fijas = total >= 10 ? 2 : 1;
+      const otras = barajar(Object.keys(NOMBRES_MATERIA).filter(m => m !== "matematicas" && m !== "espanol"));
+      const turnos = [...Array(fijas).fill("matematicas"), ...Array(fijas).fill("espanol"), ...otras];
+      // Si alguna materia no tiene preguntas, se completa con las demás
+      turnos.push("matematicas", "espanol", ...otras, ...otras);
+
+      const bolsas = {};
+      const usadas = new Set();
+      const elegidas = [];
+      for (const materia of turnos) {
+        if (elegidas.length >= total) break;
+        bolsas[materia] ??= await seleccionarPreguntas(materia, total, `${seedStr}_${materia}`, eloObjetivo, usarHistorial);
+        const p = bolsas[materia].find(x => !usadas.has(x.q));
+        if (!p) continue;
+        usadas.add(p.q);
+        elegidas.push({ ...p, materia: NOMBRES_MATERIA[materia] });
+      }
+      return barajar(elegidas);
     }
 
     // Cambia el orden de las respuestas; con la misma semilla ambos ven lo mismo
@@ -628,6 +668,30 @@
     }
 
     const errores = [];
+    const porMateria = {};
+    let extras = null;
+    let erroresGuardados = false;
+    const extrasListos = import("./extras.js").then(m => (extras = m)).catch(err => console.warn(err));
+
+    function materiaDe(item) {
+      if (item.materia) return item.materia;
+      const clave = normalizarClave(retoId ? materiaDuelo : params.get("materia") || "matematicas");
+      return NOMBRES_MATERIA[clave] || clave;
+    }
+
+    function pintarMaterias() {
+      const filas = Object.entries(porMateria);
+      if (filas.length < 2) return;
+      const caja = document.getElementById("resMaterias");
+      filas.sort((a, b) => a[1].bien / a[1].total - b[1].bien / b[1].total);
+      const [peor, m] = filas[0];
+      caja.classList.remove("hidden");
+      caja.replaceChildren(
+        crearTexto("strong", "Resultado por materia"),
+        ...filas.map(([nombre, r]) => crearTexto("div", `${nombre}: ${r.bien}/${r.total}`)),
+        ...(m.bien < m.total ? [crearTexto("div", `Te conviene repasar ${peor}.`)] : [])
+      );
+    }
     let tiempoTotal = 0;
     let festejado = false;
 
@@ -638,7 +702,14 @@
       return el;
     }
 
-    function pintarRepaso() {
+    async function pintarRepaso() {
+      pintarMaterias();
+      await extrasListos;
+      if (extras && errores.length && !erroresGuardados) {
+        erroresGuardados = true;
+        extras.actualizarErrores(db, currentUser.uid, errores)
+          .catch(err => console.warn("No se guardaron los errores:", err));
+      }
       const caja = document.getElementById("resRepaso");
       if (!errores.length) return;
       caja.classList.remove("hidden");
@@ -650,6 +721,7 @@
           crearTexto("div", `Correcta: ${e.correcta}`, "bien")
         );
         if (e.explicacion) art.append(crearTexto("div", e.explicacion, "why"));
+        if (extras) art.append(extras.botonReporte(db, currentUser.uid, e));
         return art;
       }));
     }
@@ -709,11 +781,14 @@
       respondiendo = false;
       const item = preguntas[indice];
       document.getElementById("txtPregunta").textContent = item.q;
+      if (item.materia) document.getElementById("lblMateria").textContent = `Mixto · ${item.materia}`;
       document.getElementById("lblEstado").textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
       document.getElementById("yoProg").textContent = `${indice}/${preguntas.length}`;
 
       const box = document.getElementById("boxOpciones");
       box.innerHTML = "";
+      if (extras) document.getElementById("boxReporte").replaceChildren(
+        extras.botonReporte(db, currentUser.uid, { ...item, materia: materiaDe(item) }));
       item.opts.forEach((texto, idx) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
@@ -732,10 +807,13 @@
       botones.forEach(b => (b.disabled = true));
 
       const correcta = idx === item.ans;
+      const resumen = (porMateria[materiaDe(item)] ||= { bien: 0, total: 0 });
+      resumen.total += 1;
+      if (correcta) resumen.bien += 1;
       btnClicked.classList.add(correcta ? "ok" : "bad");
       if (!correcta) {
         botones[item.ans]?.classList.add("ok");
-        errores.push({ q: item.q, tuya: item.opts[idx], correcta: item.opts[item.ans], explicacion: item.explicacion });
+        errores.push({ q: item.q, opts: item.opts, ans: item.ans, materia: materiaDe(item), tuya: item.opts[idx], correcta: item.opts[item.ans], explicacion: item.explicacion });
       }
 
       if (correcta) {
@@ -1003,8 +1081,8 @@
       document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
-        ? "Sincronización en vivo (respaldo local de preguntas) · v7"
-        : `Sincronización en vivo · Banco: ${fuenteBanco} · v7`;
+        ? "Sincronización en vivo (respaldo local de preguntas) · v9"
+        : `Sincronización en vivo · Banco: ${fuenteBanco} · v9`;
 
       // Si recargaste la página, recupera tu avance en lugar de reiniciarlo
       const previo = reto.progreso?.[uid];

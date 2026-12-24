@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica · Arena Pumitas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { color: #f8fafc; background: #00102e; min-height: 100vh; padding: 16px; }
+    main { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+    nav a, .boton, select, input {
+      background: var(--bg-input, #0d2d75); color: #f8fafc; border: 1px solid var(--border, #345);
+      border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 14px; text-decoration: none;
+    }
+    .boton { cursor: pointer; }
+    .boton.oro { background: var(--oro, #f2b705); color: #00102e; border: none; }
+    h1 { font-size: 30px; margin-bottom: 12px; } h2 { font-size: 24px; margin-bottom: 6px; }
+    .caja { background: var(--bg-card, #082463); border: 1px solid var(--border, #345); border-radius: 16px; padding: 18px; margin-bottom: 12px; }
+    .suave { color: var(--text-muted, #a9bbe6); font-size: 14px; line-height: 1.45; margin-bottom: 12px; }
+    .campos { display: flex; gap: 8px; flex-wrap: wrap; }
+    .campos input { flex: 1; min-width: 250px; }
+    .pregunta { font-size: 19px; font-weight: 700; line-height: 1.45; margin: 12px 0; }
+    .opciones { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; color: #f8fafc; background: var(--bg-input, #0d2d75); border: 2px solid transparent; border-radius: 12px; padding: 14px; cursor: pointer; }
+    .opt-btn.elegida { border-color: var(--oro, #f2b705); }
+    .opt-btn.ok { border-color: #22c55e; background: rgba(34,197,94,.22); }
+    .opt-btn.bad { border-color: #ef4444; background: rgba(239,68,68,.22); }
+    .barra { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    td { padding: 7px 0; border-bottom: 1px solid var(--border, #345); } td:last-child { text-align: right; font-weight: 800; }
+  </style>
+  <link rel="stylesheet" href="tema.css" />
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="competitivo.html">Lobby</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="perfil.html">Mi perfil</a>
+      <a href="practica.html">Práctica</a>
+    </nav>
+    <div id="vista"><p class="suave">Cargando...</p></div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { collection, doc, getDoc, updateDoc, query, where, onSnapshot }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { seleccionarPreguntas } from "./preguntas.js";
+    import { hoy, actualizarErrores, actualizarLiga, botonReporte, PARA_SUBIR, PARA_NO_BAJAR } from "./extras.js";
+
+    const MATERIAS = ["espanol", "matematicas", "fisica", "quimica", "biologia",
+      "historia_universal", "historia_mexico", "literatura", "geografia", "filosofia"];
+    const NOMBRES = ["Español", "Matemáticas", "Física", "Química", "Biología",
+      "Historia Universal", "Historia de México", "Literatura", "Geografía", "Filosofía"];
+    // Reparto aproximado de 120 reactivos por área, en el mismo orden que MATERIAS
+    const AREAS = {
+      1: [18, 26, 16, 10, 10, 10, 10, 10, 10, 0],
+      2: [18, 24, 12, 13, 13, 10, 10, 10, 10, 0],
+      3: [18, 24, 10, 10, 10, 14, 14, 10, 10, 0],
+      4: [18, 22, 10, 10, 10, 10, 10, 10, 10, 10]
+    };
+
+    const vista = document.getElementById("vista");
+    let uid = null;
+    let perfil = {};
+    let reloj = null;
+    let pararRanking = null;
+
+    function el(etiqueta, clase, texto) {
+      const e = document.createElement(etiqueta);
+      if (clase) e.className = clase;
+      if (texto !== undefined) e.textContent = texto;
+      return e;
+    }
+    function boton(texto, accion, clase = "boton") {
+      const b = el("button", clase, texto);
+      b.type = "button";
+      b.onclick = accion;
+      return b;
+    }
+    function caja(titulo, texto) {
+      const c = el("section", "caja");
+      c.append(el("h2", "", titulo), el("p", "suave", texto));
+      return c;
+    }
+    function pintar(...hijos) {
+      clearInterval(reloj);
+      if (pararRanking) { pararRanking(); pararRanking = null; }
+      vista.replaceChildren(...hijos);
+      window.scrollTo(0, 0);
+    }
+    const tiempo = (s) => `${Math.floor(s / 3600) ? Math.floor(s / 3600) + ":" : ""}${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    const avisar = (err) => { console.warn(err); alert("No se pudo guardar: " + (err.message || err)); };
+
+    async function leerPerfil() {
+      perfil = (await getDoc(doc(db, "usuarios", uid))).data() || {};
+    }
+
+    // ---------- MENÚ ----------
+    async function menu() {
+      await leerPerfil();
+      const diario = caja("Reto del día", "10 preguntas iguales para todos. Un solo intento y ranking diario.");
+      diario.append(boton(perfil.retoDia?.fecha === hoy() ? "Ver ranking de hoy" : "Jugar el reto", retoDelDia, "boton oro"));
+
+      const sim = caja("Simulacro completo", "120 preguntas y 3 horas. No cambia tu Elo.");
+      const campos = el("div", "campos");
+      const area = el("select");
+      ["Área 1 · Físico-Matemáticas e Ingenierías", "Área 2 · Biológicas y de la Salud", "Área 3 · Ciencias Sociales", "Área 4 · Humanidades y Artes"]
+        .forEach((t, i) => area.add(new Option(t, i + 1)));
+      const meta = el("input");
+      meta.type = "number"; meta.min = 1; meta.max = 120;
+      meta.placeholder = "Aciertos que pide tu carrera";
+      campos.append(area, meta, boton("Empezar", () => nuevoSimulacro(area.value, Number(meta.value) || 0), "boton oro"));
+      sim.append(campos);
+      if (leerGuardado()) sim.append(boton("Continuar simulacro pendiente", () => simulacro(leerGuardado())));
+
+      const n = (perfil.errores || []).length;
+      const err = caja("Mis errores", n ? `Tienes ${n} preguntas por dominar. Al acertarlas salen de la lista.` : "No tienes errores guardados.");
+      if (n) err.append(boton("Practicar", practicarErrores, "boton oro"));
+
+      const liga = caja("Liga semanal", "Calculando...");
+      pintar(el("h1", "", "Práctica"), diario, sim, err, liga);
+
+      actualizarLiga(db, uid).then((l) => {
+        liga.querySelector("h2").textContent = `Liga ${l.nombre}`;
+        liga.querySelector("p").textContent =
+          `Llevas ${l.puntos} puntos esta semana. Con ${PARA_SUBIR} subes; con menos de ${PARA_NO_BAJAR} bajas. ` +
+          "Victoria 10, empate 5, derrota 2 y cada acierto del reto del día 1.";
+      }).catch((e) => { console.warn(e); liga.querySelector("p").textContent = "No se pudo cargar tu liga."; });
+    }
+
+    // ---------- PREGUNTAS CON RESPUESTA INMEDIATA ----------
+    function jugar(titulo, preguntas, { segundos = 0, alResponder, alTerminar }) {
+      let i = 0, aciertos = 0, terminado = false;
+      const inicio = Date.now();
+      const cab = el("p", "suave");
+      const crono = el("h2", "clock");
+      const cuerpo = el("section", "caja");
+      pintar(el("h1", "", titulo), cab, crono, cuerpo);
+
+      const acabar = () => {
+        if (terminado) return;
+        terminado = true;
+        clearInterval(reloj);
+        alTerminar(aciertos, Math.round((Date.now() - inicio) / 1000));
+      };
+      if (segundos) {
+        const marcar = () => {
+          const quedan = segundos - Math.round((Date.now() - inicio) / 1000);
+          crono.textContent = tiempo(Math.max(0, quedan));
+          if (quedan <= 0) acabar();
+        };
+        marcar();
+        reloj = setInterval(marcar, 1000);
+      }
+
+      const mostrar = () => {
+        const p = preguntas[i];
+        cab.textContent = `Pregunta ${i + 1} de ${preguntas.length}${p.materia ? " · " + p.materia : ""}`;
+        const opciones = el("div", "opciones");
+        p.opts.forEach((texto, idx) => {
+          const b = boton(texto, () => {
+            const botones = [...opciones.children];
+            botones.forEach(x => (x.disabled = true));
+            const bien = idx === p.ans;
+            if (bien) aciertos++;
+            b.classList.add(bien ? "ok" : "bad");
+            botones[p.ans].classList.add("ok");
+            alResponder?.(p, bien);
+            if (p.explicacion) cuerpo.append(el("p", "suave", p.explicacion));
+            cuerpo.append(boton(i + 1 < preguntas.length ? "Siguiente" : "Terminar", () => {
+              i++;
+              if (i < preguntas.length) mostrar(); else acabar();
+            }, "boton oro"));
+          }, "opt-btn");
+          opciones.append(b);
+        });
+        cuerpo.replaceChildren(el("p", "pregunta", p.q), opciones, botonReporte(db, uid, p));
+      };
+      mostrar();
+    }
+
+    // ---------- RETO DEL DÍA ----------
+    async function retoDelDia() {
+      await leerPerfil();
+      const fecha = hoy();
+      if (perfil.retoDia?.fecha === fecha) return rankingDelDia(fecha);
+      pintar(el("p", "suave", "Preparando el reto..."));
+
+      const preguntas = await seleccionarPreguntas("mixto", 10, `diario_${fecha}`, 1000, false);
+      if (!preguntas.length) return pintar(caja("Sin preguntas", "No se pudo cargar el banco."));
+
+      // Se marca al empezar para que solo haya un intento
+      const ref = doc(db, "usuarios", uid);
+      try {
+        await updateDoc(ref, { retoDia: { fecha, aciertos: 0, segundos: 300 } });
+      } catch (e) { avisar(e); return menu(); }
+
+      const fallos = [];
+      jugar("Reto del día", preguntas, {
+        segundos: 300,
+        alResponder: (p, bien) => { if (!bien) fallos.push(p); },
+        alTerminar: async (aciertos, segundos) => {
+          try {
+            await updateDoc(ref, {
+              retoDia: { fecha, aciertos, segundos },
+              diasReto: [{ fecha, aciertos }, ...(perfil.diasReto || []).filter(r => r.fecha !== fecha)].slice(0, 14)
+            });
+            await actualizarErrores(db, uid, fallos);
+          } catch (e) { avisar(e); }
+          rankingDelDia(fecha);
+        }
+      });
+    }
+
+    function rankingDelDia(fecha) {
+      const c = caja("Ranking de hoy", "Gana quien tenga más aciertos; el tiempo desempata.");
+      const tabla = el("table");
+      c.append(tabla, boton("Volver", menu));
+      pintar(c);
+      pararRanking = onSnapshot(query(collection(db, "usuarios"), where("retoDia.fecha", "==", fecha)), (snap) => {
+        const filas = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => b.retoDia.aciertos - a.retoDia.aciertos || a.retoDia.segundos - b.retoDia.segundos);
+        tabla.replaceChildren(...filas.map((u, i) => {
+          const tr = el("tr");
+          tr.append(
+            el("td", "", `${i + 1}. ${u.nombre || "Alumno"}${u.id === uid ? " (tú)" : ""}`),
+            el("td", "", `${u.retoDia.aciertos}/10 · ${tiempo(u.retoDia.segundos)}`)
+          );
+          return tr;
+        }));
+      }, (e) => tabla.replaceChildren(el("tr", "", `No se pudo cargar: ${e.message}`)));
+    }
+
+    // ---------- MIS ERRORES ----------
+    async function practicarErrores() {
+      await leerPerfil();
+      const lista = (perfil.errores || []).slice(0, 20);
+      if (!lista.length) return menu();
+      jugar("Mis errores", lista, {
+        alResponder: (p, bien) => { if (bien) actualizarErrores(db, uid, [], [p.q]).catch(avisar); },
+        alTerminar: (aciertos) => {
+          const c = caja("Práctica terminada", `Dominaste ${aciertos} de ${lista.length} preguntas.`);
+          c.append(boton("Volver", menu, "boton oro"));
+          pintar(c);
+        }
+      });
+    }
+
+    // ---------- SIMULACRO ----------
+    const CLAVE = () => `pumitas_simulacro_${uid}`;
+    function leerGuardado() {
+      try { return JSON.parse(localStorage.getItem(CLAVE()) || "null"); } catch { return null; }
+    }
+    function guardar(estado) {
+      try {
+        if (estado) localStorage.setItem(CLAVE(), JSON.stringify(estado));
+        else localStorage.removeItem(CLAVE());
+      } catch {}
+    }
+
+    async function nuevoSimulacro(area, meta) {
+      if (leerGuardado() && !confirm("Tienes un simulacro pendiente. ¿Descartarlo?")) return;
+      pintar(el("p", "suave", "Armando tu examen..."));
+      const semilla = `sim_${uid}_${Date.now()}`;
+      const preguntas = [];
+      const usadas = new Set();
+      for (let m = 0; m < MATERIAS.length; m++) {
+        const cuantas = AREAS[area][m];
+        if (!cuantas) continue;
+        const bolsa = await seleccionarPreguntas(MATERIAS[m], cuantas, `${semilla}_${m}`, 1250, true);
+        for (const p of bolsa) {
+          if (usadas.has(p.q)) continue;
+          usadas.add(p.q);
+          preguntas.push({ ...p, materia: NOMBRES[m] });
+        }
+      }
+      if (!preguntas.length) return pintar(caja("Sin preguntas", "No se pudo cargar el banco."));
+      if (preguntas.length < 120 && !confirm(`Tu banco solo alcanzó para ${preguntas.length} de 120 preguntas. ¿Empezar así?`)) return menu();
+      const estado = { meta, preguntas, respuestas: {}, i: 0, fin: Date.now() + 3 * 3600 * 1000 };
+      guardar(estado);
+      simulacro(estado);
+    }
+
+    function simulacro(estado) {
+      const { preguntas, respuestas } = estado;
+      const crono = el("h2", "clock");
+      const cab = el("p", "suave");
+      const cuerpo = el("section", "caja");
+      pintar(el("h1", "", "Simulacro"), crono, cab, cuerpo);
+
+      let cerrado = false;
+      const terminar = () => { if (!cerrado) { cerrado = true; calificar(estado); } };
+      const marcar = () => {
+        const quedan = Math.round((estado.fin - Date.now()) / 1000);
+        crono.textContent = tiempo(Math.max(0, quedan));
+        if (quedan <= 0) terminar();
+      };
+
+      const mostrar = () => {
+        const i = estado.i;
+        const p = preguntas[i];
+        cab.textContent = `Pregunta ${i + 1} de ${preguntas.length} · ${p.materia} · ${Object.keys(respuestas).length} contestadas`;
+        const opciones = el("div", "opciones");
+        p.opts.forEach((texto, idx) => {
+          opciones.append(boton(texto, () => { respuestas[i] = idx; guardar(estado); mostrar(); },
+            respuestas[i] === idx ? "opt-btn elegida" : "opt-btn"));
+        });
+        const ir = (n) => { estado.i = Math.max(0, Math.min(preguntas.length - 1, n)); guardar(estado); mostrar(); };
+        const salto = el("select");
+        preguntas.forEach((_, n) => salto.add(new Option(`${n + 1}${respuestas[n] === undefined ? " · sin contestar" : ""}`, n, false, n === i)));
+        salto.onchange = () => ir(Number(salto.value));
+        const barra = el("div", "barra");
+        barra.append(boton("Anterior", () => ir(i - 1)), salto, boton("Siguiente", () => ir(i + 1)),
+          boton("Entregar examen", () => {
+            const faltan = preguntas.length - Object.keys(respuestas).length;
+            if (confirm(faltan ? `Te faltan ${faltan}. ¿Entregar de todos modos?` : "¿Entregar examen?")) terminar();
+          }, "boton oro"));
+        cuerpo.replaceChildren(el("p", "pregunta", p.q), opciones, barra, botonReporte(db, uid, p));
+      };
+      mostrar();
+      marcar();
+      if (!cerrado) reloj = setInterval(marcar, 1000);
+    }
+
+    async function calificar({ preguntas, respuestas, meta }) {
+      guardar(null);
+      const porMateria = {};
+      const fallos = [];
+      let aciertos = 0;
+      preguntas.forEach((p, i) => {
+        const m = (porMateria[p.materia] ||= { bien: 0, total: 0 });
+        m.total++;
+        if (respuestas[i] === p.ans) { m.bien++; aciertos++; }
+        else fallos.push({ ...p, tuya: p.opts[respuestas[i]] ?? "Sin contestar" });
+      });
+
+      const comparacion = !meta ? "" : aciertos >= meta
+        ? ` Superaste tu meta de ${meta}.` : ` Te faltaron ${meta - aciertos} para tu meta de ${meta}.`;
+      const c = caja(`${aciertos} de ${preguntas.length} aciertos`, `Resultado del simulacro.${comparacion}`);
+      const tabla = el("table");
+      Object.entries(porMateria)
+        .sort((a, b) => a[1].bien / a[1].total - b[1].bien / b[1].total)
+        .forEach(([nombre, m]) => {
+          const tr = el("tr");
+          tr.append(el("td", "", nombre), el("td", "", `${m.bien}/${m.total}`));
+          tabla.append(tr);
+        });
+      c.append(el("p", "suave", "Ordenado de la materia que más te conviene repasar a la que mejor dominas."), tabla, boton("Volver", menu, "boton oro"));
+
+      const repaso = el("section", "caja repaso");
+      repaso.append(el("h3", "", `Tus errores (${fallos.length})`), ...fallos.map((p) => {
+        const a = el("article");
+        a.append(el("strong", "", p.q), el("div", "mal", `Elegiste: ${p.tuya}`), el("div", "bien", `Correcta: ${p.opts[p.ans]}`));
+        if (p.explicacion) a.append(el("div", "why", p.explicacion));
+        return a;
+      }));
+      pintar(c, repaso);
+      if (fallos.length) await actualizarErrores(db, uid, fallos).catch(avisar);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      if (uid === user.uid) return;
+      uid = user.uid;
+      menu().catch((e) => pintar(caja("No se pudo cargar", e.message)));
+    });
+  </script>
+</body>
+</html>
