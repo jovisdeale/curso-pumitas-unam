@@ -176,6 +176,7 @@
       .opciones { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
   <main class="arena">
@@ -211,6 +212,8 @@
       </div>
     </section>
 
+    <div id="barraTiempo" class="barra-tiempo"><i></i></div>
+
     <section class="card">
       <div class="meta-row">
         <span id="lblMateria">Materia</span>
@@ -225,7 +228,9 @@
       <div id="vistaResultado" class="hidden" style="text-align:center; display:flex; flex-direction:column; gap:12px;">
         <h2 id="resTitulo" style="font-size:26px;">Duelo terminado</h2>
         <p id="resDetalle" style="color:var(--text-muted);"></p>
-        <p id="resElo" style="font-weight:800; color:#93c5fd;"></p>
+        <p id="resElo" style="font-weight:800; color:#ffd45c;"></p>
+        <div id="resProgreso" class="progreso"></div>
+        <div id="resRepaso" class="repaso hidden"></div>
       </div>
 
       <div class="actions">
@@ -612,6 +617,62 @@
       }
     }
 
+    function htmlProgreso(elo) {
+      const metas = [[1100, "PM"], [1400, "ES"], [1700, "MP"], [2000, "GP"]];
+      const i = metas.findIndex(([m]) => elo < m);
+      if (i < 0) return "Alcanzaste el título más alto";
+      const [meta, titulo] = metas[i];
+      const base = i ? metas[i - 1][0] : 1000;
+      const pct = Math.max(0, Math.min(100, ((elo - base) / (meta - base)) * 100));
+      return `Te faltan <strong>${meta - elo}</strong> puntos de Elo para ${titulo}<div class="riel"><i style="width:${pct}%"></i></div>`;
+    }
+
+    const errores = [];
+    let tiempoTotal = 0;
+    let festejado = false;
+
+    function crearTexto(etiqueta, texto, clase) {
+      const el = document.createElement(etiqueta);
+      el.textContent = texto;
+      if (clase) el.className = clase;
+      return el;
+    }
+
+    function pintarRepaso() {
+      const caja = document.getElementById("resRepaso");
+      if (!errores.length) return;
+      caja.classList.remove("hidden");
+      caja.replaceChildren(crearTexto("h3", `Repasa tus errores (${errores.length})`), ...errores.map((e) => {
+        const art = document.createElement("article");
+        art.append(
+          crearTexto("strong", e.q),
+          crearTexto("div", `Elegiste: ${e.tuya}`, "mal"),
+          crearTexto("div", `Correcta: ${e.correcta}`, "bien")
+        );
+        if (e.explicacion) art.append(crearTexto("div", e.explicacion, "why"));
+        return art;
+      }));
+    }
+
+    function celebrar() {
+      if (festejado) return;
+      festejado = true;
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement("span");
+        c.className = "confeti";
+        c.style.left = `${Math.random() * 100}vw`;
+        c.style.background = ["#f2b705", "#ffd45c", "#ffffff", "#2f6bff"][i % 4];
+        c.style.animationDelay = `${Math.random() * 0.8}s`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3600);
+      }
+    }
+
+    function pintarExtras(veredicto, eloFinal) {
+      if (veredicto?.resultado === 1) celebrar();
+      if (eloFinal) document.getElementById("resProgreso").innerHTML = htmlProgreso(eloFinal);
+    }
+
     function calcularTitulo(elo) {
       if (elo >= 2000) return "GP";
       if (elo >= 1700) return "MP";
@@ -672,7 +733,10 @@
 
       const correcta = idx === item.ans;
       btnClicked.classList.add(correcta ? "ok" : "bad");
-      if (!correcta) botones[item.ans]?.classList.add("ok");
+      if (!correcta) {
+        botones[item.ans]?.classList.add("ok");
+        errores.push({ q: item.q, tuya: item.opts[idx], correcta: item.opts[item.ans], explicacion: item.explicacion });
+      }
 
       if (correcta) {
         misPuntos += 1;
@@ -691,14 +755,18 @@
         } else {
           renderPregunta();
         }
-      }, 650);
+      }, correcta ? 650 : 1300);
     }
 
     function iniciarReloj() {
       clearInterval(timerId);
+      tiempoTotal = segundosRestantes;
       document.getElementById("reloj").textContent = formatClock(segundosRestantes);
       timerId = setInterval(() => {
         segundosRestantes -= 1;
+        const barra = document.getElementById("barraTiempo");
+        barra.firstElementChild.style.width = `${Math.max(0, segundosRestantes / tiempoTotal) * 100}%`;
+        barra.classList.toggle("urgente", segundosRestantes <= 15);
         document.getElementById("reloj").textContent = formatClock(segundosRestantes);
         if (segundosRestantes <= 0) {
           clearInterval(timerId);
@@ -749,6 +817,7 @@
         `${motivoCierre} · Marcador: Tú ${misPuntos} - ${rival.puntos} ${rivalNombreEnVivo}`;
 
       const e = eloAplicadoInfo;
+      pintarExtras(veredicto, e?.despues);
       document.getElementById("resElo").textContent = e
         ? `Elo: ${e.antes} → ${e.despues} (${e.delta >= 0 ? "+" : ""}${e.delta} · ${calcularTitulo(e.despues)})`
         : "Calculando Elo...";
@@ -825,12 +894,14 @@
         vistaRes.classList.remove("hidden");
         document.getElementById("resTitulo").textContent = veredicto.titulo;
         document.getElementById("resDetalle").textContent = `${motivo} · Marcador: Tú ${misPuntos} - ${botPuntos} Bot`;
-        document.getElementById("resElo").textContent =
-          `Elo: ${eloInicialDuelo} → ${veredicto.nuevoElo} (${veredicto.delta >= 0 ? "+" : ""}${veredicto.delta} · ${calcularTitulo(veredicto.nuevoElo)})`;
+        document.getElementById("resElo").textContent = "Práctica contra bot: tu Elo no cambia.";
+        pintarExtras(veredicto, null);
+        pintarRepaso();
         return;
       }
 
       pintarResultado1v1();
+      pintarRepaso();
       await guardarProgreso(true);
     }
 
@@ -932,8 +1003,8 @@
       document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
-        ? "Sincronización en vivo (respaldo local de preguntas) · v6"
-        : `Sincronización en vivo · Banco: ${fuenteBanco} · v6`;
+        ? "Sincronización en vivo (respaldo local de preguntas) · v7"
+        : `Sincronización en vivo · Banco: ${fuenteBanco} · v7`;
 
       // Si recargaste la página, recupera tu avance en lugar de reiniciarlo
       const previo = reto.progreso?.[uid];

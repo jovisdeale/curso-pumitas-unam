@@ -31,14 +31,15 @@
     .elo { font-weight: 900; font-size: 20px; color: #93c5fd; }
     #estado { color: #94a3b8; font-size: 14px; margin-top: 14px; }
   </style>
+  <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
   <main>
     <nav>
-      <a href="competitivo.html">🎮 Lobby</a>
-      <a href="perfil.html">👤 Mi perfil</a>
+      <a href="competitivo.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#lobby"></use></svg> Lobby</a>
+      <a href="perfil.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#usuario"></use></svg> Mi perfil</a>
     </nav>
-    <h1>🏆 Ranking general</h1>
+    <h1><svg class="logo" aria-hidden="true"><use href="iconos.svg#logo"></use></svg> Ranking general</h1>
     <p class="sub">Todos los alumnos registrados, ordenados por Elo</p>
     <ol id="lista"></ol>
     <p id="estado">Cargando ranking...</p>
@@ -85,7 +86,7 @@
       );
 
       fila.append(
-        crear("span", "puesto", ["🥇", "🥈", "🥉"][puesto - 1] || puesto),
+        crear("span", `puesto p${puesto}`, puesto),
         foto, info,
         crear("span", "elo", elo)
       );

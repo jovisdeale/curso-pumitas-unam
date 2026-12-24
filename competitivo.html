@@ -412,18 +412,19 @@
       .nav-list, .profile-box { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div>
-      <div class="brand">⚔️ Arena Pumitas</div>
+      <div class="brand"><svg class="logo" aria-hidden="true"><use href="iconos.svg#logo"></use></svg> Arena Pumitas</div>
       <nav class="nav-list">
-        <a class="nav-item active" href="competitivo.html">🎮 Lobby</a>
-        <a class="nav-item" href="ranking.html">🏆 Ranking</a>
-        <a class="nav-item" href="curso.html">📚 Volver al curso</a>
-        <a class="nav-item" href="perfil.html">👤 Mi perfil</a>
+        <a class="nav-item active" href="competitivo.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#lobby"></use></svg> Lobby</a>
+        <a class="nav-item" href="ranking.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ranking</a>
+        <a class="nav-item" href="curso.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#literatura"></use></svg> Volver al curso</a>
+        <a class="nav-item" href="perfil.html"><svg class="ic" aria-hidden="true"><use href="iconos.svg#usuario"></use></svg> Mi perfil</a>
       </nav>
     </div>
 
@@ -433,6 +434,7 @@
         <span id="sidebarNombre">Cargando...</span>
       </div>
       <div id="sidebarElo" class="profile-elo">Elo Global: --</div>
+      <div id="sidebarProgreso" class="progreso"></div>
     </div>
   </aside>
 
@@ -520,9 +522,9 @@
 
       <button id="btnBuscar" class="btn-primary">Buscar rival</button>
       <button id="btnCancelarBusqueda" class="btn-cancel hidden">Cancelar búsqueda</button>
-      <button id="btnIrAmigos" class="btn-secondary">🤝 Retar amigo</button>
-      <button id="btnIrBots" class="btn-secondary">🤖 Jugar vs. Bot</button>
-      <a class="btn-secondary" href="ranking.html" style="display:block;text-align:center;text-decoration:none;">🏆 Ver ranking</a>
+      <button id="btnIrAmigos" class="btn-secondary"><svg class="ic" aria-hidden="true"><use href="iconos.svg#amigos"></use></svg> Retar amigo</button>
+      <button id="btnIrBots" class="btn-secondary"><svg class="ic" aria-hidden="true"><use href="iconos.svg#bot"></use></svg> Jugar vs. Bot</button>
+      <a class="btn-secondary" href="ranking.html" style="display:block;text-align:center;text-decoration:none;"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ver ranking</a>
     </div>
 
     <!-- TAB: AMIGOS -->
@@ -642,6 +644,16 @@
       document.getElementById("estadoSubtitulo").textContent = "";
       if (rivalUid) await mostrarRival(rivalUid);
       setTimeout(() => { window.location.href = `duelo.html?id=${retoId}`; }, 1500);
+    }
+
+    function htmlProgreso(elo) {
+      const metas = [[1100, "PM"], [1400, "ES"], [1700, "MP"], [2000, "GP"]];
+      const i = metas.findIndex(([m]) => elo < m);
+      if (i < 0) return "Alcanzaste el título más alto";
+      const [meta, titulo] = metas[i];
+      const base = i ? metas[i - 1][0] : 1000;
+      const pct = Math.max(0, Math.min(100, ((elo - base) / (meta - base)) * 100));
+      return `Te faltan <strong>${meta - elo}</strong> puntos de Elo para ${titulo}<div class="riel"><i style="width:${pct}%"></i></div>`;
     }
 
     function actualizarChips() {
@@ -914,6 +926,7 @@
       document.getElementById("sidebarTitulo").textContent = titulo;
       document.getElementById("sidebarNombre").textContent = nombre;
       document.getElementById("sidebarElo").textContent = `Elo Global: ${elo}`;
+      document.getElementById("sidebarProgreso").innerHTML = htmlProgreso(elo);
       document.getElementById("miHeader").textContent = `${nombre} (${elo})`;
       ponerAvatar("miAvatar", miPerfil.fotoURL, nombre);
       ponerFoto(document.getElementById("stageMiFoto"), miPerfil.fotoURL, nombre);

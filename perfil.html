@@ -403,11 +403,12 @@
       100% { transform: scale(1.45); opacity: 0; }
     }
   </style>
+  <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
   <div class="container">
     <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:12px;">
-      <a class="btn" href="ranking.html" style="text-decoration:none;">🏆 Ranking</a>
+      <a class="btn" href="ranking.html" style="text-decoration:none;"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ranking</a>
       <a class="btn" href="curso.html" style="text-decoration:none;">Volver al curso</a>
       <button class="btn" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
     </div>
@@ -425,6 +426,8 @@
         </div>
         <div class="location">📍 <span id="perfilUbicacion">CDMX</span></div>
         <div id="perfilBio" class="bio">Aspirante UNAM · Rumbo al examen</div>
+
+        <div id="perfilProgreso" class="progreso"></div>
 
         <div class="meta-row">
           <span>Se unió el <strong id="perfilFecha">-</strong></span>
@@ -538,21 +541,21 @@
       <aside>
         <div class="panel">
           <div class="side-item">
-            <div class="side-icon">🔥</div>
+            <div class="side-icon"><svg class="ic" aria-hidden="true"><use href="iconos.svg#fuego"></use></svg></div>
             <div>
               <div class="side-title">Racha de <span id="perfilRacha">0</span> días</div>
               <div class="side-sub">Sigue practicando diario</div>
             </div>
           </div>
           <div class="side-item hidden" id="itemPremium">
-            <div class="side-icon">⭐</div>
+            <div class="side-icon"><svg class="ic" aria-hidden="true"><use href="iconos.svg#estrella"></use></svg></div>
             <div>
               <div class="side-title">Miembro Premium</div>
               <div class="side-sub" id="premiumVence"></div>
             </div>
           </div>
           <div class="side-item">
-            <div class="side-icon">🏆</div>
+            <div class="side-icon"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg></div>
             <div>
               <div class="side-title">Liga Wood</div>
               <div class="side-sub">Compite para subir de división</div>
@@ -687,19 +690,9 @@
       filosofia: "Filosofía"
     };
 
-    const ICONOS_MATERIA = {
-      espanol: "📝",
-      matematicas: "⏱️",
-      fisica: "🧩",
-      quimica: "🧪",
-      biologia: "🧬",
-      historia_universal: "🌍",
-      historia: "🌍",
-      historia_mexico: "🇲🇽",
-      literatura: "📚",
-      geografia: "🗺️",
-      filosofia: "🏛️"
-    };
+    const icono = (nombre) => `<svg class="ic" aria-hidden="true"><use href="iconos.svg#${nombre}"></use></svg>`;
+    const ICONOS_MATERIA = Object.fromEntries(Object.keys(CATALOGO_MATERIAS)
+      .map((k) => [k, icono(k === "historia" ? "historia_universal" : k)]));
 
     const chatIdDe = (uidA, uidB) => [uidA, uidB].sort().join("_");
 
@@ -825,14 +818,14 @@
         }
       }
 
-      const tarjeta = (icono, valor, nombre) => `
+      const tarjeta = (dibujo, valor, nombre) => `
         <div class="stat-card">
-          <div class="stat-icon">${icono}</div>
+          <div class="stat-icon">${dibujo}</div>
           <div class="stat-value">${Number(valor) || 1000}</div>
           <div class="stat-title">${nombre}</div>
         </div>`;
 
-      cont.innerHTML = tarjeta("⚡", data.eloGlobal, "Global") + ordenReciente
+      cont.innerHTML = tarjeta(icono("global"), data.eloGlobal, "Global") + ordenReciente
         .filter((key) => key !== "historia")
         .map((key) => tarjeta(
           ICONOS_MATERIA[key] || "📘",
@@ -840,6 +833,16 @@
           CATALOGO_MATERIAS[key]
         ))
         .join("");
+    }
+
+    function htmlProgreso(elo) {
+      const metas = [[1100, "PM"], [1400, "ES"], [1700, "MP"], [2000, "GP"]];
+      const i = metas.findIndex(([m]) => elo < m);
+      if (i < 0) return "Alcanzaste el título más alto";
+      const [meta, titulo] = metas[i];
+      const base = i ? metas[i - 1][0] : 1000;
+      const pct = Math.max(0, Math.min(100, ((elo - base) / (meta - base)) * 100));
+      return `Te faltan <strong>${meta - elo}</strong> puntos de Elo para ${titulo}<div class="riel"><i style="width:${pct}%"></i></div>`;
     }
 
     function renderPremium(data) {
@@ -1330,6 +1333,7 @@
       const mats = perfilData.eloPorMateria || {};
       renderStatsRecientes(perfilData);
       renderPremium(perfilData);
+      document.getElementById("perfilProgreso").innerHTML = htmlProgreso(Number(perfilData.eloGlobal ?? 1000));
       renderHistorialBatallas(perfilData);
       renderEstadisticasMaterias(mats);
 
