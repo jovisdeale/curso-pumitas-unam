@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso de privacidad · Pumitas UNAM</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --azul:#0f3d68; --titulo:#0f3d68; --oro:#c59b27; --oro-suave:#fbf3dc; --border:rgba(0,0,0,.1); }
+    body.dark-mode { --bg:#0f1115; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --azul:#3b74ad; --titulo:#bcd8f5; --oro-suave:#332b14; --border:rgba(255,255,255,.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); min-height: 100vh; padding: 16px; line-height: 1.5; }
+    main { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 18px; }
+    nav a, .boton, select, input { font: 600 14px inherit; font-family: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; text-decoration: none; }
+    .boton { cursor: pointer; }
+    .boton.oro { background: var(--azul); border-color: var(--azul); color: #fff; }
+    h1 { font-size: 28px; color: var(--titulo); margin-bottom: 14px; }
+    h2 { font-size: 19px; color: var(--titulo); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    h3 { color: var(--titulo); margin-bottom: 8px; }
+    .ic { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--oro-suave); color: var(--oro); flex-shrink: 0; }
+    .caja { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.04); }
+    .suave { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .clock { font-size: 24px; font-variant-numeric: tabular-nums; }
+    .campos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .campos input { flex: 1; min-width: 250px; }
+    select { max-width: 100%; }
+    .pregunta { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+    .opciones { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { font-family: inherit; font-size: 15px; text-align: left; color: var(--text); background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 13px 14px; cursor: pointer; }
+    .opt-btn.elegida { border-color: var(--azul); background: rgba(59,116,173,.14); font-weight: 700; }
+    .opt-btn.ok { border-color: #16a34a; background: rgba(22,163,74,.16); }
+    .opt-btn.bad { border-color: #dc2626; background: rgba(220,38,38,.14); }
+    .barra { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 16px; }
+    .mapa button { font: 600 13px inherit; font-family: inherit; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; }
+    .mapa button.hecha { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .mapa button.actual { outline: 3px solid var(--oro); }
+    .contador { font-size: 34px; font-weight: 800; color: var(--oro); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    td { padding: 8px 0; border-bottom: 1px solid var(--border); } td:last-child { text-align: right; font-weight: 800; }
+    .repaso article { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .mal { color: #dc2626; } .bien { color: #16a34a; } .why { color: var(--muted); margin-top: 6px; }
+    .reportar { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 12px 0 0; }
+      textarea, .caja input, .caja select { font: 14px inherit; font-family: inherit; width: 100%; max-width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    textarea { min-height: 70px; resize: vertical; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+    .opcion { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .caja .opcion input[type=radio] { width: 20px; height: 20px; flex-shrink: 0; }
+    .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .boton.activa { background: var(--azul); color: #fff; }
+    .persona { overflow-wrap: anywhere; }
+    .caja input.buscar { margin-bottom: 14px; }
+    h3 { margin-top: 18px; } ul, ol { padding-left: 20px; margin-bottom: 8px; } li { margin-bottom: 4px; }
+    .falta { background: #fde68a; color: #1d1d1f; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+    .caja a { color: var(--titulo); }
+  </style>
+</head>
+<body>
+  <script>
+    try { document.body.classList.toggle("dark-mode", localStorage.getItem("pumitas_theme") === "dark"); } catch {}
+  </script>
+  <main>
+    <nav><a href="curso.html">Curso</a><a href="competitivo.html">Lobby</a><a href="perfil.html">Mi perfil</a></nav>
+    <h1>Aviso de privacidad</h1>
+    <section class="caja">
+      <p class="suave">Última actualización: 24 de diciembre de 2026</p>
+
+      <h3>Quién es responsable de tus datos</h3>
+      <p><span data-dato="nombre"></span>, con domicilio en <span data-dato="domicilio"></span> ("Pumitas UNAM"), es responsable de tus datos personales. Contacto: <span data-dato="correo"></span>.</p>
+      <p>Pumitas UNAM es un proyecto independiente de preparación para el examen de ingreso y no está afiliado a la UNAM.</p>
+
+      <h3>Qué datos tratamos</h3>
+      <ul>
+        <li>De tu cuenta: nombre y correo electrónico.</li>
+        <li>De tu perfil: foto, ubicación y descripción que tú decidas poner.</li>
+        <li>De tu actividad: Elo, partidas, resultados, errores guardados, retos, liga, amigos y solicitudes.</li>
+        <li>Lo que escribes: mensajes del chat y reportes de preguntas.</li>
+        <li>Si tienes premium: la fecha en que vence.</li>
+      </ul>
+      <p>No te pedimos datos sensibles; no los escribas en tu perfil ni en el chat.</p>
+
+      <h3>Para qué los usamos</h3>
+      <p>Finalidades necesarias para darte el servicio: crear y proteger tu cuenta, emparejarte en duelos, calcular tu puntuación, mostrar el ranking, guardar tu avance, permitir el chat y las amistades, corregir preguntas y administrar el acceso premium.</p>
+      <p>No usamos tus datos para publicidad ni los vendemos.</p>
+
+      <h3>Quién puede verlos</h3>
+      <p>Otros usuarios registrados pueden ver tu perfil (nombre, correo, foto, ubicación, descripción), tu Elo, resultados y posición en el ranking. Tus mensajes los ven tú y la persona con quien hablas. Quien administra el sitio puede acceder a la información para operarlo y atender reportes.</p>
+
+      <h3>Proveedores</h3>
+      <p>Usamos Google Firebase (cuentas y base de datos) y Netlify (alojamiento del sitio), que tratan los datos para prestarnos esos servicios y pueden hacerlo fuera de México. Cuando no tienes foto, el avatar se genera con DiceBear, que recibe el nombre mostrado y datos técnicos de la conexión. No hacemos otras transferencias salvo las que permita o exija la ley.</p>
+
+      <h3>Almacenamiento en tu navegador</h3>
+      <p>Guardamos en tu dispositivo tu sesión, el tema claro u oscuro, tu agenda, tu avance y el simulacro que tengas a medias. Puedes borrarlo desde tu navegador.</p>
+
+      <h3>Menores de edad</h3>
+      <p>Si tienes menos de 18 años, tu madre, padre o tutor debe leer este aviso y autorizar tu registro antes de que uses el sitio. Pueden pedirnos en cualquier momento que borremos la cuenta.</p>
+
+      <h3>Tus derechos (ARCO), revocación y límites de uso</h3>
+      <p>Puedes pedir acceder, rectificar, cancelar u oponerte al uso de tus datos, retirar tu consentimiento, borrar tu cuenta o limitar su uso y divulgación. Escribe a <span data-dato="correo"></span> con:</p>
+      <ol>
+        <li>Tu nombre y el correo de tu cuenta.</li>
+        <li>Algo que acredite tu identidad (o la representación, si escribes por otra persona).</li>
+        <li>Qué derecho quieres ejercer y sobre qué datos.</li>
+        <li>Si es una corrección, el dato correcto.</li>
+      </ol>
+      <p>Es gratuito. Te respondemos en un máximo de 20 días y, si procede, lo hacemos efectivo en los 15 días siguientes. Estos plazos pueden ampliarse una vez cuando el caso lo justifique. Si no recibes respuesta o no estás de acuerdo, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>
+      <p>Parte de tu perfil también puedes corregirlo tú en "Mi perfil".</p>
+
+      <h3>Cambios a este aviso</h3>
+      <p>Publicaremos cualquier cambio en esta misma página, con su nueva fecha.</p>
+    </section>
+  </main>
+  <script>
+    // LLENA ESTOS TRES DATOS ANTES DE PUBLICAR
+    const RESPONSABLE = {
+      nombre: "Jovani Peña Rodriguez",     // tu nombre completo o el de tu negocio
+      domicilio: "Unidad Habitacional CDMX 10200",  // domicilio para recibir notificaciones
+      correo: "jovanipenarodriguez@gmail.com"      // correo donde atenderás solicitudes
+    };
+    const FALTA = { nombre: "[FALTA TU NOMBRE]", domicilio: "[FALTA TU DOMICILIO]", correo: "[FALTA TU CORREO]" };
+    document.querySelectorAll("[data-dato]").forEach(n => {
+      const clave = n.dataset.dato;
+      n.textContent = RESPONSABLE[clave] || FALTA[clave];
+      if (!RESPONSABLE[clave]) n.className = "falta";
+    });
+  </script>
+</body>
+</html>

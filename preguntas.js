@@ -1,4 +1,29 @@
 // Carga y selección de preguntas (simulacro y reto del día)
+import { db } from "./firebase-config.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Correcciones hechas desde el panel de administrador
+    export function idCorreccion(texto) {
+      return `c_${hashSeed(texto).toString(36)}_${texto.length}`;
+    }
+
+    let correccionesCache = null;
+    function cargarCorrecciones() {
+      correccionesCache ??= getDocs(collection(db, "correcciones"))
+        .then(s => new Map(s.docs.map(d => [d.data().original, d.data()])))
+        .catch(err => { console.warn("Sin correcciones:", err); correccionesCache = null; return new Map(); });
+      return correccionesCache;
+    }
+
+    function aplicarCorrecciones(lista, mapa) {
+      return lista.flatMap(p => {
+        const c = mapa.get(p.q);
+        if (!c) return [p];
+        if (c.oculta) return [];
+        return [{ ...p, q: c.q, opts: c.opts, ans: c.ans, explicacion: c.explicacion || p.explicacion }];
+      });
+    }
+
     const BANCO_RESPALDO = {
       matematicas: [
         { id: "m_1000_1", elo: 1000, q: "¿Cuál es la derivada de x²?", opts: ["2x", "x", "x²", "2"], ans: 0 },
@@ -261,7 +286,7 @@
 
     export async function seleccionarPreguntas(materia, total, seedStr, eloObjetivo = 1000, usarHistorial = true) {
       if (normalizarClave(materia) === "mixto") return seleccionarMixto(total, seedStr, eloObjetivo, usarHistorial);
-      const pool = await obtenerPoolMateria(materia, eloObjetivo);
+      const pool = aplicarCorrecciones(await obtenerPoolMateria(materia, eloObjetivo), await cargarCorrecciones());
       if (!pool.length) return [];
 
       const materiaKey = normalizarClave(materia);

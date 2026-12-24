@@ -236,6 +236,16 @@
       color: #b7c2e0;
       text-decoration: underline;
     }
+    h2 { font-size: 1.2rem; margin-bottom: 1.1rem; }
+    h3 { font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9aa6c7; margin-bottom: 0.7rem; }
+    hr { border: 0; border-top: 1px solid rgba(255,255,255,0.12); margin: 1.4rem 0; }
+    form input:not([type="checkbox"]) { width: 100%; padding: 0.85rem 1rem; margin-bottom: 0.6rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.08); color: #fff; font-size: 1rem; outline: none; }
+    form input:focus { border-color: #7b83eb; }
+    form button { width: 100%; padding: 0.9rem; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(180deg, #2b3868 0%, #1d274c 100%); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    form button:hover { filter: brightness(1.12); }
+    .privacy-box { margin: 0.3rem 0 0.9rem; }
+    .privacy-box a { color: #fff; }
+    #msgEstado { margin-top: 0.9rem; font-size: 0.85rem; text-align: center; min-height: 1.2rem; }
   </style>
 </head>
 <body>
@@ -255,7 +265,7 @@
     </div>
   </header>
 
-  <p class="coord-text">Todos uds han vivido vidas robadas
+  <p class="coord-text">Feliz Navidad
   
   </p>
 
@@ -278,65 +288,19 @@
     <input type="text" id="regNombre" placeholder="Nombre o apodo" required />
     <input type="email" id="regEmail" placeholder="Correo electrónico" required />
     <input type="password" id="regPassword" placeholder="Contraseña (mín. 6 caracteres)" required />
+    <label class="privacy-box">
+      <input type="checkbox" id="aceptoAviso" required />
+      <span>Leí y acepto el <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>. Si soy menor de 18 años, mi madre, padre o tutor lo leyó y autorizó mi registro.</span>
+    </label>
     <button type="submit">Registrarme</button>
   </form>
 
   <p id="msgEstado"></p>
+  <p class="footer-links"><a href="privacidad.html">Aviso de privacidad</a></p>
   </main>
 
-  <script>
-    // Lista rápida de alumnos con pago confirmado (puedes agregar aquí tus folios de 9 dígitos)
-    const alumnosPagados = {
-      "322036323": "Jovani Peña (Admin)",
-      "000000001": "Alumno Prueba 1",
-      "324899999": "Mare",
-      "324899998": "Valeri",
-      "324899997": "Eli"
-    };
-
-    const loginForm = document.getElementById("loginForm");
-    const numeroCuentaInput = document.getElementById("numeroCuenta");
-    const aceptoAviso = document.getElementById("aceptoAviso");
-    const statusMsg = document.getElementById("statusMsg");
-
-    // Solo permitir números
-    numeroCuentaInput.addEventListener("input", () => {
-      numeroCuentaInput.value = numeroCuentaInput.value.replace(/\D/g, "").slice(0, 9);
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const cuenta = numeroCuentaInput.value.trim();
-
-      if (cuenta.length !== 9) {
-        statusMsg.className = "status-msg";
-        statusMsg.textContent = "Por favor ingresa exactamente 9 dígitos.";
-        return;
-      }
-
-      if (!aceptoAviso.checked) {
-        statusMsg.className = "status-msg";
-        statusMsg.textContent = "Marca la casilla de confirmación para continuar.";
-        return;
-      }
-
-      if (alumnosPagados[cuenta]) {
-        localStorage.setItem("pumitas_sesion_activa", JSON.stringify({
-          cuenta,
-          nombre: alumnosPagados[cuenta],
-          fecha: new Date().toISOString()
-        }));
-        statusMsg.className = "status-msg ok";
-        statusMsg.textContent = `Bienvenido, ${alumnosPagados[cuenta]}. Entrando al curso...`;
-        setTimeout(() => {
-          window.location.href = "curso.html";
-        }, 700);
-      } else {
-        statusMsg.className = "status-msg";
-        statusMsg.textContent = "Este número aún no aparece con pago activo. Contáctanos por WhatsApp.";
-      }
-    });
-  </script>
   <script type="module" src="./auth.js"></script>
+  <!-- Efecto temporal: borra esta línea para quitarlo -->
+  <script src="./nieve.js"></script>
 </body>
 </html>

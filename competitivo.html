@@ -831,7 +831,7 @@
             iniciadoEn: serverTimestamp()
           });
           return true;
-        });
+        }).catch(err => { console.warn("Sala ya ocupada:", err); return false; });
         if (entre) {
           await entrarAlDuelo(sala.id, sala.data().retadorUid);
           return;

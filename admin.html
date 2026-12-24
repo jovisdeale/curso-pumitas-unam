@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrador · Pumitas UNAM</title>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --azul:#0f3d68; --titulo:#0f3d68; --oro:#c59b27; --oro-suave:#fbf3dc; --border:rgba(0,0,0,.1); }
+    body.dark-mode { --bg:#0f1115; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --azul:#3b74ad; --titulo:#bcd8f5; --oro-suave:#332b14; --border:rgba(255,255,255,.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); min-height: 100vh; padding: 16px; line-height: 1.5; }
+    main { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 18px; }
+    nav a, .boton, select, input { font: 600 14px inherit; font-family: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; text-decoration: none; }
+    .boton { cursor: pointer; }
+    .boton.oro { background: var(--azul); border-color: var(--azul); color: #fff; }
+    h1 { font-size: 28px; color: var(--titulo); margin-bottom: 14px; }
+    h2 { font-size: 19px; color: var(--titulo); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    h3 { color: var(--titulo); margin-bottom: 8px; }
+    .ic { width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--oro-suave); color: var(--oro); flex-shrink: 0; }
+    .caja { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.04); }
+    .suave { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .clock { font-size: 24px; font-variant-numeric: tabular-nums; }
+    .campos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .campos input { flex: 1; min-width: 250px; }
+    select { max-width: 100%; }
+    .pregunta { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+    .opciones { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { font-family: inherit; font-size: 15px; text-align: left; color: var(--text); background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 13px 14px; cursor: pointer; }
+    .opt-btn.elegida { border-color: var(--azul); background: rgba(59,116,173,.14); font-weight: 700; }
+    .opt-btn.ok { border-color: #16a34a; background: rgba(22,163,74,.16); }
+    .opt-btn.bad { border-color: #dc2626; background: rgba(220,38,38,.14); }
+    .barra { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 16px; }
+    .mapa button { font: 600 13px inherit; font-family: inherit; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; }
+    .mapa button.hecha { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .mapa button.actual { outline: 3px solid var(--oro); }
+    .contador { font-size: 34px; font-weight: 800; color: var(--oro); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    td { padding: 8px 0; border-bottom: 1px solid var(--border); } td:last-child { text-align: right; font-weight: 800; }
+    .repaso article { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .mal { color: #dc2626; } .bien { color: #16a34a; } .why { color: var(--muted); margin-top: 6px; }
+    .reportar { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 12px 0 0; }
+      textarea, .caja input, .caja select { font: 14px inherit; font-family: inherit; width: 100%; max-width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    textarea { min-height: 70px; resize: vertical; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+    .opcion { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .caja .opcion input[type=radio] { width: 20px; height: 20px; flex-shrink: 0; }
+    .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .boton.activa { background: var(--azul); color: #fff; }
+    .persona { overflow-wrap: anywhere; }
+    .caja input.buscar { margin-bottom: 14px; }
+    h3 { margin-top: 18px; } ul, ol { padding-left: 20px; margin-bottom: 8px; } li { margin-bottom: 4px; }
+    .falta { background: #fde68a; color: #1d1d1f; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+    .caja a { color: var(--titulo); }
+  </style>
+</head>
+<body>
+  <script>
+    try { document.body.classList.toggle("dark-mode", localStorage.getItem("pumitas_theme") === "dark"); } catch {}
+  </script>
+  <main>
+    <nav><a href="curso.html">Curso</a><a href="competitivo.html">Lobby</a><a href="perfil.html">Mi perfil</a></nav>
+    <h1>Panel de administrador</h1>
+    <div id="vista"><p class="suave">Comprobando tu cuenta...</p></div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { idCorreccion } from "./preguntas.js";
+
+    const vista = document.getElementById("vista");
+    let reportes = [], correcciones = [], usuarios = [], pestana = "reportes";
+
+    function el(tag, clase = "", texto) {
+      const n = document.createElement(tag);
+      if (clase) n.className = clase;
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    function boton(texto, alClic, clase = "boton") {
+      const b = el("button", clase, texto);
+      b.type = "button";
+      b.onclick = async () => {
+        b.disabled = true;
+        try { await alClic(); }
+        catch (err) { console.warn(err); alert("No se pudo guardar. Revisa tu conexión y las reglas de Firebase."); }
+        b.disabled = false;
+      };
+      return b;
+    }
+    const leer = async (nombre) => (await getDocs(collection(db, nombre))).docs.map(d => ({ ...d.data(), id: d.id }));
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      try {
+        if (!(await getDoc(doc(db, "admins", user.uid))).exists()) throw new Error("sin permiso");
+        [reportes, correcciones, usuarios] = await Promise.all(["reportes", "correcciones", "usuarios"].map(leer));
+        pintar();
+      } catch (err) {
+        console.warn(err);
+        const c = el("section", "caja");
+        c.append(el("h2", "", "Sin acceso"),
+          el("p", "suave", "Esta cuenta no es administradora. Si es la tuya, crea en Firestore la colección admins con un documento cuyo ID sea este y vuelve a cargar:"),
+          el("p", "persona", user.uid));
+        vista.replaceChildren(c);
+      }
+    });
+
+    function pintar() {
+      const menu = el("div", "fila");
+      [["reportes", `Reportes (${reportes.length})`], ["correcciones", `Correcciones (${correcciones.length})`], ["premium", "Premium"]]
+        .forEach(([id, t]) => menu.append(boton(t, () => { pestana = id; pintar(); }, id === pestana ? "boton activa" : "boton")));
+      menu.style.marginBottom = "14px";
+      const cuerpo = el("div");
+      vista.replaceChildren(menu, cuerpo);
+      ({ reportes: verReportes, correcciones: verCorrecciones, premium: verPremium })[pestana](cuerpo);
+    }
+
+    const vacio = (cuerpo, texto) => cuerpo.append(el("p", "suave", texto));
+
+    function verReportes(cuerpo) {
+      if (!reportes.length) return vacio(cuerpo, "No hay reportes pendientes.");
+      reportes.forEach(r => cuerpo.append(editor(r)));
+    }
+
+    function editor(r) {
+      // Si la pregunta ya se había corregido, se edita esa misma corrección
+      const previa = correcciones.find(c => c.q === r.pregunta || c.original === r.pregunta);
+      const original = previa?.original ?? r.pregunta;
+      const opciones = previa?.opts ?? r.opciones ?? [];
+      const correcta = previa ? previa.ans : opciones.indexOf(r.marcadaCorrecta);
+      const quien = usuarios.find(u => u.id === r.uid)?.nombre || "Alumno";
+
+      const c = el("section", "caja");
+      c.append(el("p", "suave", `${r.materia || "Sin materia"} · reportó ${quien}`), el("p", "pregunta", `“${r.motivo || "Sin motivo"}”`));
+      const q = el("textarea");
+      q.value = previa?.q ?? r.pregunta;
+      c.append(el("label", "", "Pregunta"), q, el("label", "", "Respuestas (marca la correcta)"));
+      const campos = opciones.map((texto, i) => {
+        const fila = el("div", "opcion");
+        const radio = el("input"), campo = el("input");
+        radio.type = "radio";
+        radio.name = `ok_${r.id}`;
+        radio.checked = i === correcta;
+        radio.setAttribute("aria-label", `Opción ${i + 1} correcta`);
+        campo.value = texto;
+        fila.append(radio, campo);
+        c.append(fila);
+        return { radio, campo };
+      });
+      const explicacion = el("textarea");
+      explicacion.value = previa?.explicacion ?? "";
+      c.append(el("label", "", "Explicación (opcional)"), explicacion);
+
+      const cerrar = async () => {
+        await deleteDoc(doc(db, "reportes", r.id));
+        reportes = reportes.filter(x => x.id !== r.id);
+        pintar();
+      };
+      const guardar = async (oculta) => {
+        const ans = campos.findIndex(x => x.radio.checked);
+        const opts = campos.map(x => x.campo.value.trim());
+        if (!oculta && (!q.value.trim() || ans < 0 || opts.some(o => !o))) {
+          alert("Llena la pregunta y todas las respuestas, y marca la correcta.");
+          return;
+        }
+        const id = idCorreccion(original);
+        const datos = { original, q: q.value.trim() || original, opts, ans, explicacion: explicacion.value.trim(), oculta };
+        await setDoc(doc(db, "correcciones", id), { ...datos, actualizadoEn: serverTimestamp() });
+        correcciones = [...correcciones.filter(x => x.id !== id), { ...datos, id }];
+        await cerrar();
+      };
+
+      const fila = el("div", "fila");
+      fila.append(
+        boton("Guardar corrección", () => guardar(false), "boton oro"),
+        boton("Quitar la pregunta", async () => { if (confirm("¿Dejar de mostrar esta pregunta?")) await guardar(true); }),
+        boton("Descartar reporte", cerrar));
+      c.append(fila);
+      return c;
+    }
+
+    function verCorrecciones(cuerpo) {
+      if (!correcciones.length) return vacio(cuerpo, "Todavía no has corregido ninguna pregunta.");
+      correcciones.forEach(x => {
+        const c = el("section", "caja");
+        c.append(el("p", "pregunta", x.q), el("p", "suave", x.oculta ? "Oculta: ya no sale." : `Correcta: ${x.opts[x.ans]}`),
+          boton("Deshacer (volver a la original)", async () => {
+            if (!confirm("¿Volver a la pregunta original?")) return;
+            await deleteDoc(doc(db, "correcciones", x.id));
+            correcciones = correcciones.filter(y => y.id !== x.id);
+            pintar();
+          }));
+        cuerpo.append(c);
+      });
+    }
+
+    const vence = (u) => u.premiumHasta?.toDate?.() ?? null;
+    const fecha = (d) => d.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+
+    // Suma meses sin brincarse de mes (31 de enero + 1 = 28 de febrero)
+    function sumarMeses(d, meses) {
+      const r = new Date(d);
+      r.setDate(1);
+      r.setMonth(r.getMonth() + meses);
+      const ultimo = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+      r.setDate(Math.min(d.getDate(), ultimo));
+      return r;
+    }
+
+    function verPremium(cuerpo) {
+      const buscar = el("input", "buscar");
+      buscar.placeholder = "Buscar por nombre o correo";
+      buscar.setAttribute("aria-label", buscar.placeholder);
+      const caja = el("section", "caja"), lista = el("div");
+      caja.append(buscar, lista);
+      cuerpo.append(caja);
+
+      const poner = async (u, hasta) => {
+        const valor = hasta ? Timestamp.fromDate(hasta) : null;
+        await updateDoc(doc(db, "usuarios", u.id), { premiumHasta: valor });
+        u.premiumHasta = valor;
+        dibujar();
+      };
+      const dibujar = () => {
+        const texto = buscar.value.trim().toLowerCase();
+        const visibles = usuarios
+          .filter(u => `${u.nombre || ""} ${u.email || ""}`.toLowerCase().includes(texto))
+          .sort((a, b) => String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
+        lista.replaceChildren(...visibles.map(u => {
+          const hasta = vence(u), activo = hasta && hasta > new Date();
+          const art = el("div", "persona");
+          art.append(el("h3", "", u.nombre || "Alumno"),
+            el("p", "suave", `${u.email || "Sin correo"} · ${activo ? `Premium hasta el ${fecha(hasta)}` : "Sin premium"}`));
+          const fila = el("div", "fila");
+          [1, 3].forEach(m => fila.append(boton(`+${m} ${m === 1 ? "mes" : "meses"}`, async () => {
+            const nueva = sumarMeses(activo ? hasta : new Date(), m);
+            if (confirm(`¿Premium para ${u.nombre || u.email} hasta el ${fecha(nueva)}?`)) await poner(u, nueva);
+          })));
+          if (activo) fila.append(boton("Quitar", async () => { if (confirm("¿Quitar premium?")) await poner(u, null); }));
+          art.append(fila);
+          return art;
+        }));
+        if (!visibles.length) lista.append(el("p", "suave", "Nadie coincide con la búsqueda."));
+      };
+      buscar.oninput = dibujar;
+      dibujar();
+    }
+  </script>
+</body>
+</html>
