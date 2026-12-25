@@ -1,88 +1,115 @@
-/* Identidad Arena Pumitas: azul y oro */
-@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap");
-
+/* Un solo diseño para todo Pumitas: claro y minimalista, con modo oscuro */
 :root {
-  --oro: #f2b705; --oro-claro: #ffd45c; --azul: #002b7a; --noche: #00102e;
-  --bg-canvas: #00102e; --bg-main: #00102e; --bg-surface: #001a4d; --bg-card: #082463;
-  --bg-card-hover: #0d3080; --bg-input: #0d2d75; --bg-hover: #143c94;
-  --text-muted: #a9bbe6; --border: rgba(169, 187, 230, 0.2);
-  --accent-blue: #2f6bff; --accent-blue-hover: #4d82ff;
-  --accent-green-hover: #4d82ff; --accent-gold: #f2b705;
+  --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --azul:#0f3d68; --titulo:#0f3d68; --oro:#c59b27; --oro-suave:#fbf3dc;
+  --linea:rgba(0,0,0,.1); --hover:rgba(0,0,0,.05); --barra:rgba(255,255,255,.88);
+}
+body.dark-mode {
+  --bg:#0f1115; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --azul:#3b74ad; --titulo:#bcd8f5; --oro-suave:#332b14;
+  --linea:rgba(255,255,255,.13); --hover:rgba(255,255,255,.07); --barra:rgba(22,24,30,.9);
+  --surface:rgba(24,27,34,.86); --border:rgba(255,255,255,.13); --accent:#6ea8e0;
 }
 
-body, body * { font-family: "Barlow", system-ui, sans-serif; }
-body { background: radial-gradient(circle at 50% -10%, #0a3a9c 0%, var(--noche) 60%) fixed; }
-h1, h2, h3, .brand, .user-name, .score-num, .stat-value, .elo, .puesto, .vs-badge, #resTitulo, .clock {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif !important; letter-spacing: 0.01em;
+/* ===== Barra inferior ===== */
+body.con-barra { padding-bottom:calc(92px + env(safe-area-inset-bottom)) !important; }
+#barraPumitas { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom)); z-index:50; width:min(430px,calc(100% - 24px));
+  display:flex; justify-content:space-between; padding:6px; border-radius:999px; background:var(--barra); border:1px solid var(--linea);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 10px 30px rgba(0,0,0,.18); }
+#barraPumitas a { position:relative; flex:1; display:flex; justify-content:center; align-items:center; height:48px; border-radius:999px; color:var(--text) !important; text-decoration:none; background:transparent; }
+#barraPumitas a[aria-current] { background:var(--hover); box-shadow:inset 0 0 0 40px var(--hover); }
+#barraPumitas svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#barraPumitas a[aria-current] svg { stroke-width:2.5; }
+#barraPumitas img { width:30px; height:30px; border-radius:50%; object-fit:cover; background:var(--hover); }
+#barraPumitas a[aria-current] img { box-shadow:0 0 0 2px var(--text); }
+#barraPumitas .punto { position:absolute; top:9px; left:calc(50% + 8px); width:10px; height:10px; border-radius:50%; background:#ff1f4b; border:2px solid var(--card); }
+body.con-barra .back-to-top { bottom:90px !important; }
+/* Que los estilos de "nav" de cada página no toquen la barra */
+#barraPumitas { margin:0; flex-wrap:nowrap; gap:0; }
+#barraPumitas a { border:0; padding:0; margin:0; font:inherit; }
+/* Como en Instagram: el icono de inicio se rellena cuando estás ahí */
+#barraPumitas a[href="curso.html"][aria-current] path { fill:currentColor; }
+body.con-barra #themeToggle { margin:12px 0 0 16px; }
+
+/* ===== Páginas del modo competitivo, perfil, ranking y duelo ===== */
+body.competir {
+  --bg-canvas:var(--bg); --bg-main:var(--bg); --bg-surface:var(--card); --bg-card:var(--card); --bg-card-hover:var(--hover);
+  --bg-input:var(--hover); --bg-hover:var(--hover); --text-main:var(--text); --text-muted:var(--muted); --border:var(--linea);
+  --accent-blue:var(--azul); --accent-blue-hover:#17528a; --accent-green-hover:#15803d; --accent-gold:var(--oro);
+  background:var(--bg) !important; color:var(--text);
 }
-.ic { width: 1.25em; height: 1.25em; vertical-align: -0.25em; flex-shrink: 0; }
-.logo { width: 34px; height: 34px; vertical-align: middle; }
-.brand { font-style: italic; font-size: 24px !important; text-transform: uppercase; }
+body.competir, body.competir * { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+.ic { width:1.25em; height:1.25em; vertical-align:-.25em; flex-shrink:0; }
+.logo { width:34px; height:34px; vertical-align:middle; }
+body.competir .sidebar, body.competir .right-panel { background:var(--card) !important; }
+body.competir :is(.card,.player-card,.vs-stage,.panel,.stat-card,.fila,.player-bar,.profile-header,.tabs,.fighter-card) { background:var(--card); border-color:var(--linea); }
+body.competir .fila { background:var(--card) !important; }
+body.competir .fila:hover { background:var(--hover) !important; }
+body.competir .fila.yo { border-color:var(--oro) !important; background:var(--oro-suave) !important; }
+body.competir .nav-item { color:var(--text); }
+body.competir .nav-item.active { background:var(--hover) !important; border-color:transparent !important; color:var(--titulo) !important; }
+body.competir .tab.active { border-bottom-color:var(--azul); color:var(--titulo); }
+body.competir .right-panel .tab.active { background:var(--azul); color:#fff; }
+body.competir :is(.score-num,.elo,.vs-badge,.clock) { color:var(--titulo) !important; }
+.score-num { font-size:30px !important; line-height:1; }
+.stat-value { font-size:30px !important; }
+.stat-icon .ic { width:32px; height:32px; color:var(--oro); }
+.puesto.p1 { color:#c59b27 !important; font-size:24px !important; }
+.puesto.p2 { color:#8b93a5 !important; font-size:22px !important; }
+.puesto.p3 { color:#b06a32 !important; font-size:20px !important; }
+.brand { font-size:19px !important; }
+#btnBuscar, #btnJugarBot, #btnRetarAmigo { background:var(--azul) !important; color:#fff !important; border:0; border-radius:999px; font-weight:700; font-size:17px; padding:16px; }
 
-.sidebar, .right-panel { background: rgba(0, 20, 58, 0.94) !important; }
-.card, .player-card, .vs-stage, .panel, .stat-card, .fila, .player-bar, .profile-header, .tabs, .fighter-card { border-color: var(--border); }
-.profile-header, .tabs, .panel, .stat-card { background: rgba(8, 36, 99, 0.88); }
-.vs-stage { background: linear-gradient(160deg, #0b2f80, #001a4d); border-top: 3px solid var(--oro); }
-.card { border-top: 3px solid var(--oro); }
-.clock { color: var(--oro-claro); }
-.score-num, .elo, .vs-badge { color: var(--oro-claro) !important; }
-.score-num { font-size: 34px !important; line-height: 1; }
-.stat-value { font-size: 34px !important; }
-.stat-icon .ic { width: 34px; height: 34px; color: var(--oro); }
-.nav-item.active { background: rgba(242, 183, 5, 0.14) !important; border-color: var(--oro) !important; color: var(--oro-claro) !important; }
-.tab.active { border-bottom-color: var(--oro); }
-.right-panel .tab.active { background: var(--oro); color: var(--noche); }
-.fila { background: #082463 !important; }
-.fila:hover { background: #0d3080 !important; }
-.fila.yo { border-color: var(--oro) !important; background: rgba(242, 183, 5, 0.14) !important; }
-.puesto.p1 { color: #f2b705 !important; font-size: 26px !important; }
-.puesto.p2 { color: #d7deed !important; font-size: 24px !important; }
-.puesto.p3 { color: #d98a4b !important; font-size: 22px !important; }
-
-/* Acción principal */
-#btnBuscar, #btnJugarBot, #btnRetarAmigo {
-  background: linear-gradient(180deg, var(--oro-claro), var(--oro)); color: var(--noche);
-  font-family: "Barlow Condensed", sans-serif; font-size: 24px; text-transform: uppercase; font-style: italic;
-  padding: 18px; box-shadow: 0 6px 0 #9c7400;
-}
-#btnBuscar:active:not(:disabled), #btnJugarBot:active, #btnRetarAmigo:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c7400; }
-
-/* Progreso al siguiente título */
-.progreso { margin-top: 12px; max-width: 340px; font-size: 13px; color: var(--text-muted); }
-.progreso .riel, .barra-tiempo { height: 8px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); overflow: hidden; margin-top: 6px; }
-.progreso .riel i, .barra-tiempo i { display: block; height: 100%; background: var(--oro); }
-#vistaResultado .progreso { margin: 4px auto 0; width: 100%; }
+.progreso { margin-top:12px; max-width:340px; font-size:13px; color:var(--muted); }
+.progreso .riel, .barra-tiempo { height:8px; border-radius:99px; background:var(--hover); overflow:hidden; margin-top:6px; }
+.progreso .riel i, .barra-tiempo i { display:block; height:100%; background:var(--oro); }
+#vistaResultado .progreso { margin:4px auto 0; width:100%; }
 
 /* Duelo */
-.barra-tiempo { margin: 0; }
-.barra-tiempo i { width: 100%; transition: width 1s linear, background 0.3s; }
-.barra-tiempo.urgente i { background: #ef4444; }
-.opt-btn { min-height: 60px; font-size: 17px; }
-.opt-btn.ok { animation: acierto 0.45s ease; }
-.opt-btn.bad { animation: fallo 0.4s ease; }
-@keyframes acierto { 45% { transform: scale(1.05); } }
-@keyframes fallo { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-#resTitulo { font-size: 52px !important; font-style: italic; text-transform: uppercase; }
-.confeti { position: fixed; top: -12px; width: 9px; height: 15px; z-index: 999; pointer-events: none; animation: caer 2.6s ease-in forwards; }
-@keyframes caer { to { transform: translateY(105vh) rotate(720deg); } }
-.repaso { text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
-.repaso h3 { font-size: 22px; margin-bottom: 10px; }
-.repaso article { background: rgba(0, 0, 0, 0.22); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; line-height: 1.45; }
-.repaso .mal { color: #fca5a5; } .repaso .bien { color: #86efac; } .repaso .why { color: var(--text-muted); margin-top: 6px; }
+.barra-tiempo { margin:0; }
+.barra-tiempo i { width:100%; transition:width 1s linear, background .3s; }
+.barra-tiempo.urgente i { background:#ef4444; }
+.opt-btn { min-height:60px; font-size:17px; }
+body.competir .opt-btn { color:var(--text); }
+.opt-btn.ok { animation:acierto .45s ease; }
+.opt-btn.bad { animation:fallo .4s ease; }
+@keyframes acierto { 45% { transform:scale(1.05); } }
+@keyframes fallo { 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+#resTitulo { font-size:44px !important; }
+.confeti { position:fixed; top:-12px; width:9px; height:15px; z-index:999; pointer-events:none; animation:caer 2.6s ease-in forwards; }
+@keyframes caer { to { transform:translateY(105vh) rotate(720deg); } }
+.repaso { text-align:left; border-top:1px solid var(--linea); padding-top:14px; }
+.repaso h3 { font-size:20px; margin-bottom:10px; }
+.repaso article { background:var(--hover); border-radius:12px; padding:12px 14px; margin-bottom:10px; line-height:1.45; }
+.repaso .mal { color:#dc2626; } .repaso .bien { color:#16a34a; } .repaso .why { color:var(--muted); margin-top:6px; }
+.reportar { background:none; border:none; color:var(--muted); font-size:12px; text-decoration:underline; cursor:pointer; padding:8px 0 0; }
 
-@media (max-width: 720px) {
-  body { padding: 12px; }
-  .scoreboard { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important; gap: 6px !important; }
-  .player-card { flex-direction: column; padding: 10px 6px !important; text-align: center; gap: 4px !important; }
-  .player-card .player-id { flex-direction: column; gap: 4px; }
-  .player-card .score-box { text-align: center; }
-  .scoreboard .clock { font-size: 18px; padding: 8px; }
-  .card { padding: 16px !important; }
+@media (max-width:720px) {
+  body.competir { padding:12px; }
+  .scoreboard { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important; gap:6px !important; }
+  .player-card { flex-direction:column; padding:10px 6px !important; text-align:center; gap:4px !important; }
+  .player-card .player-id { flex-direction:column; gap:4px; }
+  .player-card .score-box { text-align:center; }
+  .scoreboard .clock { font-size:18px; padding:8px; }
+  body.competir .card { padding:16px !important; }
 }
-@media (max-width: 1020px) {
-  body { grid-template-columns: minmax(0, 1fr) !important; }
-  .right-panel { order: -1; border-left: none !important; min-width: 0; }
-  .center-stage { min-width: 0; padding: 14px !important; }
-  .sidebar { order: -2; }
+@media (max-width:1020px) {
+  body.competir { grid-template-columns:minmax(0,1fr) !important; }
+  .right-panel { order:-1; border-left:none !important; min-width:0; }
+  .center-stage { min-width:0; padding:14px !important; }
+  .sidebar { order:-2; }
+  body.con-barra .sidebar a[href="competitivo.html"], body.con-barra .sidebar a[href="perfil.html"] { display:none; }
 }
-@media (prefers-reduced-motion: reduce) { .opt-btn, .confeti { animation: none !important; } .confeti { display: none; } }
+@media (prefers-reduced-motion:reduce) { .opt-btn, .confeti { animation:none !important; } .confeti { display:none; } }
+
+/* Botones de arriba y textos que venían pensados para fondo oscuro */
+body.competir .arriba { flex-wrap:wrap; }
+body.competir .arriba .btn, body.competir > nav:not(#barraPumitas) a, body.competir nav:not(#barraPumitas):not(.tabs) a {
+  background:var(--card) !important; color:var(--text) !important; border:1px solid var(--linea) !important; border-radius:999px; }
+body.competir .bio, body.competir .sub, body.competir .detalle, body.competir #estado { color:var(--muted) !important; }
+
+/* Modo oscuro en horario y alumnos */
+body.dark-mode:not(.competir) :is(input,select,textarea) { background-color:#0f1115; color:var(--text); border-color:var(--linea); color-scheme:dark; }
+body.dark-mode :is(.day-chip,.day-col,.slot-item,.day-card) { background:#20242d !important; color:var(--text); }
+body.dark-mode .notice-empty { background:var(--oro-suave); }
+
+/* El aviso de reto queda arriba de la barra */
+body.con-barra .toast-container { bottom:92px !important; }

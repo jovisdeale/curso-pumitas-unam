@@ -32,7 +32,8 @@
 
   // Los grandes se dibujan como cristal de seis puntas y los chicos como puntos
   function dibujarCopo(p) {
-    c.fillStyle = c.strokeStyle = `rgba(255,255,255,${0.45 + p.r / 18})`;
+    c.fillStyle = c.strokeStyle = document.body.classList.contains("dark-mode")
+      ? `rgba(255,255,255,${0.45 + p.r / 18})` : `rgba(100,150,210,${0.4 + p.r / 18})`;
     if (p.r < 4.5) {
       c.beginPath(); c.arc(p.x, p.y, p.r * 0.7, 0, 6.3); c.fill();
       return;
@@ -63,8 +64,9 @@
 
   function cuadro() {
     c.clearRect(0, 0, ancho, alto);
-    monticulo(38, 1, "rgba(180,200,240,0.55)");
-    monticulo(20, 4, "#eef4ff");
+    const oscuro = document.body.classList.contains("dark-mode");
+    monticulo(38, 1, oscuro ? "rgba(180,200,240,0.55)" : "rgba(150,185,230,0.45)");
+    monticulo(20, 4, oscuro ? "#eef4ff" : "#dbe8fb");
     copos.forEach((p, i) => {
       p.y += p.vy; p.fase += 0.015; p.angulo += p.giro; p.x += Math.sin(p.fase) * 0.45;
       if (p.y > alto - 20) { copos[i] = copo(); return; }

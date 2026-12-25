@@ -3,7 +3,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   onAuthStateChanged,
-  signOut
+  signOut,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   doc,
@@ -118,6 +119,30 @@ if (formLogin) {
         mostrarMensaje("Error al entrar: " + error.code, true);
       }
     }
+  });
+}
+
+// ¿OLVIDÓ SU CONTRASEÑA?
+const btnOlvide = document.getElementById("btnOlvide");
+if (btnOlvide) {
+  btnOlvide.addEventListener("click", async () => {
+    const campo = document.getElementById("loginEmail");
+    const email = campo.value.trim();
+    if (!email || !campo.checkValidity()) {
+      mostrarMensaje("Escribe tu correo arriba y vuelve a tocar el enlace.", true);
+      campo.focus();
+      return;
+    }
+    btnOlvide.disabled = true;
+    try {
+      auth.languageCode = "es";
+      await sendPasswordResetEmail(auth, email);
+      mostrarMensaje("Si ese correo está registrado, te llegará un enlace para cambiar la contraseña. Revisa también spam.");
+    } catch (error) {
+      console.error(error);
+      mostrarMensaje("No se pudo enviar el correo. Intenta más tarde.", true);
+    }
+    btnOlvide.disabled = false;
   });
 }
 

@@ -46,6 +46,7 @@
     .mal { color: #dc2626; } .bien { color: #16a34a; } .why { color: var(--muted); margin-top: 6px; }
     .reportar { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 12px 0 0; }
   </style>
+  <link rel="stylesheet" href="tema.css">
 </head>
 <body>
   <script>
@@ -435,5 +436,6 @@
       menu().catch((e) => pintar(caja("No se pudo cargar", e.message)));
     });
   </script>
+<script type="module" src="nav.js"></script>
 </body>
 </html>

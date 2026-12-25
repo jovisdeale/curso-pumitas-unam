@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muro · Pumitas UNAM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f3d68">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="tema.css">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    main { max-width:600px; margin:0 auto; background:var(--card); min-height:100vh; border-left:1px solid var(--linea); border-right:1px solid var(--linea); }
+    .cabeza { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--barra); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--linea); }
+    h1 { font-size:20px; }
+    .avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    button, input, textarea { font:inherit; color:var(--text); }
+    button { cursor:pointer; background:none; border:0; }
+    button:disabled { opacity:.5; cursor:default; }
+    .principal { background:var(--azul); color:#fff; border-radius:999px; font-weight:700; padding:9px 18px; }
+    .suave { color:var(--muted); font-size:14px; }
+    .vacio { text-align:center; padding:48px 24px; }
+    [hidden] { display:none !important; }
+    .fila-post { display:flex; gap:12px; padding:12px 16px; border-bottom:1px solid var(--linea); }
+    .contenido { flex:1; min-width:0; }
+    .quien { display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; }
+    .quien a { color:inherit; text-decoration:none; font-weight:700; }
+    .texto { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:2px; }
+    .imagen { display:block; max-width:100%; max-height:480px; border-radius:16px; border:1px solid var(--linea); margin-top:10px; }
+    .acciones { display:flex; gap:26px; margin-top:8px; }
+    .acciones button { display:flex; gap:6px; align-items:center; color:var(--muted); font-size:13px; padding:4px 0; }
+    .acciones svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .acciones .gusta { color:#f91880; } .acciones .gusta svg { fill:#f91880; }
+    #nuevo textarea { width:100%; border:0; background:transparent; resize:none; font-size:18px; min-height:56px; outline:none; }
+    #herramientas { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--linea); padding-top:10px; }
+    #previa { position:relative; display:inline-block; margin-bottom:8px; }
+    #previa button { position:absolute; top:16px; right:8px; background:rgba(0,0,0,.65); color:#fff; border-radius:50%; width:30px; height:30px; }
+    .respuestas { margin-top:8px; border-left:2px solid var(--linea); padding-left:12px; }
+    .respuestas form { display:flex; gap:8px; margin-top:8px; }
+    .respuestas input { flex:1; min-width:0; background:var(--hover); border:0; border-radius:999px; padding:8px 14px; font-size:16px; }
+    .respuesta { margin-bottom:8px; font-size:14px; overflow-wrap:anywhere; }
+    .enlace { color:var(--muted); font-size:12px; text-decoration:underline; margin-left:8px; }
+    #mas { display:block; margin:16px auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cabeza"><h1>Muro</h1></div>
+    <form id="nuevo" class="fila-post">
+      <span id="miFoto"></span>
+      <div class="contenido">
+        <textarea id="texto" maxlength="500" placeholder="¿Qué estás estudiando?" aria-label="Nueva publicación"></textarea>
+        <div id="previa" hidden><img class="imagen" alt="Foto elegida"><button type="button" aria-label="Quitar foto">✕</button></div>
+        <div id="herramientas">
+          <label style="cursor:pointer;color:var(--titulo);font-weight:600">📷 Foto<input type="file" id="archivo" accept="image/*" hidden></label>
+          <span><span class="suave" id="cuenta">0/500</span> <button class="principal" id="publicar" type="submit" disabled>Publicar</button></span>
+        </div>
+        <p class="suave" id="aviso" aria-live="polite">Lo ven todos los alumnos registrados. No publiques datos personales.</p>
+      </div>
+    </form>
+    <div id="muro"><p class="suave vacio">Cargando...</p></div>
+    <button type="button" id="mas" class="principal" hidden>Ver más</button>
+  </main>
+  <script type="module" src="nav.js"></script>
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, limit, arrayUnion, arrayRemove, serverTimestamp }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { el, foto, hace } from "./comun.js";
+
+    const $ = (id) => document.getElementById(id);
+    let yo = null, admin = false, imagen = "", tope = 20, cortar = null, publicaciones = [];
+    const usuarios = new Map(), abiertas = new Set(), borradores = new Map();
+    let ocultos = [];
+    try { ocultos = JSON.parse(localStorage.getItem("pumitas_ocultos") || "[]"); } catch {}
+
+    async function persona(uid) {
+      if (!usuarios.has(uid)) usuarios.set(uid, getDoc(doc(db, "usuarios", uid)).then(s => s.data() || { nombre: "Alumno" }).catch(() => ({ nombre: "Alumno" })));
+      return usuarios.get(uid);
+    }
+
+    const DIBUJOS = {
+      gusta: '<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',
+      responder: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>',
+      borrar: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+      reportar: '<path d="M5 21V4h13l-2 4 2 4H5"/>'
+    };
+    function accion(tipo, texto, etiqueta, alClic) {
+      const b = el("button");
+      b.type = "button";
+      b.setAttribute("aria-label", etiqueta);
+      b.title = etiqueta;
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${DIBUJOS[tipo]}</svg>`;
+      if (texto) b.append(el("span", "", texto));
+      b.onclick = async () => {
+        try { await alClic(b); }
+        catch (e) { console.warn(e); alert("No se pudo completar. Revisa tu conexión."); }
+      };
+      return b;
+    }
+
+    async function reportar(p, autor) {
+      const motivo = prompt("¿Por qué reportas esta publicación?");
+      if (!motivo?.trim()) return;
+      await addDoc(collection(db, "reportes"), { uid: yo, tipo: "publicacion", postId: p.id, autorUid: p.autorUid,
+        texto: p.texto || "", motivo: motivo.trim().slice(0, 300), creadoEn: serverTimestamp() });
+      if (confirm(`Gracias, lo revisaremos. ¿Quieres dejar de ver las publicaciones de ${autor.nombre || "esta persona"}?`)) {
+        ocultos.push(p.autorUid);
+        try { localStorage.setItem("pumitas_ocultos", JSON.stringify(ocultos)); } catch {}
+        pintar();
+      }
+    }
+
+    async function cargarRespuestas(p, caja) {
+      const lista = el("div");
+      const s = await getDocs(query(collection(db, "publicaciones", p.id, "respuestas"), orderBy("creadoEn", "asc"), limit(50)));
+      for (const d of s.docs) {
+        const r = d.data(), u = await persona(r.autorUid);
+        if (ocultos.includes(r.autorUid)) continue;
+        const linea = el("p", "respuesta");
+        linea.append(el("b", "", u.nombre || "Alumno"), el("span", "suave", ` · ${hace(r.creadoEn)}`), el("br"), document.createTextNode(r.texto || ""));
+        if (r.autorUid === yo || admin) {
+          const x = el("button", "enlace", "Borrar");
+          x.type = "button";
+          x.onclick = async () => { if (confirm("¿Borrar respuesta?")) { await deleteDoc(d.ref); cargarRespuestas(p, caja); } };
+          linea.append(x);
+        }
+        lista.append(linea);
+      }
+      const form = el("form"), campo = el("input"), enviar = el("button", "principal", "Enviar");
+      campo.maxLength = 300; campo.placeholder = "Tu respuesta"; campo.setAttribute("aria-label", "Tu respuesta");
+      campo.value = borradores.get(p.id) || "";
+      campo.oninput = () => borradores.set(p.id, campo.value);
+      enviar.type = "submit";
+      form.append(campo, enviar);
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const texto = campo.value.trim();
+        if (!texto) return;
+        enviar.disabled = true;
+        try {
+          await addDoc(collection(db, "publicaciones", p.id, "respuestas"), { autorUid: yo, texto, creadoEn: serverTimestamp() });
+          borradores.delete(p.id);
+          await cargarRespuestas(p, caja);
+        } catch (err) { console.warn(err); alert("No se pudo responder."); enviar.disabled = false; }
+      };
+      caja.replaceChildren(lista, form);
+    }
+
+    function tarjeta(p, u) {
+      const art = el("article", "fila-post");
+      const cuerpo = el("div", "contenido");
+      const quien = el("div", "quien");
+      const nombre = el("a", "", u.nombre || "Alumno");
+      nombre.href = `perfil.html?uid=${encodeURIComponent(p.autorUid)}`;
+      quien.append(nombre, el("span", "suave", `· ${hace(p.creadoEn)}`));
+      cuerpo.append(quien);
+      if (p.texto) cuerpo.append(el("p", "texto", p.texto));
+      // Solo se muestran fotos guardadas dentro de la publicación, nunca enlaces externos
+      if (p.imagen?.startsWith("data:image/")) {
+        const img = el("img", "imagen");
+        img.src = p.imagen; img.alt = `Foto publicada por ${u.nombre || "un alumno"}`; img.loading = "lazy";
+        cuerpo.append(img);
+      }
+      const respuestas = el("div", "respuestas");
+      respuestas.hidden = !abiertas.has(p.id);
+      const likes = p.likes || [], mio = likes.includes(yo);
+      const acciones = el("div", "acciones");
+      acciones.append(
+        accion("responder", "Responder", "Responder", async () => {
+          if (abiertas.has(p.id)) { abiertas.delete(p.id); respuestas.hidden = true; return; }
+          abiertas.add(p.id); respuestas.hidden = false;
+          await cargarRespuestas(p, respuestas);
+        }));
+      const corazon = accion("gusta", likes.length ? String(likes.length) : "", "Me gusta",
+        () => updateDoc(doc(db, "publicaciones", p.id), { likes: mio ? arrayRemove(yo) : arrayUnion(yo) }));
+      if (mio) corazon.classList.add("gusta");
+      acciones.append(corazon);
+      if (p.autorUid === yo || admin) acciones.append(accion("borrar", "", "Borrar", async () => {
+        if (confirm("¿Borrar esta publicación?")) await deleteDoc(doc(db, "publicaciones", p.id));
+      }));
+      if (p.autorUid !== yo) acciones.append(accion("reportar", "", "Reportar", () => reportar(p, u)));
+      cuerpo.append(acciones, respuestas);
+      if (abiertas.has(p.id)) cargarRespuestas(p, respuestas).catch(console.warn);
+      art.append(foto(u), cuerpo);
+      return art;
+    }
+
+    let turno = 0;
+    async function pintar() {
+      const mia = ++turno;
+      const visibles = publicaciones.filter(p => !ocultos.includes(p.autorUid));
+      const tarjetas = await Promise.all(visibles.map(async p => tarjeta(p, await persona(p.autorUid))));
+      if (mia !== turno) return;
+      $("muro").replaceChildren(...tarjetas);
+      if (!tarjetas.length) $("muro").append(el("p", "suave vacio", "Todavía no hay publicaciones. Escribe la primera."));
+      $("mas").hidden = publicaciones.length < tope;
+    }
+
+    function escuchar() {
+      cortar?.();
+      cortar = onSnapshot(query(collection(db, "publicaciones"), orderBy("creadoEn", "desc"), limit(tope)), (s) => {
+        publicaciones = s.docs.map(d => ({ ...d.data({ serverTimestamps: "estimate" }), id: d.id }));
+        pintar();
+      }, (e) => $("muro").replaceChildren(el("p", "suave vacio", `No se pudo cargar el muro: ${e.code || e.message}`)));
+    }
+    $("mas").onclick = () => { tope += 20; escuchar(); };
+
+    // ---------- Publicar ----------
+    const revisar = () => {
+      $("cuenta").textContent = `${$("texto").value.length}/500`;
+      $("publicar").disabled = !yo || (!$("texto").value.trim() && !imagen);
+    };
+    $("texto").oninput = revisar;
+    const quitarFoto = () => { imagen = ""; $("previa").hidden = true; $("archivo").value = ""; revisar(); };
+    $("previa").querySelector("button").onclick = quitarFoto;
+
+    // Reduce la foto para que quepa en la base de datos y le quita datos como la ubicación
+    async function reducir(archivo) {
+      const url = URL.createObjectURL(archivo);
+      const img = new Image();
+      img.src = url;
+      try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+      for (let lado = 1080; lado >= 360; lado = Math.round(lado * .75)) {
+        const k = Math.min(1, lado / Math.max(img.width, img.height));
+        const lienzo = document.createElement("canvas");
+        lienzo.width = Math.round(img.width * k); lienzo.height = Math.round(img.height * k);
+        const c = lienzo.getContext("2d");
+        c.fillStyle = "#fff"; c.fillRect(0, 0, lienzo.width, lienzo.height);
+        c.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+        for (const calidad of [.8, .65, .5]) {
+          const datos = lienzo.toDataURL("image/jpeg", calidad);
+          if (datos.length <= 350000) return datos;
+        }
+      }
+      throw new Error("La foto es demasiado grande");
+    }
+    $("archivo").onchange = async () => {
+      const archivo = $("archivo").files[0];
+      if (!archivo) return;
+      try {
+        imagen = await reducir(archivo);
+        $("previa").querySelector("img").src = imagen;
+        $("previa").hidden = false;
+      } catch (e) { console.warn(e); alert("No se pudo usar esa imagen."); quitarFoto(); }
+      revisar();
+    };
+    $("nuevo").onsubmit = async (e) => {
+      e.preventDefault();
+      const texto = $("texto").value.trim();
+      if (!yo || (!texto && !imagen)) return;
+      $("publicar").disabled = true;
+      try {
+        await addDoc(collection(db, "publicaciones"), { autorUid: yo, texto, imagen, likes: [], creadoEn: serverTimestamp() });
+        $("texto").value = "";
+        quitarFoto();
+      } catch (err) { console.warn(err); alert("No se pudo publicar. Revisa las reglas de Firebase."); }
+      revisar();
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { location.href = "login.html"; return; }
+      yo = user.uid;
+      $("miFoto").replaceChildren(foto(await persona(yo)));
+      admin = await getDoc(doc(db, "admins", yo)).then(s => s.exists()).catch(() => false);
+      revisar();
+      escuchar();
+    });
+  </script>
+</body>
+</html>

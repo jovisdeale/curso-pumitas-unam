@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mensajes · Pumitas UNAM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f3d68">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="tema.css">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    main { max-width:600px; margin:0 auto; background:var(--card); min-height:100vh; border-left:1px solid var(--linea); border-right:1px solid var(--linea); }
+    .cabeza { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--barra); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--linea); }
+    h1 { font-size:20px; }
+    .avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    button, input, textarea { font:inherit; color:var(--text); }
+    button { cursor:pointer; background:none; border:0; }
+    button:disabled { opacity:.5; cursor:default; }
+    .principal { background:var(--azul); color:#fff; border-radius:999px; font-weight:700; padding:9px 18px; }
+    .suave { color:var(--muted); font-size:14px; }
+    .vacio { text-align:center; padding:48px 24px; }
+    [hidden] { display:none !important; }
+    .fila { display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:12px 16px; }
+    .fila:hover { background:var(--hover); }
+    .fila .datos { flex:1; min-width:0; }
+    .fila b { display:block; }
+    .fila .suave { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fila.nuevo .suave { color:var(--text); font-weight:700; }
+    .bolita { width:10px; height:10px; border-radius:50%; background:#ff1f4b; flex-shrink:0; }
+    #charla { display:flex; flex-direction:column; min-height:calc(100vh - 92px); }
+    #globos { flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; padding:14px; }
+    .globo { max-width:78%; padding:9px 13px; border-radius:20px; background:var(--hover); overflow-wrap:anywhere; white-space:pre-wrap; align-self:flex-start; }
+    .globo.mio { align-self:flex-end; background:var(--azul); color:#fff; }
+    .globo a, .globo button { display:inline-block; margin-top:6px; background:var(--card); color:var(--text); border-radius:999px; padding:5px 12px; font-size:13px; font-weight:700; text-decoration:none; }
+    #enviar { position:sticky; bottom:calc(78px + env(safe-area-inset-bottom)); display:flex; gap:8px; padding:10px; background:var(--card); border-top:1px solid var(--linea); }
+    #enviar input { flex:1; min-width:0; background:var(--hover); border:0; border-radius:999px; padding:11px 16px; font-size:16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="lista">
+      <div class="cabeza"><h1>Mensajes</h1></div>
+      <div id="conversaciones"><p class="suave vacio">Cargando...</p></div>
+    </section>
+    <section id="charla" hidden>
+      <div class="cabeza"><button type="button" id="atras" aria-label="Volver">←</button><span id="conQuien" style="display:flex;gap:10px;align-items:center"></span></div>
+      <div id="globos" aria-live="polite"></div>
+      <form id="enviar">
+        <input id="texto" maxlength="400" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje">
+        <button class="principal" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="nav.js"></script>
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { collection, doc, getDoc, getDocs, addDoc, onSnapshot, query, where, orderBy, limit, limitToLast, serverTimestamp, runTransaction }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { el, foto, hace } from "./comun.js";
+
+    const $ = (id) => document.getElementById(id);
+    let yo = null, perfil = {}, con = null, cortar = null, cortes = [];
+    const amigos = new Map(), ultimos = new Map();
+    const chat = (uid) => collection(db, "chats", [yo, uid].sort().join("_"), "mensajes");
+    const leido = (uid) => { try { return Number(localStorage.getItem(`pumitas_leido_${uid}`)) || 0; } catch { return 0; } };
+    const marcarLeido = (uid, m) => { try { localStorage.setItem(`pumitas_leido_${uid}`, m?.creadoEn?.toMillis?.() || Date.now()); } catch {} };
+
+    function pintarLista() {
+      const orden = [...amigos.keys()].sort((a, b) => (ultimos.get(b)?.creadoEn?.toMillis?.() || 0) - (ultimos.get(a)?.creadoEn?.toMillis?.() || 0));
+      if (!orden.length) {
+        const v = el("div", "vacio");
+        const a = el("a", "", "Buscar amigos en tu perfil");
+        a.href = "perfil.html"; a.style.color = "var(--titulo)";
+        v.append(el("p", "suave", "Aún no tienes amigos para escribirles."), a);
+        return $("conversaciones").replaceChildren(v);
+      }
+      $("conversaciones").replaceChildren(...orden.map(uid => {
+        const u = amigos.get(uid), m = ultimos.get(uid);
+        const nuevo = m && m.autorUid !== yo && (m.creadoEn?.toMillis?.() || 0) > leido(uid);
+        const fila = el("button", nuevo ? "fila nuevo" : "fila");
+        fila.type = "button";
+        const datos = el("span", "datos");
+        datos.append(el("b", "", u.nombre || "Alumno"),
+          el("span", "suave", m ? `${m.autorUid === yo ? "Tú: " : ""}${m.texto} · ${hace(m.creadoEn)}` : "Toca para escribirle"));
+        fila.append(foto(u), datos);
+        if (nuevo) fila.append(el("span", "bolita"));
+        fila.onclick = () => abrir(uid);
+        return fila;
+      }));
+    }
+
+    async function aceptarReto(retoId) {
+      const entra = await runTransaction(db, async (tx) => {
+        const ref = doc(db, "retos", retoId);
+        const r = (await tx.get(ref)).data();
+        if (!r) return false;
+        if (r.estado === "pendiente" && r.retadoUid === yo) {
+          tx.update(ref, { estado: "jugando", retadoNombre: perfil.nombre || "Alumno", retadoElo: perfil.eloGlobal ?? 1000, iniciadoEn: serverTimestamp() });
+          return true;
+        }
+        return r.estado === "jugando" || r.estado === "aceptado";
+      });
+      if (entra) location.href = `duelo.html?id=${encodeURIComponent(retoId)}`;
+      else alert("Este reto ya no está disponible.");
+    }
+
+    function globo(m) {
+      const g = el("div", m.autorUid === yo ? "globo mio" : "globo", m.texto || "");
+      if (m.tipo === "reto" && m.retoId) {
+        g.append(document.createElement("br"));
+        if (m.autorUid === yo) {
+          const a = el("a", "", "Entrar a la arena");
+          a.href = `duelo.html?id=${encodeURIComponent(m.retoId)}`;
+          g.append(a);
+        } else {
+          const b = el("button", "", "Aceptar reto");
+          b.type = "button";
+          b.onclick = () => aceptarReto(m.retoId).catch(e => { console.warn(e); alert("No se pudo entrar al reto."); });
+          g.append(b);
+        }
+      }
+      return g;
+    }
+
+    function abrir(uid) {
+      const u = amigos.get(uid);
+      if (!u) return;
+      con = uid;
+      history.replaceState(null, "", `?con=${encodeURIComponent(uid)}`);
+      $("lista").hidden = true; $("charla").hidden = false;
+      const enlace = el("a", "", u.nombre || "Alumno");
+      enlace.href = `perfil.html?uid=${encodeURIComponent(uid)}`;
+      enlace.style.cssText = "color:inherit;font-weight:700;text-decoration:none";
+      $("conQuien").replaceChildren(foto(u), enlace);
+      $("globos").replaceChildren();
+      cortar?.();
+      cortar = onSnapshot(query(chat(uid), orderBy("creadoEn", "asc"), limitToLast(80)), (s) => {
+        const todos = s.docs.map(d => d.data({ serverTimestamps: "estimate" }));
+        $("globos").replaceChildren(...todos.map(globo));
+        if (!todos.length) $("globos").append(el("p", "suave vacio", "Saluda o rétalo a un duelo desde tu perfil."));
+        marcarLeido(uid, todos.at(-1));
+        window.scrollTo(0, document.body.scrollHeight);
+      }, (e) => $("globos").replaceChildren(el("p", "suave vacio", `No se pudo abrir el chat: ${e.code || e.message}`)));
+    }
+
+    $("atras").onclick = () => {
+      cortar?.(); cortar = null; con = null;
+      history.replaceState(null, "", "mensajes.html");
+      $("charla").hidden = true; $("lista").hidden = false;
+      pintarLista();
+    };
+    $("enviar").onsubmit = async (e) => {
+      e.preventDefault();
+      const texto = $("texto").value.trim();
+      if (!texto || !con) return;
+      $("texto").value = "";
+      try {
+        await addDoc(chat(con), { autorUid: yo, paraUid: con, tipo: "texto", texto, creadoEn: serverTimestamp() });
+      } catch (err) {
+        console.warn(err);
+        $("texto").value = texto;
+        alert("No se pudo enviar.");
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      cortes.forEach(c => c()); cortes = [];
+      if (!user) { location.href = "login.html"; return; }
+      yo = user.uid;
+      try {
+        perfil = (await getDoc(doc(db, "usuarios", yo))).data() || {};
+        const sols = collection(db, "solicitudesAmistad");
+        const [de, para] = await Promise.all([
+          getDocs(query(sols, where("deUid", "==", yo), where("estado", "==", "aceptada"))),
+          getDocs(query(sols, where("paraUid", "==", yo), where("estado", "==", "aceptada")))
+        ]);
+        const ids = new Set([...(perfil.amigos || []), ...de.docs.map(d => d.data().paraUid), ...para.docs.map(d => d.data().deUid)]);
+        await Promise.all([...ids].map(async (uid) => {
+          const s = await getDoc(doc(db, "usuarios", uid));
+          if (s.exists()) amigos.set(uid, s.data());
+        }));
+        pintarLista();
+        for (const uid of amigos.keys()) {
+          cortes.push(onSnapshot(query(chat(uid), orderBy("creadoEn", "desc"), limit(1)), (s) => {
+            ultimos.set(uid, s.docs[0]?.data({ serverTimestamps: "estimate" }));
+            if (!con) pintarLista();
+          }, (e) => console.warn(e)));
+        }
+        const pedido = new URLSearchParams(location.search).get("con");
+        if (pedido) abrir(pedido);
+      } catch (e) {
+        console.warn(e);
+        $("conversaciones").replaceChildren(el("p", "suave vacio", "No se pudieron cargar tus mensajes. Revisa tu conexión."));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -124,7 +124,34 @@
 
     function verReportes(cuerpo) {
       if (!reportes.length) return vacio(cuerpo, "No hay reportes pendientes.");
-      reportes.forEach(r => cuerpo.append(editor(r)));
+      reportes.forEach(r => cuerpo.append(r.tipo === "publicacion" ? delMuro(r) : editor(r)));
+    }
+
+    function delMuro(r) {
+      const nombre = (id) => usuarios.find(u => u.id === id)?.nombre || "Alumno";
+      const c = el("section", "caja");
+      c.append(el("p", "suave", `Muro · publicó ${nombre(r.autorUid)} · reportó ${nombre(r.uid)}`),
+        el("p", "pregunta", `“${r.motivo || "Sin motivo"}”`), el("p", "persona", r.texto || "(solo foto)"));
+      const foto = el("img");
+      foto.alt = "Foto reportada"; foto.style.cssText = "max-width:100%;border-radius:12px;margin-top:8px"; foto.hidden = true;
+      c.append(foto);
+      getDoc(doc(db, "publicaciones", r.postId)).then(s => {
+        const img = s.data()?.imagen;
+        if (img?.startsWith("data:image/")) { foto.src = img; foto.hidden = false; }
+      }).catch(console.warn);
+      const cerrar = async () => {
+        await deleteDoc(doc(db, "reportes", r.id));
+        reportes = reportes.filter(x => x.id !== r.id);
+        pintar();
+      };
+      const fila = el("div", "fila");
+      fila.append(boton("Borrar publicación", async () => {
+        if (!confirm("¿Borrar la publicación?")) return;
+        await deleteDoc(doc(db, "publicaciones", r.postId));
+        await cerrar();
+      }, "boton oro"), boton("Descartar reporte", cerrar));
+      c.append(fila);
+      return c;
     }
 
     function editor(r) {
