@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f3d68">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <script src="app.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal de Alumnos — Horario y Asistencia</title>
@@ -182,6 +186,10 @@ button:active {
     transition: none !important;
   }
 }
+.notice-empty { background: #fbf3dc; border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1.15rem; font-size: 0.9rem; }
+.notice-empty a, .inline-help a, .aviso a { color: var(--accent); }
+.inline-help { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+.aviso { margin: 0 0 1rem; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -235,6 +243,8 @@ button:active {
             <option value="Justificante / aviso previo">Justificante / aviso previo</option>
           </select>
         </div>
+
+        <p class="aviso">Al enviar, tus datos se usan para el control de tu horario y asistencia. Lee el <a href="privacidad.html">Aviso de privacidad</a>.</p>
 
         <button type="submit">Enviar horario y asistencia</button>
         <p class="status-msg" id="estadoEnvio" aria-live="polite"></p>

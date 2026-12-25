@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f3d68">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <script src="app.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Práctica · Arena Pumitas</title>
@@ -61,6 +65,7 @@
   </main>
 
   <script type="module">
+    import { compartirReto, racha } from "./tarjeta.js";
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { collection, doc, getDoc, updateDoc, query, where, onSnapshot }
@@ -244,11 +249,30 @@
     function rankingDelDia(fecha) {
       const c = caja("Ranking de hoy", "Gana quien tenga más aciertos; el tiempo desempata.");
       const tabla = el("table");
-      c.append(tabla, boton("Volver", menu));
+      // Botón para presumir el resultado propio
+      let mio = null;
+      const aviso = el("p", "suave");
+      const compartir = boton("Compartir en WhatsApp", async () => {
+        compartir.disabled = true;
+        try { aviso.textContent = await compartirReto(mio); }
+        catch (e) { console.warn(e); aviso.textContent = "No se pudo crear la imagen."; }
+        compartir.disabled = false;
+      }, "boton oro");
+      compartir.hidden = true;
+      const fila = el("div", "barra");
+      fila.append(boton("Volver", menu), compartir);
+      c.append(tabla, fila, aviso);
       pintar(c);
       pararRanking = onSnapshot(query(collection(db, "usuarios"), where("retoDia.fecha", "==", fecha)), (snap) => {
         const filas = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => b.retoDia.aciertos - a.retoDia.aciertos || a.retoDia.segundos - b.retoDia.segundos);
+        const i = filas.findIndex(u => u.id === uid);
+        if (i >= 0) {
+          const u = filas[i];
+          mio = { nombre: u.nombre || "Alumno", aciertos: u.retoDia.aciertos, tiempo: tiempo(u.retoDia.segundos),
+                  fecha, puesto: i + 1, total: filas.length, dias: racha(u.diasReto, fecha) };
+          compartir.hidden = false;
+        }
         tabla.replaceChildren(...filas.map((u, i) => {
           const tr = el("tr");
           tr.append(

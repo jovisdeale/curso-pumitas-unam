@@ -75,19 +75,20 @@
         <li>De tu perfil: foto, ubicación y descripción que tú decidas poner.</li>
         <li>De tu actividad: Elo, partidas, resultados, errores guardados, retos, liga, amigos y solicitudes.</li>
         <li>Lo que escribes: mensajes del chat y reportes de preguntas.</li>
+        <li>En el Portal de alumnos: nombre, correo, horario y asistencia que envías.</li>
         <li>Si tienes premium: la fecha en que vence.</li>
       </ul>
       <p>No te pedimos datos sensibles; no los escribas en tu perfil ni en el chat.</p>
 
       <h3>Para qué los usamos</h3>
-      <p>Finalidades necesarias para darte el servicio: crear y proteger tu cuenta, emparejarte en duelos, calcular tu puntuación, mostrar el ranking, guardar tu avance, permitir el chat y las amistades, corregir preguntas y administrar el acceso premium.</p>
+      <p>Finalidades necesarias para darte el servicio: crear y proteger tu cuenta, emparejarte en duelos, calcular tu puntuación, mostrar el ranking, guardar tu avance, llevar el control de horarios y asistencia, permitir el chat y las amistades, corregir preguntas y administrar el acceso premium.</p>
       <p>No usamos tus datos para publicidad ni los vendemos.</p>
 
       <h3>Quién puede verlos</h3>
       <p>Otros usuarios registrados pueden ver tu perfil (nombre, correo, foto, ubicación, descripción), tu Elo, resultados y posición en el ranking. Tus mensajes los ven tú y la persona con quien hablas. Quien administra el sitio puede acceder a la información para operarlo y atender reportes.</p>
 
       <h3>Proveedores</h3>
-      <p>Usamos Google Firebase (cuentas y base de datos) y Netlify (alojamiento del sitio), que tratan los datos para prestarnos esos servicios y pueden hacerlo fuera de México. Cuando no tienes foto, el avatar se genera con DiceBear, que recibe el nombre mostrado y datos técnicos de la conexión. No hacemos otras transferencias salvo las que permita o exija la ley.</p>
+      <p>Usamos Google Firebase (cuentas y base de datos), Google Apps Script (registro de horario y asistencia) y Netlify (alojamiento del sitio), que tratan los datos para prestarnos esos servicios y pueden hacerlo fuera de México. Cuando no tienes foto, el avatar se genera con DiceBear, que recibe el nombre mostrado y datos técnicos de la conexión. No hacemos otras transferencias salvo las que permita o exija la ley.</p>
 
       <h3>Almacenamiento en tu navegador</h3>
       <p>Guardamos en tu dispositivo tu sesión, el tema claro u oscuro, tu agenda, tu avance y el simulacro que tengas a medias. Puedes borrarlo desde tu navegador.</p>
@@ -113,9 +114,9 @@
   <script>
     // LLENA ESTOS TRES DATOS ANTES DE PUBLICAR
     const RESPONSABLE = {
-      nombre: "Jovani Peña Rodriguez",     // tu nombre completo o el de tu negocio
-      domicilio: "Unidad Habitacional CDMX 10200",  // domicilio para recibir notificaciones
-      correo: "jovanipenarodriguez@gmail.com"      // correo donde atenderás solicitudes
+      nombre: "",     // tu nombre completo o el de tu negocio
+      domicilio: "",  // domicilio para recibir notificaciones
+      correo: ""      // correo donde atenderás solicitudes
     };
     const FALTA = { nombre: "[FALTA TU NOMBRE]", domicilio: "[FALTA TU DOMICILIO]", correo: "[FALTA TU CORREO]" };
     document.querySelectorAll("[data-dato]").forEach(n => {

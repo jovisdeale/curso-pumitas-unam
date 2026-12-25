@@ -1,0 +1,16 @@
+{
+  "name": "Pumitas UNAM",
+  "short_name": "Pumitas",
+  "description": "Prepárate y compite rumbo al examen de ingreso",
+  "lang": "es-MX",
+  "start_url": "curso.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#00102e",
+  "theme_color": "#0f3d68",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -53,7 +53,8 @@ if (formRegistro) {
         derrotas: 0,
         empates: 0,
         rachaActual: 0,
-        creadoEn: serverTimestamp()
+        creadoEn: serverTimestamp(),
+        avisoAceptado: serverTimestamp()
       });
 
       localStorage.setItem("pumitas_nombre", nombre);
