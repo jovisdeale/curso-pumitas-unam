@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar Pumitas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f3d68">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <script src="app.js" defer></script>
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --azul:#0f3d68; --titulo:#0f3d68; --oro-suave:#fbf3dc; --border:rgba(0,0,0,.1); }
+    body.dark-mode { --bg:#0f1115; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --azul:#3b74ad; --titulo:#bcd8f5; --oro-suave:#332b14; --border:rgba(255,255,255,.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px 16px 90px; }
+    main { max-width:480px; margin:0 auto; }
+    .volver { display:inline-block; color:var(--text); text-decoration:none; background:var(--card); border:1px solid var(--border); border-radius:999px; padding:9px 16px; font-weight:600; font-size:14px; }
+    header { text-align:center; margin:22px 0; }
+    header img { width:96px; height:96px; border-radius:22px; }
+    h1 { font-size:27px; color:var(--titulo); margin-top:12px; }
+    header p, .suave { color:var(--muted); font-size:14px; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px; margin-bottom:14px; }
+    section.tuyo { border:2px solid var(--azul); }
+    h2 { font-size:18px; color:var(--titulo); margin-bottom:12px; }
+    ol { list-style:none; } li { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+    li svg { width:42px; height:42px; flex-shrink:0; padding:9px; border-radius:12px; background:var(--oro-suave); fill:none; stroke:var(--titulo); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    button { width:100%; font:700 16px inherit; font-family:inherit; background:var(--azul); color:#fff; border:0; border-radius:999px; padding:15px; cursor:pointer; margin-bottom:12px; }
+    .nota { background:var(--oro-suave); border-radius:14px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <script>try { document.body.classList.toggle("dark-mode", localStorage.getItem("pumitas_theme") === "dark"); } catch {}</script>
+  <main>
+    <a class="volver" href="index.html">← Inicio</a>
+    <header>
+      <img src="icono-192.png" alt="">
+      <h1>Instala Pumitas</h1>
+      <p>Ábrela desde tu pantalla de inicio, como cualquier app. Es gratis y no necesitas tienda.</p>
+    </header>
+
+    <p class="nota" id="dentro" hidden>Estás en el navegador de otra app. Toca el menú y elige <b>Abrir en el navegador</b> para poder instalar.</p>
+    <p class="nota" id="lista" hidden>✅ Ya la tienes instalada. Búscala entre tus apps como <b>Pumitas</b>.</p>
+
+    <section id="android" aria-labelledby="tAndroid">
+      <h2 id="tAndroid">Android o computadora</h2>
+      <button type="button" id="instalar" hidden>Instalar ahora</button>
+      <p class="suave" style="margin-bottom:12px" id="manual">Si no ves el botón de instalar, hazlo desde Chrome:</p>
+      <ol>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg><span>Toca los tres puntos del navegador.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</span></li>
+      </ol>
+    </section>
+
+    <section id="iphone" aria-labelledby="tIphone">
+      <h2 id="tIphone">iPhone o iPad</h2>
+      <ol>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg><span>En Safari, toca <b>Compartir</b>.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Baja y elige <b>Agregar a inicio</b>.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Toca <b>Agregar</b>. Listo.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const agente = navigator.userAgent;
+    const apple = /iphone|ipad|ipod/i.test(agente) || (/macintosh/i.test(agente) && navigator.maxTouchPoints > 1);
+
+    // Primero la tarjeta del aparato que se está usando
+    if (apple) $("android").before($("iphone"));
+    $(apple ? "iphone" : "android").classList.add("tuyo");
+    $("dentro").hidden = !/FBAN|FBAV|Instagram|TikTok|; wv\)/i.test(agente);
+
+    const yaInstalada = () => {
+      $("lista").hidden = false;
+      $("android").hidden = $("iphone").hidden = true;
+    };
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) yaInstalada();
+
+    const activar = () => {
+      if (!window.pumitasInstalar) return;
+      $("instalar").hidden = false;
+      $("manual").textContent = "O desde el menú del navegador:";
+    };
+    addEventListener("pumitas-instalable", activar);
+    addEventListener("DOMContentLoaded", activar);
+    addEventListener("appinstalled", yaInstalada);
+    $("instalar").onclick = async () => {
+      const permiso = window.pumitasInstalar;
+      if (!permiso) return;
+      permiso.prompt();
+      await permiso.userChoice;
+      window.pumitasInstalar = null;
+      $("instalar").hidden = true;
+    };
+  </script>
+</body>
+</html>
