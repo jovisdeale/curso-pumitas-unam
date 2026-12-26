@@ -408,6 +408,11 @@
     }
   </style>
   <link rel="stylesheet" href="tema.css" />
+  <style>
+    .tabs { overflow-x:auto; scrollbar-width:none; } .tabs .tab { white-space:nowrap; }
+    .muro-perfil { padding:0 !important; overflow:visible; } .muro-perfil .pub:last-child { border-bottom:0; }
+    [hidden] { display:none !important; }
+  </style>
 </head>
 <body class="competir">
   <div class="container">
@@ -427,6 +432,7 @@
       <div class="user-info">
         <div class="user-name-row">
           <span class="badge-star">★</span>
+          <span id="perfilInsignia"></span>
           <span id="perfilNombre" class="user-name">Cargando...</span>
         </div>
         <div class="location">📍 <span id="perfilUbicacion">CDMX</span></div>
@@ -456,6 +462,8 @@
       <button class="tab active" data-tab="general">Visión general</button>
       <button class="tab" data-tab="partidas">Partidas</button>
       <button class="tab" data-tab="estadisticas">Estadísticas</button>
+      <button class="tab" data-tab="media">Media</button>
+      <button class="tab" data-tab="guardados" id="tabGuardados" hidden>Guardados</button>
       <button class="tab" data-tab="amigos">Amigos</button>
     </nav>
 
@@ -497,6 +505,14 @@
           </div>
         </section>
 
+        <!-- PESTAÑA: MEDIA (lo que publicas) -->
+        <section id="tab-media" class="hidden">
+          <div class="panel muro-perfil" id="listaMedia"></div>
+        </section>
+        <section id="tab-guardados" class="hidden">
+          <div class="panel muro-perfil" id="listaGuardados"></div>
+        </section>
+
         <!-- PESTAÑA: AMIGOS -->
         <section id="tab-amigos" class="hidden">
           <div class="panel">
@@ -510,13 +526,6 @@
             <h3>Solicitudes recibidas</h3>
             <div id="solicitudesRecibidas">
               <p style="color:var(--text-muted);font-size:13px;">Sin solicitudes pendientes.</p>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>Mis amigos</h3>
-            <div id="listaAmigosDetallada">
-              <p style="color:var(--text-muted);font-size:13px;">Cargando amigos...</p>
             </div>
           </div>
 
@@ -653,11 +662,13 @@
   </div>
 
   <script type="module">
+    import { insigniaDe, crearInsignia } from "./insignia.js";
+    import { crearPublicaciones } from "./posts.js";
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       doc, getDoc, setDoc, updateDoc, collection, query, where,
-      orderBy, onSnapshot, getDocs, addDoc, arrayUnion, serverTimestamp, runTransaction
+      orderBy, onSnapshot, getDocs, addDoc, limit, arrayUnion, serverTimestamp, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     let currentUser = null;
@@ -1027,36 +1038,6 @@
       });
     }
 
-    async function renderizarListaAmigosDetallada(listaUids) {
-      const cont = document.getElementById("listaAmigosDetallada");
-      if (!listaUids.length) {
-        cont.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">Aún no tienes amigos agregados.</p>`;
-        return;
-      }
-      cont.innerHTML = "";
-      for (const uid of listaUids) {
-        const snap = await getDoc(doc(db, "usuarios", uid));
-        if (!snap.exists()) continue;
-        const u = snap.data();
-        const row = document.createElement("div");
-        row.className = "friend-card";
-        row.innerHTML = `
-          <div>
-            <strong>${escapeHtml(u.nombre || "Alumno")}</strong>
-            <div style="font-size:12px;color:var(--text-muted);">Elo global: ${u.eloGlobal ?? 1000}</div>
-          </div>
-          <div class="friend-actions">
-            <a class="btn btn-sm" href="perfil.html?uid=${encodeURIComponent(uid)}" style="text-decoration:none;">Ver perfil</a>
-            <button class="btn btn-green btn-sm btn-retar" type="button">Retar</button>
-            <button class="btn btn-sm btn-chat" type="button">Chat</button>
-          </div>
-        `;
-        row.querySelector(".btn-retar").addEventListener("click", () => abrirModalReto(uid, u.nombre || "Amigo"));
-        row.querySelector(".btn-chat").addEventListener("click", () => abrirChatCon(uid, u.nombre || "Amigo"));
-        cont.appendChild(row);
-      }
-    }
-
     function abrirModalReto(uid, nombre) {
       amigoRetoActual = { uid, nombre };
       document.getElementById("tituloModalReto").textContent = `Retar a ${nombre}`;
@@ -1192,13 +1173,52 @@
       }
     });
 
+    // Media: lo que publicó o reposteó el dueño del perfil. Guardados: solo en el propio.
+    let pubs = null;
+    async function cargarPublicaciones(cual) {
+      if (!currentUser) return;
+      const caja = document.getElementById(cual === "media" ? "listaMedia" : "listaGuardados");
+      const aviso = (t) => { const p = document.createElement("p"); p.className = "sin-nada"; p.textContent = t; return p; };
+      const uid = perfilUidParam || currentUser.uid;
+      caja.replaceChildren(aviso("Cargando..."));
+      try {
+        pubs ||= await crearPublicaciones(currentUser.uid, () => cargarPublicaciones(cual));
+        const todas = collection(db, "publicaciones");
+        const leer = (d) => ({ ...d.data(), id: d.id });
+        let lista;
+        if (cual === "media") {
+          const [propias, reposts] = await Promise.all([
+            getDocs(query(todas, where("autorUid", "==", uid), limit(100))),
+            getDocs(query(todas, where("reposts", "array-contains", uid), limit(50)))
+          ]);
+          lista = [...new Map([...propias.docs, ...reposts.docs].map(d => [d.id, leer(d)])).values()]
+            .sort((a, b) => (b.creadoEn?.toMillis?.() || 0) - (a.creadoEn?.toMillis?.() || 0));
+        } else {
+          const docs = await Promise.all([...pubs.idsGuardados()].map(id => getDoc(doc(db, "publicaciones", id))));
+          lista = docs.filter(d => d.exists()).map(leer);
+        }
+        const tarjetas = await Promise.all(lista.filter(p => !pubs.oculto(p.autorUid))
+          .map(p => pubs.tarjeta(p, { marcaDe: cual === "media" ? uid : undefined })));
+        caja.replaceChildren(...tarjetas);
+        if (!tarjetas.length) caja.append(aviso(cual === "media" ? "Todavía no hay publicaciones." : "Toca el marcador de una publicación para guardarla aquí."));
+      } catch (e) {
+        console.warn(e);
+        caja.replaceChildren(aviso("No se pudieron cargar las publicaciones."));
+      }
+    }
+    document.querySelectorAll('.tab[data-tab="media"], .tab[data-tab="guardados"]')
+      .forEach((b) => b.addEventListener("click", () => cargarPublicaciones(b.dataset.tab)));
+    onAuthStateChanged(auth, (u) => {
+      document.getElementById("tabGuardados").hidden = !u || (!!perfilUidParam && perfilUidParam !== u.uid);
+    });
+
     // Cambio de pestañas
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.dataset.tab;
-        ["general", "partidas", "estadisticas", "amigos"].forEach((id) => {
+        ["general", "partidas", "estadisticas", "media", "guardados", "amigos"].forEach((id) => {
           document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
         });
       });
@@ -1320,6 +1340,7 @@
       }
 
       document.getElementById("perfilNombre").textContent = perfilData.nombre || "Alumno";
+      document.getElementById("perfilInsignia").replaceChildren(...(insigniaDe(perfilData) ? [crearInsignia(perfilData)] : []));
       document.getElementById("perfilUbicacion").textContent = perfilData.ubicacion || "CDMX";
       document.getElementById("perfilBio").textContent = perfilData.bio || "Aspirante UNAM";
       document.getElementById("perfilRacha").textContent = perfilData.rachaActual || 0;
@@ -1372,9 +1393,6 @@
       document.getElementById("sideNumAmigos").textContent = amigosPerfil.length;
       await renderizarAmigos(amigosPerfil);
 
-      // La pestaña Amigos siempre muestra tus propios amigos para retar/chatear
-      const misAmigos = currentData.amigos || [];
-      await renderizarListaAmigosDetallada(misAmigos);
     }
 
     async function renderizarAmigos(listaUids) {

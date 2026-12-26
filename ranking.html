@@ -20,22 +20,27 @@
     nav a { color: #f8fafc; text-decoration: none; font-weight: 700; font-size: 14px; background: #16223b; border: 1px solid rgba(148,163,184,.2); border-radius: 10px; padding: 10px 14px; }
     h1 { font-size: 26px; }
     .sub { color: #94a3b8; font-size: 14px; margin: 6px 0 18px; }
-    ol { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .fila {
-      display: grid; grid-template-columns: 40px 46px minmax(0,1fr) auto; align-items: center; gap: 12px;
-      background: #111c33; border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 10px 14px;
-      color: inherit; text-decoration: none;
-    }
-    .fila:hover { background: #1e2d4d; }
-    .fila.yo { border-color: #3b82f6; background: rgba(59,130,246,.18); }
-    .puesto { font-weight: 900; font-size: 17px; text-align: center; color: #94a3b8; }
-    .fila img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #16223b; }
-    .nombre { font-weight: 800; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .detalle { color: #94a3b8; font-size: 12px; margin-top: 2px; }
-    .elo { font-weight: 900; font-size: 20px; color: #93c5fd; }
     #estado { color: #94a3b8; font-size: 14px; margin-top: 14px; }
   </style>
   <link rel="stylesheet" href="tema.css" />
+  <style>
+    /* Tabla compacta: una sola lista, puestos en cuadro y Elo a la derecha */
+    #lista { list-style:none; background:var(--card); border:1px solid var(--linea); border-radius:14px; overflow:hidden; }
+    #lista:empty { display:none; }
+    body.competir #lista .fila { display:flex; align-items:center; gap:10px; padding:5px 16px 5px 10px; border:0; border-radius:0; color:var(--text); text-decoration:none; }
+    body.competir #lista li + li .fila { border-top:1px solid var(--linea); }
+    body.competir #lista .puesto { width:50px; height:50px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:4px; font-size:15px !important; font-weight:800; color:var(--muted); }
+    body.competir #lista .puesto:is(.p1,.p2,.p3) { font-size:21px !important; color:#fff !important; }
+    body.competir #lista .puesto.p1 { background:#c59b27; }
+    body.competir #lista .puesto.p2 { background:#8b93a5; }
+    body.competir #lista .puesto.p3 { background:#b06a32; }
+    #lista img { width:50px; height:50px; flex-shrink:0; border-radius:4px; object-fit:cover; background:var(--hover); }
+    .quien { flex:1; min-width:0; display:flex; align-items:center; gap:6px; }
+    .titulo { flex-shrink:0; background:var(--azul); color:#fff; border-radius:4px; padding:2px 5px; font-size:11px; font-weight:800; }
+    .nombre { font-weight:700; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .premium { flex-shrink:0; font-size:14px; }
+    .elo { font-weight:700; font-size:17px; }
+  </style>
 </head>
 <body class="competir">
   <main>
@@ -50,6 +55,7 @@
   </main>
 
   <script type="module">
+    import { insigniaDe, crearInsignia } from "./insignia.js";
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -82,16 +88,19 @@
       foto.onerror = () => { foto.onerror = null; foto.src = avatarFallback(nombre); };
       foto.src = j.fotoURL || avatarFallback(nombre);
 
-      const info = crear("div");
-      const partidas = Number(j.partidasJugadas || 0);
-      info.append(
-        crear("div", "nombre", j.uid === miUid ? `${nombre} (tú)` : nombre),
-        crear("div", "detalle", `${calcularTitulo(elo)}${partidas ? ` · ${partidas} ${partidas === 1 ? "partida" : "partidas"}` : ""}`)
-      );
+      const quien = crear("span", "quien");
+      quien.append(insigniaDe(j) ? crearInsignia(j) : crear("span", "titulo", calcularTitulo(elo)));
+      // El diamante marca a quien tiene Premium vigente
+      if (j.premiumHasta?.toDate?.() > new Date()) {
+        const diamante = crear("span", "premium", "💎");
+        diamante.title = "Premium";
+        quien.append(diamante);
+      }
+      quien.append(crear("span", "nombre", j.uid === miUid ? `${nombre} (tú)` : nombre));
 
       fila.append(
-        crear("span", `puesto p${puesto}`, puesto),
-        foto, info,
+        crear("span", `puesto p${puesto}`, puesto <= 3 ? puesto : `#${puesto}`),
+        foto, quien,
         crear("span", "elo", elo)
       );
       const li = crear("li");

@@ -112,7 +112,7 @@
 
     function pintar() {
       const menu = el("div", "fila");
-      [["reportes", `Reportes (${reportes.length})`], ["correcciones", `Correcciones (${correcciones.length})`], ["premium", "Premium"]]
+      [["reportes", `Reportes (${reportes.length})`], ["correcciones", `Correcciones (${correcciones.length})`], ["premium", "Usuarios"]]
         .forEach(([id, t]) => menu.append(boton(t, () => { pestana = id; pintar(); }, id === pestana ? "boton activa" : "boton")));
       menu.style.marginBottom = "14px";
       const cuerpo = el("div");
@@ -130,12 +130,13 @@
     function delMuro(r) {
       const nombre = (id) => usuarios.find(u => u.id === id)?.nombre || "Alumno";
       const c = el("section", "caja");
-      c.append(el("p", "suave", `Muro · publicó ${nombre(r.autorUid)} · reportó ${nombre(r.uid)}`),
+      c.append(el("p", "suave", `Muro · ${r.respuestaId ? "respuesta" : "publicación"} · escribió ${nombre(r.autorUid)} · reportó ${nombre(r.uid)}`),
         el("p", "pregunta", `“${r.motivo || "Sin motivo"}”`), el("p", "persona", r.texto || "(solo foto)"));
       const foto = el("img");
       foto.alt = "Foto reportada"; foto.style.cssText = "max-width:100%;border-radius:12px;margin-top:8px"; foto.hidden = true;
       c.append(foto);
-      getDoc(doc(db, "publicaciones", r.postId)).then(s => {
+      const reportado = r.respuestaId ? doc(db, "publicaciones", r.postId, "respuestas", r.respuestaId) : doc(db, "publicaciones", r.postId);
+      getDoc(reportado).then(s => {
         const img = s.data()?.imagen;
         if (img?.startsWith("data:image/")) { foto.src = img; foto.hidden = false; }
       }).catch(console.warn);
@@ -145,9 +146,9 @@
         pintar();
       };
       const fila = el("div", "fila");
-      fila.append(boton("Borrar publicación", async () => {
-        if (!confirm("¿Borrar la publicación?")) return;
-        await deleteDoc(doc(db, "publicaciones", r.postId));
+      fila.append(boton(r.respuestaId ? "Borrar respuesta" : "Borrar publicación", async () => {
+        if (!confirm("¿Borrar?")) return;
+        await deleteDoc(reportado);
         await cerrar();
       }, "boton oro"), boton("Descartar reporte", cerrar));
       c.append(fila);
@@ -253,6 +254,11 @@
         u.premiumHasta = valor;
         dibujar();
       };
+      const ponerInsignia = async (u, valor) => {
+        await updateDoc(doc(db, "usuarios", u.id), { insignia: valor });
+        u.insignia = valor;
+        dibujar();
+      };
       const dibujar = () => {
         const texto = buscar.value.trim().toLowerCase();
         const visibles = usuarios
@@ -269,7 +275,15 @@
             if (confirm(`¿Premium para ${u.nombre || u.email} hasta el ${fecha(nueva)}?`)) await poner(u, nueva);
           })));
           if (activo) fila.append(boton("Quitar", async () => { if (confirm("¿Quitar premium?")) await poner(u, null); }));
-          art.append(fila);
+          const marcas = el("div", "fila");
+          marcas.append(el("span", "suave", `Insignia: ${u.insignia || "ninguna"}`));
+          for (const [valor, nombre] of [["ADM", "Poner ADM"], ["GP", "Poner GP (profe)"], ["", "Quitar insignia"]]) {
+            if ((u.insignia || "") === valor) continue;
+            marcas.append(boton(nombre, async () => {
+              if (confirm(`${nombre}: ${u.nombre || u.email}. ¿Seguro?`)) await ponerInsignia(u, valor);
+            }));
+          }
+          art.append(fila, marcas);
           return art;
         }));
         if (!visibles.length) lista.append(el("p", "suave", "Nadie coincide con la búsqueda."));

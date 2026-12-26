@@ -249,6 +249,7 @@
   </main>
 
   <script type="module">
+    import { pintarTitulo } from "./insignia.js";
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
@@ -631,6 +632,7 @@
     let rival = { puntos: 0, indice: 0, terminado: false };
     let rivalNombreEnVivo = "Oponente";
     let rivalElo1v1 = 1000;
+    let rivalUsuario = null;
     let motivoCierre = "Duelo terminado";
     let eloAplicadoInfo = null;
     let liquidando = false;
@@ -658,6 +660,10 @@
       try {
         const snap = await getDoc(doc(db, "usuarios", rivalUid));
         ponerFoto("rivalFoto", snap.data()?.fotoURL, rivalNombreEnVivo);
+        rivalUsuario = snap.data() || null;
+        const meta = document.getElementById("rivalMeta");
+        const terminado = meta.textContent.match(/ · (Terminó|Jugando)$/)?.[0] || "";
+        pintarTitulo(meta, rivalUsuario, calcularTitulo(rivalElo1v1), ` · ${rivalElo1v1} Elo${terminado}`);
       } catch (err) {
         console.warn("No se pudo cargar la foto del rival:", err);
       }
@@ -1084,7 +1090,7 @@
       document.getElementById("lblMateria").textContent = `Materia: ${reto.materia || "general"}`;
       document.getElementById("rivalNombre").textContent = rivalNombreEnVivo;
       cargarFotoRival();
-      document.getElementById("rivalMeta").textContent = `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo`;
+      pintarTitulo(document.getElementById("rivalMeta"), rivalUsuario, calcularTitulo(rivalElo1v1), ` · ${rivalElo1v1} Elo`);
       document.getElementById("rivalProg").textContent = `0/${total}`;
       document.getElementById("hintSync").textContent = usoRespaldo
         ? "Sincronización en vivo (respaldo local de preguntas) · v9"
@@ -1127,8 +1133,8 @@
           rival = { puntos: Number(p.puntos || 0), indice: Number(p.indice || 0), terminado: Boolean(p.terminado) };
           document.getElementById("rivalPuntos").textContent = String(rival.puntos);
           document.getElementById("rivalProg").textContent = `${rival.indice}/${total}`;
-          document.getElementById("rivalMeta").textContent =
-            `${calcularTitulo(rivalElo1v1)} · ${rivalElo1v1} Elo · ${rival.terminado ? "Terminó" : "Jugando"}`;
+          pintarTitulo(document.getElementById("rivalMeta"), rivalUsuario, calcularTitulo(rivalElo1v1),
+            ` · ${rivalElo1v1} Elo · ${rival.terminado ? "Terminó" : "Jugando"}`);
         }
 
         if (!p) {
@@ -1166,7 +1172,7 @@
       const elo = miPerfil.eloGlobal ?? 1000;
       eloInicialDuelo = elo;
       document.getElementById("yoNombre").textContent = miPerfil.nombre || user.email;
-      document.getElementById("yoMeta").textContent = `${calcularTitulo(elo)} · ${elo} Elo`;
+      pintarTitulo(document.getElementById("yoMeta"), miPerfil, calcularTitulo(elo), ` · ${elo} Elo`);
 
       ponerFoto("yoFoto", miPerfil.fotoURL, miPerfil.nombre || user.email);
       if (!retoId) ponerFoto("rivalFoto", "https://api.dicebear.com/9.x/bottts/svg?seed=Pumita", "Bot");

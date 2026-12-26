@@ -566,6 +566,7 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <script type="module">
+    import { insigniaDe, pintarTitulo } from "./insignia.js";
     import { auth, db } from "./firebase-config.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
@@ -632,7 +633,7 @@
         ponerFoto(document.getElementById("stageRivalFoto"), r.fotoURL, nombre);
         ponerAvatar("rivalAvatar", r.fotoURL, nombre);
         document.getElementById("stageRivalNombre").textContent = nombre;
-        document.getElementById("stageRivalMeta").textContent = `${calcularTitulo(elo)} · ${elo} Elo`;
+        pintarTitulo(document.getElementById("stageRivalMeta"), r, calcularTitulo(elo), ` · ${elo} Elo`);
         document.getElementById("rivalHeader").textContent = `${nombre} (${elo})`;
       } catch (err) {
         console.warn("No se pudo cargar al rival:", err);
@@ -737,7 +738,7 @@
         const opt = document.createElement("option");
         const elo = p.eloGlobal ?? 1000;
         opt.value = p.uid;
-        opt.textContent = `${p.nombre || "Amigo"} (${calcularTitulo(elo)} · ${elo} Elo)`;
+        opt.textContent = `${p.nombre || "Amigo"} (${insigniaDe(p) || calcularTitulo(elo)} · ${elo} Elo)`;
         sel.appendChild(opt);
       });
     }
@@ -930,7 +931,9 @@
       const titulo = calcularTitulo(elo);
       const nombre = miPerfil.nombre || user.email;
 
-      document.getElementById("sidebarTitulo").textContent = titulo;
+      const etiqueta = document.getElementById("sidebarTitulo");
+      etiqueta.textContent = insigniaDe(miPerfil) || titulo;
+      if (insigniaDe(miPerfil)) etiqueta.style.cssText = `background:${miPerfil.insignia === "ADM" ? "#16a34a" : "#dc2626"};color:#fff`;
       document.getElementById("sidebarNombre").textContent = nombre;
       document.getElementById("sidebarElo").textContent = `Elo Global: ${elo}`;
       document.getElementById("sidebarProgreso").innerHTML = htmlProgreso(elo);
@@ -938,7 +941,7 @@
       ponerAvatar("miAvatar", miPerfil.fotoURL, nombre);
       ponerFoto(document.getElementById("stageMiFoto"), miPerfil.fotoURL, nombre);
       document.getElementById("stageMiNombre").textContent = nombre;
-      document.getElementById("stageMiMeta").textContent = `${titulo} · ${elo} Elo`;
+      pintarTitulo(document.getElementById("stageMiMeta"), miPerfil, titulo, ` · ${elo} Elo`);
 
       actualizarChips();
       cargarAmigos();
