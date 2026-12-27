@@ -848,6 +848,7 @@ body.dark-mode .paquete-num {
 body.dark-mode .paquete-sub {
   color: #a1a1a6;
 }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 </style>
   <link rel="stylesheet" href="tema.css">
 </head>
@@ -881,46 +882,20 @@ body.dark-mode .paquete-sub {
     </a>
   </div>
 </section>
-<section class="avance-card" aria-label="Checklist de avance por materia">
-  <div class="avance-header">
-    <span>Tu avance en el curso</span>
-    <span id="avanceTexto">0% completado (0/8)</span>
-  </div>
-  <div class="progreso-track" aria-hidden="true">
-    <div id="progresoFill" class="progreso-fill"></div>
-  </div>
-  <div id="checklistMaterias" class="checklist-grid"></div>
-</section>
-<section class="simulacros-card" aria-label="Horario de exámenes simulacro">
-  <span class="clase-badge">📝 Cronograma de evaluación</span>
-  <h2 style="margin: 0.2rem 0 0.25rem;">Agenda de exámenes simulacro</h2>
-  <p class="sim-meta">Organiza las fechas, horas y aciertos/calificación de tus simulacros tipo examen UNAM.</p>
-
-  <form id="simulacroForm" class="simulacro-form">
-    <input type="text" id="simNombre" class="sim-input" placeholder="Ej. Simulacro General #1" required />
-    <input type="date" id="simFecha" class="sim-input" required />
-    <input type="time" id="simHora" class="sim-input" required />
-    <input type="text" id="simResultado" class="sim-input" placeholder="Aciertos / Calificación (opcional)" />
-    <button type="submit" class="btn btn-teams">+ Agregar simulacro</button>
-  </form>
-
-  <div id="simulacroLista" class="simulacro-lista"></div>
-</section>
-
     <section aria-labelledby="canales">
       <h2 id="canales">Canales y redes</h2>
       <div class="links">
         <a class="btn btn-teams" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">
           Microsoft Teams — Clases y sesiones en vivo
         </a>
-        <a class="btn btn-wsp" href="https://wa.me/qr/7USD4DUWRWQQH1?s=p/" target="_blank" rel="noopener noreferrer">
-          WhatsApp — Avisos y dudas del curso
+        <a class="btn btn-wsp" href="https://chat.whatsapp.com/KA4aVLEEIrS5aZWjOPZKZX?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer">
+          WhatsApp — Grupo de clases en Enero
         </a>
         <a class="btn btn-ig" href="https://www.instagram.com/jovissmc?lqvp=MTRyd3lueHFhazltZA%3D%3D&utm_source=qr/" target="_blank" rel="noopener noreferrer">
           Instagram — Del profe
         </a>
-        <a class="btn btn-chess" href="https://www.chess.com/member/jovanisss/" target="_blank" rel="noopener noreferrer">
-          Chess.com — por si quieres retarme
+        <a class="btn btn-chess" href="https://www.chess.com/member/Jovanissss" target="_blank" rel="noopener noreferrer">
+          Chess.com — Viejo CaroKan
         </a>
         <a class="btn btn-blanco" href="horario.html">📅 Armar mi horario de estudio</a>
         <a class="btn btn-blanco" href="alumnos.html">👨‍🎓 Portal de alumnos inscritos</a>
@@ -930,23 +905,9 @@ body.dark-mode .paquete-sub {
     <section aria-labelledby="materiales">
       <h2 id="materiales">Guía del curso</h2>
 
-      <details>
-        <summary><strong>Guía CONAMAT (PDF)</strong></summary>
-        <div class="pdf-box">
-          <iframe
-            class="pdf-viewer"
-            src="guia-conamat.pdf"
-            title="Guía CONAMAT"
-            loading="lazy">
-          </iframe>
-          <p class="pdf-note">
-            ¿No se ve bien en tu celular?
-            <a class="doc-link" href="guia-conamat.pdf" target="_blank" rel="noopener">Ábrela en una pestaña nueva</a>
-            o
-            <a class="doc-link" href="guia-conamat.pdf" download>descárgala</a>.
-          </p>
-        </div>
-      </details>
+      <p>
+        <a class="btn btn-blanco" href="https://drive.google.com/drive/folders/1lJjpbrBO_IRlbP406K47ivK4CLaZpme8" target="_blank" rel="noopener">📚 Guía CONAMAT y material en Drive</a>
+      </p>
 
       <details open>
         <summary><strong>1. Español</strong></summary>
@@ -1122,154 +1083,7 @@ body.dark-mode .paquete-sub {
       backToTop.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    }// Checklist de avance por materia guardado en localStorage
-  const materiasCurso = [
-    "Matemáticas",
-    "Física",
-    "Química",
-    "Biología",
-    "Español",
-    "Historia Universal",
-    "Historia de México",
-    "Geografía",
-    "Literatura"
-  ];
-
-  const checklistContenedor = document.getElementById("checklistMaterias");
-  const avanceTexto = document.getElementById("avanceTexto");
-  const progresoFill = document.getElementById("progresoFill");
-  const STORAGE_AVANCE = "pumitas_avance_materias";
-
-  let avanceGuardado = {};
-  try {
-    avanceGuardado = JSON.parse(localStorage.getItem(STORAGE_AVANCE)) || {};
-  } catch (e) {
-    avanceGuardado = {};
-  }
-
-  function actualizarBarraAvance() {
-    const total = materiasCurso.length;
-    const completadas = materiasCurso.filter((m) => Boolean(avanceGuardado[m])).length;
-    const porcentaje = total > 0 ? Math.round((completadas / total) * 100) : 0;
-
-    if (avanceTexto) {
-      avanceTexto.textContent = `${porcentaje}% completado (${completadas}/${total})`;
-    }
-    if (progresoFill) {
-      progresoFill.style.width = `${porcentaje}%`;
-    }
-  }
-
-  if (checklistContenedor) {
-    materiasCurso.forEach((materia, index) => {
-      const idCheck = `materia_check_${index}`;
-      const estaMarcada = Boolean(avanceGuardado[materia]);
-
-      const label = document.createElement("label");
-      label.className = `check-item${estaMarcada ? " completado" : ""}`;
-      label.setAttribute("for", idCheck);
-
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.id = idCheck;
-      input.checked = estaMarcada;
-
-      const span = document.createElement("span");
-      span.textContent = materia;
-
-      input.addEventListener("change", () => {
-        avanceGuardado[materia] = input.checked;
-        label.classList.toggle("completado", input.checked);
-        localStorage.setItem(STORAGE_AVANCE, JSON.stringify(avanceGuardado));
-        actualizarBarraAvance();
-      });
-
-      label.appendChild(input);
-      label.appendChild(span);
-      checklistContenedor.appendChild(label);
-    });
-
-    actualizarBarraAvance();
-  }
-  // ===== AGENDA DE EXÁMENES SIMULACRO =====
-  const STORAGE_SIM = "pumitas_simulacros_v1";
-  const simulacroForm = document.getElementById("simulacroForm");
-  const simulacroLista = document.getElementById("simulacroLista");
-
-  let simulacros = [
-    {
-      id: "base-1",
-      nombre: "Simulacro Diagnóstico UNAM",
-      fecha: "2026-12-20",
-      hora: "09:00",
-      resultado: "Pendiente"
-    }
-  ];
-
-  try {
-    const guardadoSim = JSON.parse(localStorage.getItem(STORAGE_SIM));
-    if (Array.isArray(guardadoSim) && guardadoSim.length > 0) {
-      simulacros = guardadoSim;
-    }
-  } catch (e) {}
-
-  function guardarYRenderSimulacros() {
-    localStorage.setItem(STORAGE_SIM, JSON.stringify(simulacros));
-    if (!simulacroLista) return;
-
-    simulacroLista.innerHTML = "";
-    const ordenados = [...simulacros].sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
-
-    ordenados.forEach((sim) => {
-      const fila = document.createElement("div");
-      fila.className = "sim-item";
-      fila.innerHTML = `
-        <div>
-          <strong>${sim.nombre}</strong>
-          <div class="sim-meta">📅 ${sim.fecha} · ⏰ ${sim.hora}</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span class="sim-badge">${sim.resultado || "Programado"}</span>
-          <button type="button" class="btn-borrar-sim" data-id="${sim.id}">Quitar</button>
-        </div>
-      `;
-      simulacroLista.appendChild(fila);
-    });
-
-    simulacroLista.querySelectorAll(".btn-borrar-sim").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idBorrar = btn.getAttribute("data-id");
-        simulacros = simulacros.filter((s) => s.id !== idBorrar);
-        guardarYRenderSimulacros();
-      });
-    });
-  }
-
-  if (simulacroForm) {
-    simulacroForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById("simNombre")?.value.trim();
-      const fecha = document.getElementById("simFecha")?.value;
-      const hora = document.getElementById("simHora")?.value;
-      const resultado = document.getElementById("simResultado")?.value.trim() || "Programado";
-
-      if (!nombre || !fecha || !hora) return;
-
-      simulacros.push({
-        id: String(Date.now()),
-        nombre,
-        fecha,
-        hora,
-        resultado
-      });
-
-      guardarYRenderSimulacros();
-      simulacroForm.reset();
-    });
-  }
-
-  guardarYRenderSimulacros();
-  </script>
+    }  </script>
   <script type="module">
   import { auth } from "./firebase-config.js";
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
