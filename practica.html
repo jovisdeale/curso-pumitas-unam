@@ -54,14 +54,6 @@
     try { document.body.classList.toggle("dark-mode", localStorage.getItem("pumitas_theme") === "dark"); } catch {}
   </script>
   <main>
-    <nav>
-      <a href="curso.html">Curso</a>
-      <a href="competitivo.html">Lobby</a>
-      <a href="ranking.html">Ranking</a>
-      <a href="perfil.html">Mi perfil</a>
-      <a href="practica.html">Práctica</a>
-      <button type="button" class="boton" id="btnTema">Claro / oscuro</button>
-    </nav>
     <div id="vista"><p class="suave">Cargando...</p></div>
   </main>
 
@@ -104,10 +96,6 @@
       b.onclick = accion;
       return b;
     }
-    document.getElementById("btnTema").onclick = () => {
-      const oscuro = document.body.classList.toggle("dark-mode");
-      try { localStorage.setItem("pumitas_theme", oscuro ? "dark" : "light"); } catch {}
-    };
 
     function caja(titulo, texto, icono) {
       const c = el("section", "caja");
@@ -153,7 +141,7 @@
       if (n) err.append(boton("Practicar", practicarErrores, "boton oro"));
 
       const liga = caja("Liga semanal", "Calculando...", "trofeo");
-      pintar(el("h1", "", "Práctica"), diario, sim, err, liga);
+      pintar(diario, sim, err, liga);
 
       actualizarLiga(db, uid).then((l) => {
         liga.querySelector("h2 span").textContent = `Liga ${l.nombre}`;

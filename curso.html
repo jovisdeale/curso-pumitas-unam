@@ -1,917 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#0f3d68">
-  <link rel="apple-touch-icon" href="icono-192.png">
-  <script src="app.js" defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curso UNAM — Enlaces y Material</title>
-  <style>
-  :root {
-    --bg: #f5f5f7;
-    --surface: rgba(255, 255, 255, 0.82);
-    --card: #ffffff;
-    --text: #1d1d1f;
-    --muted: #6e6e73;
-    --accent: #0f3d68;
-    --accent-gold: #c59b27;
-    --border: rgba(0, 0, 0, 0.08);
-    --focus-ring: rgba(15, 61, 104, 0.18);
-    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .container {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem 3.5rem;
-  }
-
-  .top-nav {
-    position: sticky;
-    top: 12px;
-    z-index: 10;
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding: 0.4rem 0.6rem;
-    background: var(--surface);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-  }
-
-  .top-nav a {
-    text-decoration: none;
-    color: var(--text);
-    font-size: 0.88rem;
-    font-weight: 500;
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
-  }
-
-  .top-nav a:hover {
-    background: rgba(0, 0, 0, 0.05);
-  }
-
-  header.hero,
-  section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 1.75rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-    animation: fadeUp 0.45s var(--ease-apple) both;
-  }
-
-  .badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--accent);
-    background: rgba(15, 61, 104, 0.08);
-    padding: 0.28rem 0.7rem;
-    border-radius: 999px;
-    margin-bottom: 0.75rem;
-  }
-
-  h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.65rem, 3vw, 2.2rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
-
-  h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  p {
-    margin: 0 0 0.85rem;
-    color: var(--muted);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.1rem;
-  }
-
-  .btn,
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    background: var(--accent);
-    color: #ffffff;
-    border: 0;
-    border-radius: 999px;
-    padding: 0.78rem 1.35rem;
-    font-family: inherit;
-    font-size: 0.94rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
-  }
-
-  .btn:hover,
-  button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(15, 61, 104, 0.2);
-  }
-
-  .btn:active,
-  button:active {
-    transform: scale(0.98);
-  }
-
-  .btn-secondary {
-    background: rgba(0, 0, 0, 0.05);
-    color: var(--text);
-  }
-
-  .btn-secondary:hover {
-    background: rgba(0, 0, 0, 0.09);
-    box-shadow: none;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
-  }
-
-  .card {
-    background: #fafafa;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 1.25rem;
-    transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
-  }
-
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
-  }
-
-  .gold-line {
-    width: 36px;
-    height: 3px;
-    border-radius: 999px;
-    background: var(--accent-gold);
-    margin-bottom: 0.75rem;
-  }
-
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-  .btn-teams {
-  background-color: #7b83eb;
-  color: #ffffff;
-}
-
-.btn-wsp {
-  background-color: #25d366;
-  color: #ffffff;
-}
-
-.btn-ig {
-  background-color: #e1306c;
-  background-image: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
-  color: #ffffff;
-}
-
-.btn-chess {
-  background-color: #769656;
-  color: #ffffff;
-}
-
-.btn-blanco {
-  background-color: #ffffff;
-  color: #1d1d1f;
-  border: 1px solid #d2d2d7;
-}
-/* ===== MODO OSCURO ===== */
-body.dark-mode {
-  --bg: #0f1115;
-  --soft-bg: #181b22;
-  --text: #f5f5f7;
-  --muted: #a1a1a6;
-  --border: rgba(255, 255, 255, 0.12);
-  background-color: #0f1115;
-  color: #f5f5f7;
-}
-
-body.dark-mode section,
-body.dark-mode .card,
-body.dark-mode .panel,
-body.dark-mode details {
-  background-color: #181b22;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-body.dark-mode .btn-blanco {
-  background-color: #232732;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-/* Mantener los colores propios de redes y Chess.com en modo oscuro */
-body.dark-mode .btn-teams { background-color: #5b5fc7; color: #ffffff; }
-body.dark-mode .btn-wsp   { background-color: #25d366; color: #ffffff; }
-body.dark-mode .btn-ig    { color: #ffffff; }
-body.dark-mode .btn-chess { background-color: #769656; color: #ffffff; }
-
-/* ===== MICRO-ANIMACIONES ===== */
-body,
-section,
-details,
-summary,
-.btn,
-.back-to-top {
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
-}
-
-summary {
-  cursor: pointer;
-  user-select: none;
-}
-
-summary:hover {
-  transform: translateX(3px);
-}
-
-details[open] > *:not(summary) {
-  animation: popSuave 0.28s ease both;
-}
-
-@keyframes popSuave {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ===== BOTÓN VOLVER ARRIBA ===== */
-.back-to-top {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 50;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-}
-
-.back-to-top.visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.back-to-top:hover {
-  transform: translateY(-2px);
-}
-
-body.dark-mode .back-to-top {
-  background: #232732;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.16);
-}
-/* ===== TARJETA DESTACADA DE CLASE ===== */
-.clase-destacada {
-  margin: 1.25rem 0;
-  padding: 1.25rem 1.4rem;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.clase-badge {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(91, 95, 199, 0.14);
-  color: #5b5fc7;
-  margin-bottom: 0.6rem;
-}
-
-.clase-destacada h2 {
-  margin: 0.15rem 0 0.4rem;
-  font-size: 1.2rem;
-}
-
-.clase-destacada p {
-  margin: 0 0 0.9rem;
-  color: #515154;
-}
-
-/* ===== CHECKLIST DE AVANCE POR MATERIA ===== */
-.avance-card {
-  margin: 1.25rem 0;
-  padding: 1.25rem 1.4rem;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.avance-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.65rem;
-  font-weight: 600;
-}
-
-.progreso-track {
-  width: 100%;
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  margin-bottom: 1rem;
-}
-
-.progreso-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: #25d366;
-  transition: width 0.3s ease;
-}
-
-.checklist-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.6rem;
-}
-
-.check-item {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #ffffff;
-  color: #1d1d1f;
-  cursor: pointer;
-  font-size: 0.93rem;
-  transition: transform 0.18s ease, background-color 0.2s ease;
-}
-
-.check-item:hover {
-  transform: translateY(-1px);
-}
-
-.check-item input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: #25d366;
-  cursor: pointer;
-}
-
-.check-item.completado {
-  text-decoration: line-through;
-  opacity: 0.72;
-}
-
-/* Soporte para modo oscuro */
-body.dark-mode .clase-destacada,
-body.dark-mode .avance-card {
-  background: #181b22;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-body.dark-mode .clase-destacada p {
-  color: #a1a1a6;
-}
-
-body.dark-mode .clase-badge {
-  background: rgba(123, 131, 235, 0.22);
-  color: #a5abf9;
-}
-
-body.dark-mode .progreso-track {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-body.dark-mode .check-item {
-  background: #232732;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-/* ===== RACHA DE PROBLEMAS ESTILO CHESS.COM ===== */
-.racha-card,
-.simulacros-card {
-  margin: 1.25rem 0;
-  padding: 1.25rem 1.4rem;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.racha-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.racha-stats {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.racha-stat-box {
-  background: rgba(118, 150, 86, 0.14);
-  border: 1px solid rgba(118, 150, 86, 0.3);
-  border-radius: 14px;
-  padding: 0.65rem 0.95rem;
-  min-width: 120px;
-}
-
-.racha-num {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #557338;
-  display: block;
-}
-
-.racha-label {
-  font-size: 0.78rem;
-  color: #515154;
-}
-
-.reto-box {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  padding: 1rem;
-  margin-bottom: 0.9rem;
-}
-
-.reto-pregunta {
-  font-weight: 600;
-  margin: 0.35rem 0 0.75rem;
-}
-
-.reto-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.reto-input {
-  padding: 0.55rem 0.8rem;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 0.95rem;
-  width: 180px;
-}
-
-.reto-feedback {
-  margin-top: 0.6rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  min-height: 1.2rem;
-}
-
-/* ===== CALENDARIO / APARTADO DE SIMULACROS ===== */
-.simulacro-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.65rem;
-  margin: 0.9rem 0 1.1rem;
-}
-
-.sim-input {
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 0.9rem;
-}
-
-.simulacro-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.sim-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #ffffff;
-}
-
-.sim-meta {
-  font-size: 0.84rem;
-  color: #515154;
-}
-
-.sim-badge {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(91, 95, 199, 0.14);
-  color: #4c51bf;
-}
-
-.btn-borrar-sim {
-  background: transparent;
-  border: 1px solid rgba(220, 38, 38, 0.35);
-  color: #dc2626;
-  border-radius: 8px;
-  padding: 0.35rem 0.65rem;
-  cursor: pointer;
-  font-size: 0.8rem;
-}
-
-/* Modo oscuro */
-body.dark-mode .racha-card,
-body.dark-mode .simulacros-card {
-  background: #181b22;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-body.dark-mode .racha-stat-box {
-  background: rgba(118, 150, 86, 0.2);
-  border-color: rgba(118, 150, 86, 0.45);
-}
-
-body.dark-mode .racha-num {
-  color: #9ec477;
-}
-
-body.dark-mode .racha-label,
-body.dark-mode .sim-meta {
-  color: #a1a1a6;
-}
-
-body.dark-mode .reto-box {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-body.dark-mode .reto-input,
-body.dark-mode .sim-input,
-body.dark-mode .sim-item {
-  background: #232732;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-body.dark-mode .sim-badge {
-  background: rgba(123, 131, 235, 0.22);
-  color: #a5abf9;
-}
-/* ===== EXAMEN SIMULACRO INTERACTIVO ===== */
-.examen-card {
-  margin: 1.25rem 0;
-  padding: 1.35rem 1.45rem;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.examen-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-}
-
-.examen-timer {
-  font-weight: 800;
-  font-size: 0.95rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
-  border: 1px solid rgba(239, 68, 68, 0.25);
-}
-
-.pregunta-box {
-  padding: 1rem 1.1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(0, 0, 0, 0.025);
-  margin-bottom: 1rem;
-}
-
-.opciones-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.55rem;
-  margin-top: 0.75rem;
-}
-
-.opcion-btn {
-  text-align: left;
-  padding: 0.75rem 0.95rem;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  background: #ffffff;
-  color: #1d1d1f;
-  cursor: pointer;
-  font-size: 0.93rem;
-  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.opcion-btn:hover {
-  transform: translateY(-1px);
-  border-color: #5b5fc7;
-}
-
-.opcion-btn.seleccionada {
-  border-color: #5b5fc7;
-  background: rgba(91, 95, 199, 0.14);
-  font-weight: 700;
-}
-
-.opcion-btn.correcta {
-  border-color: #16a34a;
-  background: rgba(22, 163, 74, 0.16);
-  color: #14532d;
-  font-weight: 700;
-}
-
-.opcion-btn.incorrecta {
-  border-color: #dc2626;
-  background: rgba(220, 38, 38, 0.14);
-  color: #7f1d1d;
-}
-
-.examen-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.85rem;
-}
-
-.examen-resultado {
-  margin-top: 1rem;
-  padding: 1rem 1.15rem;
-  border-radius: 14px;
-  border: 1px solid rgba(37, 168, 86, 0.35);
-  background: rgba(37, 168, 86, 0.1);
-  display: none;
-}
-
-/* Modo oscuro */
-body.dark-mode .examen-card {
-  background: #181b22;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-body.dark-mode .pregunta-box {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-body.dark-mode .opcion-btn {
-  background: #232732;
-  color: #f5f5f7;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-body.dark-mode .opcion-btn.seleccionada {
-  background: rgba(123, 131, 235, 0.25);
-  border-color: #8b93f7;
-}
-
-body.dark-mode .opcion-btn.correcta {
-  background: rgba(34, 197, 94, 0.22);
-  color: #bbf7d0;
-}
-
-body.dark-mode .opcion-btn.incorrecta {
-  background: rgba(239, 68, 68, 0.22);
-  color: #fecaca;
-}
-/* ===== ACCESO RÁPIDO A SIMULACROS POR CANTIDAD ===== */
-.modo-simulacros-card {
-  margin: 1.25rem 0;
-  padding: 1.3rem 1.45rem;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.paquetes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.7rem;
-  margin-top: 0.95rem;
-}
-
-.paquete-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.25rem;
-  padding: 0.9rem 1rem;
-  border-radius: 14px;
-  text-decoration: none;
-  border: 1px solid rgba(91, 95, 199, 0.22);
-  background: rgba(91, 95, 199, 0.07);
-  color: #1d1d1f;
-  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.paquete-btn:hover {
-  transform: translateY(-2px);
-  border-color: #5b5fc7;
-  background: rgba(91, 95, 199, 0.14);
-}
-
-.paquete-num {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #4c51bf;
-}
-
-.paquete-sub {
-  font-size: 0.8rem;
-  color: #515154;
-}
-
-body.dark-mode .modo-simulacros-card {
-  background: #181b22;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-body.dark-mode .paquete-btn {
-  background: rgba(123, 131, 235, 0.12);
-  border-color: rgba(123, 131, 235, 0.28);
-  color: #f5f5f7;
-}
-
-body.dark-mode .paquete-btn:hover {
-  background: rgba(123, 131, 235, 0.22);
-  border-color: #9ba2ff;
-}
-
-body.dark-mode .paquete-num {
-  color: #a5abf9;
-}
-
-body.dark-mode .paquete-sub {
-  color: #a1a1a6;
-}
-  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-</style>
-  <link rel="stylesheet" href="tema.css">
-</head>
-<body>
-  <button type="button" id="themeToggle" class="btn btn-blanco" aria-pressed="false">
-  🌙 Modo oscuro
-</button>
-
-  <main class="container">
-    <header>
-          <h1>Pumitas UNAM — Centro del Curso</h1>
-      <p>Acceso directo a clases, avisos y materiales de estudio.</p>
-      </header>
-      <section class="clase-destacada" aria-label="Clase destacada">
-  <span class="clase-badge">📌 Aviso y sesión destacada</span>
-  <h2>Próxima sesión en vivo y repaso de la semana</h2>
-  <p>
-    Revisa los temas clave de la guía CONAMAT, entra a tu canal de Microsoft Teams y ten listo tu horario de estudio.
-  </p>
-  <div class="links">
-  <a class="btn btn-blanco" href="perfil.html">
-  👤 Mi perfil
-</a>
-<a class="btn btn-blanco" href="competitivo.html">⚔️ Modo competitivo</a>
-<a class="btn btn-blanco" href="practica.html">📝 Práctica y simulacro</a>
-    <a class="btn btn-teams" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">
-      Entrar a Microsoft Teams
-    </a>
-    <a class="btn btn-blanco" href="horario.html">
-      📅 Ver mi horario
-    </a>
-  </div>
-</section>
-    <section aria-labelledby="canales">
-      <h2 id="canales">Canales y redes</h2>
-      <div class="links">
-        <a class="btn btn-teams" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">
-          Microsoft Teams — Clases y sesiones en vivo
-        </a>
-        <a class="btn btn-wsp" href="https://chat.whatsapp.com/KA4aVLEEIrS5aZWjOPZKZX?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer">
-          WhatsApp — Grupo de clases en Enero
-        </a>
-        <a class="btn btn-ig" href="https://www.instagram.com/jovissmc?lqvp=MTRyd3lueHFhazltZA%3D%3D&utm_source=qr/" target="_blank" rel="noopener noreferrer">
-          Instagram — Del profe
-        </a>
-        <a class="btn btn-chess" href="https://www.chess.com/member/Jovanissss" target="_blank" rel="noopener noreferrer">
-          Chess.com — Viejo CaroKan
-        </a>
-        <a class="btn btn-blanco" href="horario.html">📅 Armar mi horario de estudio</a>
-        <a class="btn btn-blanco" href="alumnos.html">👨‍🎓 Portal de alumnos inscritos</a>
-      </div>
-    </section>
-
-    <section aria-labelledby="materiales">
-      <h2 id="materiales">Guía del curso</h2>
-
-      <p>
-        <a class="btn btn-blanco" href="https://drive.google.com/drive/folders/1lJjpbrBO_IRlbP406K47ivK4CLaZpme8" target="_blank" rel="noopener">📚 Guía CONAMAT y material en Drive</a>
-      </p>
-
-      <details open>
-        <summary><strong>1. Español</strong></summary>
-        <p>Aprende las funciones de la lengua y la lectura.</p>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inicio · Pumitas UNAM</title><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f3d68">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="app.js" defer></script>
+<link rel="stylesheet" href="tema.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:0 16px 24px}
+header{padding:24px 4px 16px} h1{font-size:28px;letter-spacing:-.02em}
+h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:24px 4px 8px}
+.clase,.lista{background:var(--card);border:1px solid var(--linea);border-radius:16px}
+.clase{padding:16px} .clase small{color:var(--muted);font-weight:700} .clase h3{font-size:18px;margin:4px 0} .clase p{color:var(--muted);font-size:14px}
+.boton{display:block;text-align:center;margin-top:16px;padding:13px;border-radius:12px;background:#5b5fc7;color:#fff;font-weight:700;text-decoration:none}
+.lista{overflow:hidden}
+.fila{display:flex;align-items:center;gap:14px;padding:13px 16px;color:var(--text);text-decoration:none;cursor:pointer;list-style:none}
+.fila::-webkit-details-marker{display:none}
+.lista>*+*{border-top:1px solid var(--linea)}
+.fila svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:var(--titulo);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fila em{width:24px;text-align:center;font-style:normal;font-weight:800;color:var(--titulo)}
+.fila span{flex:1;min-width:0} .fila b{display:block;font-size:15px;font-weight:600} .fila small{display:block;color:var(--muted);font-size:13px}
+.fila i{font-style:normal;font-size:22px;color:var(--muted);line-height:1}
+details[open] summary i{transform:rotate(90deg)}
+.dentro{padding:0 16px 14px 54px;font-size:14px;color:var(--muted)} .dentro ul{padding-left:18px;margin-top:6px}
+@media (min-width:1021px){
+  main{max-width:1060px;padding:0 28px 32px}
+  .columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+  .segunda>h2:first-child{margin-top:0}
+}
+</style></head><body><main>
+<header><h1>Inicio</h1></header>
+<div class="columnas"><div>
+<section class="clase"><small>PRÓXIMA SESIÓN</small><h3>Repaso de la semana en vivo</h3><p>Revisa los temas clave de la guía y ten listo tu horario.</p>
+<a class="boton" href="https://teams.microsoft.com/l/channel/19%3AYRPF08tE4_BbroUBrVuzoKeBCKHWvalqpdfKckbYP5s1%40thread.tacv2/General?groupId=2e44fa0f-c7af-4a48-b9b2-6aa9e9a13ca3&tenantId=5f282910-176f-459d-ab7d-b744aa6efc07/" target="_blank" rel="noopener noreferrer">Entrar a la clase en Teams</a></section>
+<h2>Estudiar</h2><div class="lista"><a class="fila" href="https://drive.google.com/drive/folders/1lJjpbrBO_IRlbP406K47ivK4CLaZpme8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span><b>Material en Drive</b><small>Guía CONAMAT y exámenes</small></span><i>›</i></a><a class="fila" href="horario.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Mi horario</b><small>Arma tu semana de estudio</small></span><i>›</i></a><a class="fila" href="alumnos.html"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500"/></svg><span><b>Portal de alumnos</b><small>Inscritos al curso</small></span><i>›</i></a></div></div>
+<div class="segunda"><h2>Temario</h2><div class="lista"><details><summary class="fila"><em>1</em><span><b>Español</b></span><i>›</i></summary><div class="dentro"><p>Aprende las funciones de la lengua y la lectura.</p>
         <ul>
           <li>Lengua y comunicación.</li>
           <li>Formas discursivas del texto.</li>
@@ -920,12 +44,7 @@ body.dark-mode .paquete-sub {
           <li>Redacción.</li>
           <li>Vocabulario.</li>
           <li>Ortografía.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>2. MatesGod</strong></summary>
-        <p>El dominio de las formas y funciones matemáticas.</p>
+        </ul></div></details><details><summary class="fila"><em>2</em><span><b>MatesGod</b></span><i>›</i></summary><div class="dentro"><p>El dominio de las formas y funciones matemáticas.</p>
         <ul>
           <li>Operaciones con números reales, complejos y expresiones algebraicas.</li>
           <li>Productos notables y factorización.</li>
@@ -944,12 +63,7 @@ body.dark-mode .paquete-sub {
           <li>Límites.</li>
           <li>La derivada.</li>
           <li>La integral.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>3. Fisica</strong></summary>
-        <p>Te daré la formula de la bomba atomica.</p>
+        </ul></div></details><details><summary class="fila"><em>3</em><span><b>Fisica</b></span><i>›</i></summary><div class="dentro"><p>Te daré la formula de la bomba atomica.</p>
         <ul>
           <li>Cinemática.</li>
           <li>Fuerzas, leyes de Newton y ley de la gravitación universal.</li>
@@ -960,24 +74,14 @@ body.dark-mode .paquete-sub {
           <li>Fluidos.</li>
           <li>Óptica.</li>
           <li>Física moderna.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>4. Quimica</strong></summary>
-        <p>Marie Curie me dió clases a mi.</p>
+        </ul></div></details><details><summary class="fila"><em>4</em><span><b>Quimica</b></span><i>›</i></summary><div class="dentro"><p>Marie Curie me dió clases a mi.</p>
         <ul>
           <li>Temas básicos.</li>
           <li>Agua.</li>
           <li>Aire.</li>
           <li>Energía, equilibrio y cinética química.</li>
           <li>Química del carbono.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>5. Biologia</strong></summary>
-        <p>Charles Darwin o Charles Leclerc.</p>
+        </ul></div></details><details><summary class="fila"><em>5</em><span><b>Biologia</b></span><i>›</i></summary><div class="dentro"><p>Charles Darwin o Charles Leclerc.</p>
         <ul>
           <li>Célula.</li>
           <li>Metabolismo celular.</li>
@@ -985,12 +89,7 @@ body.dark-mode .paquete-sub {
           <li>Mecanismos de la herencia.</li>
           <li>Evolución.</li>
           <li>Los seres vivos y su ambiente.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>6. Historia Universal</strong></summary>
-        <p>Pasco y Rodri.</p>
+        </ul></div></details><details><summary class="fila"><em>6</em><span><b>Historia Universal</b></span><i>›</i></summary><div class="dentro"><p>Pasco y Rodri.</p>
         <ul>
           <li>La historia.</li>
           <li>Las revoluciones burguesas.</li>
@@ -1001,12 +100,7 @@ body.dark-mode .paquete-sub {
           <li>Segunda Guerra Mundial (1939-1945).</li>
           <li>El conflicto entre el capitalismo y el socialismo.</li>
           <li>El mundo actual.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>7. Historia de Mexico</strong></summary>
-        <p>El lore que te hace zurdo.</p>
+        </ul></div></details><details><summary class="fila"><em>7</em><span><b>Historia de Mexico</b></span><i>›</i></summary><div class="dentro"><p>El lore que te hace zurdo.</p>
         <ul>
           <li>La Nueva España (siglos XVI a XIX).</li>
           <li>El movimiento de Independencia de la Nueva España (1810-1821).</li>
@@ -1016,75 +110,19 @@ body.dark-mode .paquete-sub {
           <li>La Revolución mexicana (1910-1920).</li>
           <li>La reconstrucción nacional (1917-1940).</li>
           <li>México contemporáneo (1940-2000).</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>8. Literatura</strong></summary>
-        <p>Muy importante que aprendas a recordar nombres.</p>
+        </ul></div></details><details><summary class="fila"><em>8</em><span><b>Literatura</b></span><i>›</i></summary><div class="dentro"><p>Muy importante que aprendas a recordar nombres.</p>
         <ul>
           <li>El texto.</li>
           <li>Géneros y corrientes literarias.</li>
           <li>Redacción y técnicas de investigación documental.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>9. Geografía</strong></summary>
-        <p>Con esto ganarás todos tus playquiz.</p>
+        </ul></div></details><details><summary class="fila"><em>9</em><span><b>Geografía</b></span><i>›</i></summary><div class="dentro"><p>Con esto ganarás todos tus playquiz.</p>
         <ul>
           <li>La Tierra, base del desarrollo del ser humano.</li>
           <li>Geografía física, el paisaje natural.</li>
           <li>Geografía humana, paisaje cultural.</li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><strong>10. Cómo usar esta guía</strong></summary>
-        <p>Lee el resumen del tema, intenta resolver los ejercicios de tu cuaderno y revisa dudas en el grupo.</p>
-      </details>
-    </section>
-    <p style="text-align:center;font-size:13px;margin:24px 0 8px"><a href="instalar.html" style="color:inherit" data-instalar>📲 Instalar la app</a><span data-instalar> · </span><a href="privacidad.html" style="color:inherit">Aviso de privacidad</a></p>
-  </main>
-  <button type="button" id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver arriba">
-    ↑
-  </button>
-
-  <script>
-    const themeToggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("pumitas_theme");
-
-    function aplicarTema(esOscuro) {
-      document.body.classList.toggle("dark-mode", esOscuro);
-      if (themeToggle) {
-        themeToggle.setAttribute("aria-pressed", String(esOscuro));
-        themeToggle.textContent = esOscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
-      }
-    }
-
-    aplicarTema(savedTheme === "dark");
-
-    if (themeToggle) {
-      themeToggle.addEventListener("click", () => {
-        const activarOscuro = !document.body.classList.contains("dark-mode");
-        localStorage.setItem("pumitas_theme", activarOscuro ? "dark" : "light");
-        aplicarTema(activarOscuro);
-      });
-    }
-
-    const backToTop = document.getElementById("backToTop");
-
-    window.addEventListener("scroll", () => {
-      if (!backToTop) return;
-      backToTop.classList.toggle("visible", window.scrollY > 300);
-    });
-
-    if (backToTop) {
-      backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }  </script>
-  <script type="module">
+        </ul></div></details><details><summary class="fila"><em>10</em><span><b>Cómo usar esta guía</b></span><i>›</i></summary><div class="dentro"><p>Lee el resumen del tema, intenta resolver los ejercicios de tu cuaderno y revisa dudas en el grupo.</p></div></details></div>
+<h2>Comunidad</h2><div class="lista"><a class="fila" href="https://chat.whatsapp.com/KA4aVLEEIrS5aZWjOPZKZX?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 4a8 7.600 0 1 1-3.400 14.500L4 20l1.600-4A7.600 7.600 0 0 1 12 4z"/></svg><span><b>Grupo de WhatsApp</b><small>Clases en enero</small></span><i>›</i></a><a class="fila" href="https://www.instagram.com/jovissmc?lqvp=MTRyd3lueHFhazltZA%3D%3D&utm_source=qr/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.010"/></svg><span><b>Instagram del profe</b><small>@jovissmc</small></span><i>›</i></a><a class="fila" href="https://www.chess.com/member/jovanisss/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M9 7a3 3 0 1 1 6 0c0 1.500-1 2.500-2 3l2 7H9l2-7c-1-.500-2-1.500-2-3zM7 20h10"/></svg><span><b>Chess.com</b><small>jovanisss</small></span><i>›</i></a></div></div></div>
+</main><script type="module">
   import { auth } from "./firebase-config.js";
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -1102,6 +140,4 @@ body.dark-mode .paquete-sub {
     }, 1200);
   });
 </script>
-<script type="module" src="nav.js"></script>
-</body>
-</html>
+<script type="module" src="nav.js"></script></body></html>

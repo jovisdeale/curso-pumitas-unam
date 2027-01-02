@@ -113,3 +113,56 @@ body.dark-mode .notice-empty { background:var(--oro-suave); }
 
 /* El aviso de reto queda arriba de la barra */
 body.con-barra .toast-container { bottom:92px !important; }
+
+/* Encabezado de Competir: título y pestañas */
+#pestanas { width:100%; max-width:720px; margin:0 auto 14px; grid-column:1 / -1; }
+#pestanas h1 { font-size:28px; letter-spacing:-.02em; color:var(--text); padding:8px 4px 10px; }
+#pestanas .seg { display:flex; gap:4px; padding:4px; background:var(--card); border:1px solid var(--linea); border-radius:14px; }
+#pestanas a { flex:1; text-align:center; padding:9px 4px; border-radius:10px; color:var(--muted); font-weight:700; font-size:14px; text-decoration:none; }
+#pestanas a[aria-current] { background:var(--azul); color:#fff; }
+@media (min-width:1021px) { body.competir:has(> #pestanas):has(.center-stage) { grid-template-rows:auto minmax(0,1fr); } body.competir:has(.center-stage) > #pestanas { margin:10px auto; } }
+@media (max-width:1020px) { body.competir:has(.center-stage) #pestanas { order:-3; margin-bottom:0; } body.competir:has(.center-stage) .sidebar { display:none !important; } }
+
+/* Perfil: título con engrane y hoja de ajustes */
+.cabeza-perfil { display:flex; justify-content:space-between; align-items:center; padding:8px 4px 12px; }
+.cabeza-perfil h1 { font-size:28px; letter-spacing:-.02em; color:var(--text); }
+#btnAjustes { background:none; border:0; color:var(--text); padding:8px; cursor:pointer; }
+#btnAjustes svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; display:block; }
+#ajustes { width:min(420px,calc(100% - 24px)); margin:auto auto 16px; padding:6px; border:1px solid var(--linea); border-radius:20px; background:var(--card); color:var(--text); }
+#ajustes::backdrop { background:rgba(0,0,0,.45); }
+#ajustes > :is(a,button) { display:flex; justify-content:space-between; width:100%; padding:15px 16px; background:none; border:0; border-bottom:1px solid var(--linea); color:var(--text); font:600 15px inherit; text-align:left; text-decoration:none; cursor:pointer; }
+#ajustes > :last-child { border-bottom:0; justify-content:center; color:var(--muted); }
+#ajustes b { color:var(--muted); font-weight:500; }
+#ajustes .salir { color:#dc2626; }
+#ajustes > [hidden], #ajustes > .hidden { display:none !important; }
+
+/* Competir: que nada quede cortado y el panel no se vea como caja suelta */
+@media (min-width:1021px) { body.competir:has(.center-stage) { height:auto; min-height:100vh; overflow-y:auto; grid-template-rows:auto minmax(640px,1fr); } }
+@media (max-width:1020px) { body.competir:has(.center-stage) .right-panel { border-radius:16px; border:1px solid var(--linea); } }
+body:not(.competir) #pestanas { margin-top:-4px; }
+body.competir .chip { color:var(--muted) !important; }
+body.competir .stage-pill { color:var(--titulo) !important; }
+
+#barraPumitas .etq { display:none; }
+
+/* ===== Computadora: el menú va a la izquierda ===== */
+@media (min-width:1021px) {
+  body.con-barra { padding-bottom:0 !important; padding-left:220px !important; }
+  #barraPumitas { left:0; top:0; bottom:0; right:auto; transform:none; width:220px; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:4px;
+    margin:0; padding:20px 12px; border:0; border-right:1px solid var(--linea); border-radius:0; box-shadow:none; background:var(--card); backdrop-filter:none; }
+  #barraPumitas::before { content:"Pumitas UNAM"; font-weight:800; font-size:19px; color:var(--titulo); padding:4px 14px 20px; }
+  #barraPumitas a { flex:0 0 auto; justify-content:flex-start; gap:16px; height:50px; padding:0 14px; border-radius:12px; }
+  #barraPumitas a:hover { background:var(--hover); }
+  #barraPumitas .etq { display:block; font-size:16px; font-weight:500; }
+  #barraPumitas a[aria-current] .etq { font-weight:800; }
+  #barraPumitas a[aria-current] img { box-shadow:0 0 0 2px var(--text); }
+  #barraPumitas .punto { top:11px; left:34px; }
+  body.con-barra .toast-container { bottom:20px !important; }
+  body.con-barra .back-to-top { bottom:20px !important; }
+  body.con-barra #enviar, body.con-barra #soloProfe { bottom:0; }
+  /* Competir ya no necesita su propia columna izquierda */
+  body.competir.con-barra:has(.center-stage) { grid-template-columns:minmax(0,1fr) 350px; }
+  body.competir.con-barra:has(.center-stage) .sidebar { display:none !important; }
+}
+/* Margen a los lados para que el perfil no quede pegado al menú */
+@media (min-width:1021px) { body.competir.con-barra:not(:has(.center-stage)) { padding-left:244px !important; padding-right:24px !important; } }

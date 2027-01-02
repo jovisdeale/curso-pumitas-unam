@@ -13,7 +13,16 @@ const PAGINAS = [
   ["mensajes.html", "Mensajes", '<path d="M21 4 3 10.5l7 2.5 2.5 7zM10 13l5-4"/>'],
   ["perfil.html", "Perfil", ""]
 ];
-const actual = location.pathname.split("/").pop().replace(/\.html$/, "");
+const actual = location.pathname.split("/").pop().replace(/\.html$/, "").replace("grupos", "mensajes").replace(/^(practica|ranking)$/, "competitivo");
+const COMPETIR = [["competitivo", "Jugar"], ["practica", "Practicar"], ["ranking", "Ranking"]];
+const pagina = location.pathname.split("/").pop().replace(/\.html$/, "");
+if (COMPETIR.some(([p]) => p === pagina)) {
+  const cabeza = document.createElement("header");
+  cabeza.id = "pestanas";
+  cabeza.innerHTML = `<h1>Competir</h1><div class="seg">${COMPETIR.map(([p, t]) =>
+    `<a href="${p}.html"${p === pagina ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</div>`;
+  document.body.prepend(cabeza);
+}
 
 const barra = document.createElement("nav");
 barra.id = "barraPumitas";
@@ -26,6 +35,11 @@ for (const [href, nombre, dibujo] of PAGINAS) {
   if (href.startsWith(actual + ".")) a.setAttribute("aria-current", "page");
   a.innerHTML = dibujo ? `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">${dibujo}</svg>`
     : '<img alt="" src="icono-192.png" width="30" height="30">';
+  // El nombre solo se ve en computadora, donde el menú va a la izquierda
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "etq";
+  etiqueta.textContent = nombre;
+  a.append(etiqueta);
   barra.append(a);
 }
 document.body.append(barra);

@@ -416,12 +416,20 @@
 </head>
 <body class="competir">
   <div class="container">
-    <div class="arriba" style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:12px;">
-      <a class="btn" href="ranking.html" style="text-decoration:none;"><svg class="ic" aria-hidden="true"><use href="iconos.svg#trofeo"></use></svg> Ranking</a>
-      <a class="btn" href="practica.html" style="text-decoration:none;">Práctica</a>
-      <a class="btn" href="curso.html" style="text-decoration:none;">Volver al curso</a>
-      <button class="btn" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
+    <div class="cabeza-perfil">
+      <h1>Perfil</h1>
+      <button type="button" id="btnAjustes" aria-label="Ajustes" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M19.100 4.900 17 7M7 17l-2.100 2.100"/><circle cx="12" cy="12" r="7"/></svg>
+      </button>
     </div>
+    <dialog id="ajustes" aria-label="Ajustes">
+      <button type="button" id="btnModo"><span>Modo oscuro</span><b id="estadoModo"></b></button>
+      <a href="instalar.html" data-instalar>Instalar la app</a>
+      <a href="privacidad.html">Aviso de privacidad</a>
+      <a href="admin.html" id="enlaceAdmin" hidden>Panel de administrador</a>
+      <button class="salir" id="btnLogoutPerfil" type="button">Cerrar sesión</button>
+      <button type="button" id="btnCerrarAjustes">Cerrar</button>
+    </dialog>
 
     <!-- HEADER -->
     <header class="profile-header">
@@ -1210,6 +1218,22 @@
       .forEach((b) => b.addEventListener("click", () => cargarPublicaciones(b.dataset.tab)));
     onAuthStateChanged(auth, (u) => {
       document.getElementById("tabGuardados").hidden = !u || (!!perfilUidParam && perfilUidParam !== u.uid);
+    });
+
+    // Ajustes (el engrane)
+    const ajustes = document.getElementById("ajustes");
+    const verModo = () => { document.getElementById("estadoModo").textContent = document.body.classList.contains("dark-mode") ? "Activado" : "Desactivado"; };
+    document.getElementById("btnAjustes").onclick = () => { verModo(); ajustes.showModal(); };
+    document.getElementById("btnCerrarAjustes").onclick = () => ajustes.close();
+    ajustes.onclick = (e) => { if (e.target === ajustes) ajustes.close(); };
+    document.getElementById("btnModo").onclick = () => {
+      const oscuro = document.body.classList.toggle("dark-mode");
+      try { localStorage.setItem("pumitas_theme", oscuro ? "dark" : "light"); } catch {}
+      verModo();
+    };
+    onAuthStateChanged(auth, async (u) => {
+      const admin = !!u && await getDoc(doc(db, "admins", u.uid)).then(s => s.exists()).catch(() => false);
+      document.getElementById("enlaceAdmin").hidden = !admin;
     });
 
     // Cambio de pestañas
